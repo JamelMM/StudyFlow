@@ -56,15 +56,15 @@ class _NewSubjectState extends State<NewSubject> {
           SizedBox(height: 16),
           Row(
             children: [
-              ElevatedButton(
+              FilledButton(
                 onPressed: _submitSubjectData,
                 child: Text('Save Subject'),
               ),
               TextButton(
+                child: Text('Cancel'),
                 onPressed: () {
                   Navigator.pop(context);
                 },
-                child: Text('Cancel'),
               ),
             ],
           ),
