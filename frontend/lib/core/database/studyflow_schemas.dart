@@ -309,6 +309,88 @@ final practiceExamAnswerOptionSchema = TableSchema(
   ],
 );
 
+final examAttemptSchema = TableSchema(
+  name: 'exam_attempts',
+  primaryKeyConfig: PrimaryKeyConfig(
+    name: 'id',
+    type: PrimaryKeyType.timestampBased,
+  ),
+  fields: [
+    FieldSchema(name: 'practiceExamId', type: DataType.text, nullable: false),
+    FieldSchema(name: 'startedAt', type: DataType.text, nullable: false),
+    FieldSchema(name: 'completedAt', type: DataType.text, nullable: false),
+    FieldSchema(
+      name: 'correctAnswersCount',
+      type: DataType.integer,
+      nullable: false,
+    ),
+    FieldSchema(
+      name: 'totalQuestions',
+      type: DataType.integer,
+      nullable: false,
+    ),
+  ],
+  foreignKeys: [
+    ForeignKeySchema(
+      name: 'fk_exam_attempts_exam',
+      fields: ['practiceExamId'],
+      referencedTable: 'practice_exams',
+      referencedFields: ['id'],
+      onDelete: ForeignKeyCascadeAction.cascade,
+      onUpdate: ForeignKeyCascadeAction.cascade,
+    ),
+  ],
+);
+
+final examAttemptAnswerSchema = TableSchema(
+  name: 'exam_attempt_answers',
+  primaryKeyConfig: PrimaryKeyConfig(
+    name: 'id',
+    type: PrimaryKeyType.timestampBased,
+  ),
+  fields: [
+    FieldSchema(name: 'examAttemptId', type: DataType.text, nullable: false),
+    FieldSchema(
+      name: 'practiceExamQuestionId',
+      type: DataType.text,
+      nullable: false,
+    ),
+    FieldSchema(
+      name: 'selectedAnswerOptionId',
+      type: DataType.text,
+      nullable: false,
+    ),
+    FieldSchema(name: 'isCorrect', type: DataType.boolean, nullable: false),
+  ],
+  foreignKeys: [
+    ForeignKeySchema(
+      name: 'fk_exam_attempts_answers_attempt',
+      fields: ['examAttemptId'],
+      referencedTable: 'exam_attempts',
+      referencedFields: ['id'],
+      onDelete: ForeignKeyCascadeAction.cascade,
+      onUpdate: ForeignKeyCascadeAction.cascade,
+    ),
+    ForeignKeySchema(
+      name: 'fk_exam_attempts_answers_question',
+      fields: ['practiceExamQuestionId'],
+      referencedTable: 'practice_exam_questions',
+      referencedFields: ['id'],
+      onDelete: ForeignKeyCascadeAction.restrict,
+      onUpdate: ForeignKeyCascadeAction.cascade,
+    ),
+
+    ForeignKeySchema(
+      name: 'fk_exam_attempts_answers_selected_option',
+      fields: ['selectedAnswerOptionId'],
+      referencedTable: 'practice_exam_answer_options',
+      referencedFields: ['id'],
+      onDelete: ForeignKeyCascadeAction.restrict,
+      onUpdate: ForeignKeyCascadeAction.cascade,
+    ),
+  ],
+);
+
 final studyFlowSchemas = [
   subjectSchema,
   topicSchema,
@@ -322,4 +404,6 @@ final studyFlowSchemas = [
   practiceExamSchema,
   practiceExamQuestionSchema,
   practiceExamAnswerOptionSchema,
+  examAttemptSchema,
+  examAttemptAnswerSchema,
 ];
