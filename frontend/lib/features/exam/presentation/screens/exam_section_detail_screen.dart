@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:frontend/features/exam/application/controllers/exam_tips_controller.dart';
 import 'package:frontend/features/exam/domain/models/exam_section.dart';
 import 'package:frontend/features/exam/presentation/screens/exam_tip_form.dart';
+import 'package:frontend/features/exam/presentation/screens/exam_attempts_screen.dart';
 import 'package:frontend/features/exam/presentation/screens/exam_tips_screen.dart';
 import 'package:frontend/core/widgets/app_snack_bar.dart';
 import 'package:frontend/features/exam/application/controllers/practice_exams_controller.dart';
@@ -110,11 +111,7 @@ class _ExamSectionDetailScreenState
         examSection: widget.examSection,
         onAddExamPressed: _openAddPracticeExamOverlay,
       ),
-      const _ExamAreaEmptyState(
-        icon: Icons.history,
-        title: 'No attempts yet.',
-        message: 'Completed exam attempts will appear here.',
-      ),
+      ExamAttemptsScreen(examSection: widget.examSection),
     ];
 
     return Scaffold(
@@ -154,41 +151,6 @@ class _ExamSectionDetailScreenState
           ),
           BottomNavigationBarItem(icon: Icon(Icons.history), label: 'History'),
         ],
-      ),
-    );
-  }
-}
-
-class _ExamAreaEmptyState extends StatelessWidget {
-  const _ExamAreaEmptyState({
-    required this.icon,
-    required this.title,
-    required this.message,
-  });
-
-  final IconData icon;
-  final String title;
-  final String message;
-
-  @override
-  Widget build(BuildContext context) {
-    return Center(
-      child: Padding(
-        padding: const EdgeInsets.all(24),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(icon, size: 88, color: Theme.of(context).colorScheme.primary),
-            const SizedBox(height: 24),
-            Text(
-              title,
-              textAlign: TextAlign.center,
-              style: Theme.of(context).textTheme.titleMedium,
-            ),
-            const SizedBox(height: 12),
-            Text(message, textAlign: TextAlign.center),
-          ],
-        ),
       ),
     );
   }

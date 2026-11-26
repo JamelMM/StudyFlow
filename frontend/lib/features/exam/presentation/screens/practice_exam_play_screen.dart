@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_markdown/flutter_markdown.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:frontend/features/exam/application/providers/complete_practice_exam_attempt_provider.dart';
+import 'package:frontend/features/exam/application/providers/exam_section_attempts_provider.dart';
 import 'package:frontend/features/exam/application/use_cases/practice_exam_play_data.dart';
 import 'package:frontend/features/exam/domain/models/practice_exam.dart';
 import 'package:frontend/features/exam/domain/models/practice_exam_answer_option.dart';
@@ -23,7 +25,15 @@ class PracticeExamPlayScreen extends ConsumerStatefulWidget {
 class _PracticeExamPlayScreenState
     extends ConsumerState<PracticeExamPlayScreen> {
   int _currentQuestionIndex = 0;
+  late final DateTime _startedAt;
+  bool _isSaving = false;
   final Map<String, String> _selectedAnswerOptionIdsByQuestionId = {};
+
+  @override
+  void initState() {
+    super.initState();
+    _startedAt = DateTime.now();
+  }
 
   void _selectAnswer({
     required String questionId,
@@ -48,12 +58,12 @@ class _PracticeExamPlayScreenState
     });
   }
 
-  void _goToNextQuestion(PracticeExamPlayData playData) {
+  Future<void> _goToNextQuestion(PracticeExamPlayData playData) async {
     final isLastQuestion =
         _currentQuestionIndex == playData.questions.length - 1;
 
     if (isLastQuestion) {
-      _finishExam(playData);
+      await _finishExam(playData);
       return;
     }
 
@@ -62,36 +72,58 @@ class _PracticeExamPlayScreenState
     });
   }
 
-  void _finishExam(PracticeExamPlayData playData) {
-    var correctAnswersCount = 0;
-
-    for (final question in playData.questions) {
-      final selectedAnswerOptionId =
-          _selectedAnswerOptionIdsByQuestionId[question.id];
-      final answerOptions =
-          playData.answerOptionsByQuestionId[question.id] ?? const [];
-
-      final selectedAnswerIsCorrect = answerOptions.any(
-        (answerOption) =>
-            answerOption.id == selectedAnswerOptionId && answerOption.isCorrect,
-      );
-
-      if (selectedAnswerIsCorrect) {
-        correctAnswersCount++;
-      }
+  Future<void> _finishExam(PracticeExamPlayData playData) async {
+    if (_isSaving) {
+      return;
     }
 
-    final totalQuestions = playData.questions.length;
-    Navigator.pushReplacement(
-      context,
-      MaterialPageRoute(
-        builder: (context) => PracticeExamResultScreen(
-          practiceExam: widget.practiceExam,
-          correctAnswersCount: correctAnswersCount,
-          totalQuestions: totalQuestions,
+    setState(() {
+      _isSaving = true;
+    });
+
+    try {
+      final attempt = await ref.read(completePracticeExamAttemptProvider)(
+        practiceExamId: widget.practiceExam.id,
+        startedAt: _startedAt,
+        completedAt: DateTime.now(),
+        playData: playData,
+        selectedAnswerOptionIdsByQuestionId:
+            _selectedAnswerOptionIdsByQuestionId,
+      );
+
+      ref.invalidate(
+        examSectionAttemptsProvider(widget.practiceExam.examSectionId),
+      );
+
+      if (!mounted) {
+        return;
+      }
+
+      Navigator.pushReplacement(
+        context,
+        MaterialPageRoute(
+          builder: (context) => PracticeExamResultScreen(
+            practiceExam: widget.practiceExam,
+            correctAnswersCount: attempt.correctAnswersCount,
+            totalQuestions: attempt.totalQuestions,
+          ),
         ),
-      ),
-    );
+      );
+    } catch (_) {
+      if (!mounted) {
+        return;
+      }
+
+      setState(() {
+        _isSaving = false;
+      });
+
+      ScaffoldMessenger.of(context)
+        ..clearSnackBars()
+        ..showSnackBar(
+          const SnackBar(content: Text('Could not save the exam result.')),
+        );
+    }
   }
 
   @override
@@ -226,16 +258,32 @@ class _PracticeExamPlayScreenState
                               Theme.of(context).appBarTheme.foregroundColor ??
                               Theme.of(context).colorScheme.onPrimary,
                         ),
-                        onPressed: hasAnswered
+                        onPressed: hasAnswered && !_isSaving
                             ? () => _goToNextQuestion(playData)
                             : null,
-                        icon: Icon(
-                          _currentQuestionIndex == playData.questions.length - 1
-                              ? Icons.flag_outlined
-                              : Icons.arrow_forward,
-                        ),
+                        icon:
+                            _isSaving &&
+                                _currentQuestionIndex ==
+                                    playData.questions.length - 1
+                            ? const SizedBox.square(
+                                dimension: 18,
+                                child: CircularProgressIndicator(
+                                  strokeWidth: 2,
+                                ),
+                              )
+                            : Icon(
+                                _currentQuestionIndex ==
+                                        playData.questions.length - 1
+                                    ? Icons.flag_outlined
+                                    : Icons.arrow_forward,
+                              ),
                         label: Text(
-                          _currentQuestionIndex == playData.questions.length - 1
+                          _isSaving &&
+                                  _currentQuestionIndex ==
+                                      playData.questions.length - 1
+                              ? 'Saving'
+                              : _currentQuestionIndex ==
+                                    playData.questions.length - 1
                               ? 'Finish'
                               : 'Next',
                         ),
