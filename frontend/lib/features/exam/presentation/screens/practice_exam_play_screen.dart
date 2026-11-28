@@ -109,7 +109,10 @@ class _PracticeExamPlayScreenState
           ),
         ),
       );
-    } catch (_) {
+    } catch (error, stackTrace) {
+      debugPrint('Could not save the exam result: $error');
+      debugPrintStack(stackTrace: stackTrace);
+
       if (!mounted) {
         return;
       }

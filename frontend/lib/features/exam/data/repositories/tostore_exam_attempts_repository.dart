@@ -3,10 +3,16 @@ import 'package:frontend/features/exam/domain/models/exam_attempt.dart';
 import 'package:frontend/features/exam/domain/models/exam_attempt_answer.dart';
 import 'package:frontend/features/exam/domain/models/exam_attempt_answer_input.dart';
 import 'package:frontend/features/exam/domain/repositories/exam_attempts_repository.dart';
+import 'package:tostore/tostore.dart';
 
 class ToStoreExamAttemptsRepository implements ExamAttemptsRepository {
+  ToStoreExamAttemptsRepository({this.database});
+
   static const _attemptsTable = 'exam_attempts';
   static const _answersTable = 'exam_attempt_answers';
+  final ToStore? database;
+
+  ToStore get _db => database ?? StudyFlowDatabase.db;
 
   ExamAttempt _mapAttemptRow(Map<String, dynamic> row) {
     return ExamAttempt(
@@ -34,7 +40,7 @@ class ToStoreExamAttemptsRepository implements ExamAttemptsRepository {
   Future<List<ExamAttempt>> getAttemptsByPracticeExamId(
     String practiceExamId,
   ) async {
-    final result = await StudyFlowDatabase.db.query(_attemptsTable);
+    final result = await _db.query(_attemptsTable);
 
     return result.data
         .where((row) => row['practiceExamId'].toString() == practiceExamId)
@@ -46,7 +52,7 @@ class ToStoreExamAttemptsRepository implements ExamAttemptsRepository {
   Stream<List<ExamAttempt>> watchAttemptsByPracticeExamId(
     String practiceExamId,
   ) {
-    return StudyFlowDatabase.db.query(_attemptsTable).watch().map((rows) {
+    return _db.query(_attemptsTable).watch().map((rows) {
       final attempts = rows
           .where((row) => row['practiceExamId'].toString() == practiceExamId)
           .map(_mapAttemptRow)
@@ -62,7 +68,7 @@ class ToStoreExamAttemptsRepository implements ExamAttemptsRepository {
   Future<List<ExamAttemptAnswer>> getAnswersByAttemptId(
     String examAttemptId,
   ) async {
-    final result = await StudyFlowDatabase.db.query(_answersTable);
+    final result = await _db.query(_answersTable);
 
     return result.data
         .where((row) => row['examAttemptId'].toString() == examAttemptId)
@@ -72,9 +78,7 @@ class ToStoreExamAttemptsRepository implements ExamAttemptsRepository {
 
   @override
   Future<void> removeAttempt(String id) async {
-    final result = await StudyFlowDatabase.db
-        .delete(_attemptsTable)
-        .where('id', '=', id);
+    final result = await _db.delete(_attemptsTable).where('id', '=', id);
 
     if (result.hasErrors) {
       throw Exception('Could not delete exam attempt.');
@@ -83,7 +87,7 @@ class ToStoreExamAttemptsRepository implements ExamAttemptsRepository {
 
   @override
   Future<void> removeAttemptsByPracticeExamId(String practiceExamId) async {
-    final result = await StudyFlowDatabase.db
+    final result = await _db
         .delete(_attemptsTable)
         .where('practiceExamId', '=', practiceExamId);
 
@@ -115,10 +119,10 @@ class ToStoreExamAttemptsRepository implements ExamAttemptsRepository {
 
     final totalQuestions = answers.length;
 
-    ExamAttempt? savedAttempt;
+    Object? lastError;
 
-    final transactionResult = await StudyFlowDatabase.db.transaction(() async {
-      final attemptResult = await StudyFlowDatabase.db.insert(_attemptsTable, {
+    for (var attemptNumber = 0; attemptNumber < 3; attemptNumber++) {
+      final attemptResult = await _db.insert(_attemptsTable, {
         'practiceExamId': practiceExamId,
         'startedAt': startedAt.toIso8601String(),
         'completedAt': completedAt.toIso8601String(),
@@ -127,12 +131,18 @@ class ToStoreExamAttemptsRepository implements ExamAttemptsRepository {
       });
 
       if (attemptResult.hasErrors) {
-        throw Exception('Could not create exam attempt.');
+        lastError = Exception(
+          'Could not create exam attempt: '
+          '${_formatStatuses(attemptResult.statuses)}',
+        );
+        await _waitBeforeRetry(attemptNumber);
+        continue;
       }
 
       final attemptId = attemptResult.firstPrimaryKey.toString();
+      await _db.flush();
 
-      final answersResult = await StudyFlowDatabase.db.batchInsert(
+      final answersResult = await _db.batchInsert(
         _answersTable,
         answers.map((answer) {
           return {
@@ -145,24 +155,47 @@ class ToStoreExamAttemptsRepository implements ExamAttemptsRepository {
         allowPartialErrors: false,
       );
 
-      if (answersResult.hasErrors) {
-        throw Exception('Could not save exam attempt answers.');
+      if (!answersResult.hasErrors) {
+        return ExamAttempt(
+          id: attemptId,
+          practiceExamId: practiceExamId,
+          startedAt: startedAt,
+          completedAt: completedAt,
+          correctAnswersCount: correctAnswersCount,
+          totalQuestions: totalQuestions,
+        );
       }
 
-      savedAttempt = ExamAttempt(
-        id: attemptId,
-        practiceExamId: practiceExamId,
-        startedAt: startedAt,
-        completedAt: completedAt,
-        correctAnswersCount: correctAnswersCount,
-        totalQuestions: totalQuestions,
-      );
-    });
+      final cleanupResult = await _db
+          .delete(_attemptsTable)
+          .where('id', '=', attemptId);
 
-    if (transactionResult.hasErrors || savedAttempt == null) {
-      throw Exception('Could not save completed exam attempt.');
+      if (cleanupResult.hasErrors) {
+        throw Exception(
+          'Could not remove an incomplete exam attempt: '
+          '${_formatStatuses(cleanupResult.statuses)}',
+        );
+      }
+
+      lastError = Exception(
+        'Could not save completed exam attempt: '
+        '${_formatStatuses(answersResult.statuses)}',
+      );
+      await _waitBeforeRetry(attemptNumber);
     }
 
-    return savedAttempt!;
+    throw lastError!;
+  }
+
+  Future<void> _waitBeforeRetry(int attemptNumber) async {
+    if (attemptNumber < 2) {
+      await Future<void>.delayed(const Duration(milliseconds: 25));
+    }
+  }
+
+  String _formatStatuses(List<ResultStatus> statuses) {
+    return statuses
+        .map((status) => '[${status.codeKey}] ${status.message}')
+        .join(', ');
   }
 }
