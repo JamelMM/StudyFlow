@@ -11,10 +11,15 @@ class StudySeed {
 }
 
 class SeedExamSection {
-  const SeedExamSection({required this.name, required this.tips});
+  const SeedExamSection({
+    required this.name,
+    required this.tips,
+    required this.practiceExams,
+  });
 
   final String name;
   final List<SeedExamTip> tips;
+  final List<SeedPracticeExam> practiceExams;
 }
 
 class SeedExamTip {
@@ -22,6 +27,46 @@ class SeedExamTip {
 
   final String name;
   final String markdownText;
+}
+
+class SeedPracticeExam {
+  const SeedPracticeExam({
+    required this.name,
+    required this.passingPercentage,
+    required this.questions,
+    this.durationMinutes,
+  });
+
+  final String name;
+  final int passingPercentage;
+  final int? durationMinutes;
+  final List<SeedPracticeExamQuestion> questions;
+}
+
+class SeedPracticeExamQuestion {
+  const SeedPracticeExamQuestion({
+    required this.markdownText,
+    required this.answerOptions,
+    this.explanationMarkdown,
+    this.subtopicReference,
+  });
+
+  final String markdownText;
+  final String? explanationMarkdown;
+  final SeedSubtopicReference? subtopicReference;
+  final List<SeedAnswerOption> answerOptions;
+}
+
+class SeedSubtopicReference {
+  const SeedSubtopicReference({
+    required this.subjectName,
+    required this.topicName,
+    required this.subtopicName,
+  });
+
+  final String subjectName;
+  final String topicName;
+  final String subtopicName;
 }
 
 class SeedSubject {

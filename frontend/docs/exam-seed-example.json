@@ -6,11 +6,30 @@
       "tips": [
         {
           "name": "Aufgaben zuerst ueberblicken",
-          "markdownText": "## Vor dem Start\n\n- Lies zuerst alle Aufgaben.\n- Markiere Schluesselwoerter.\n- Plane die verfuegbare Zeit."
+          "markdownText": "- Lies zuerst alle Aufgaben.\n- Markiere Schluesselwoerter.\n- Plane die verfuegbare Zeit."
         },
         {
           "name": "Antworten kontrollieren",
-          "markdownText": "## Vor der Abgabe\n\nPruefe, ob jede Teilfrage beantwortet wurde und ob deine Begruendung zur Fragestellung passt."
+          "markdownText": "Pruefe, ob jede Teilfrage beantwortet wurde und ob deine Begruendung zur Fragestellung passt."
+        }
+      ],
+      "practiceExams": [
+        {
+          "name": "Mini-AP1 Netzwerkgrundlagen",
+          "passingPercentage": 60,
+          "durationMinutes": 10,
+          "questions": [
+            {
+              "markdownText": "Wie viele traditionell nutzbare Hostadressen bietet ein /27-Netz?",
+              "explanationMarkdown": "Ein /27-Netz enthaelt 32 Adressen. Nach Abzug von Netz- und Broadcastadresse bleiben 30.",
+              "answerOptions": [
+                {"markdownText": "14", "isCorrect": false},
+                {"markdownText": "24", "isCorrect": false},
+                {"markdownText": "30", "isCorrect": true},
+                {"markdownText": "32", "isCorrect": false}
+              ]
+            }
+          ]
         }
       ]
     }

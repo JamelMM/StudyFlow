@@ -12,6 +12,20 @@ class StudySeedValidation {
       return 'The seed must contain subjects or exam sections.';
     }
 
+    final duplicateSubject = _duplicateName(
+      seed.subjects.map((subject) => subject.name),
+    );
+    if (duplicateSubject != null) {
+      return 'Subject "$duplicateSubject" is duplicated.';
+    }
+
+    final duplicateSection = _duplicateName(
+      seed.examSections.map((section) => section.name),
+    );
+    if (duplicateSection != null) {
+      return 'Exam section "$duplicateSection" is duplicated.';
+    }
+
     for (final subject in seed.subjects) {
       final subjectError = _validateSubject(subject);
 
@@ -36,6 +50,22 @@ class StudySeedValidation {
       return 'Exam section name cannot be empty.';
     }
 
+    final duplicateTip = _duplicateName(
+      examSection.tips.map((tip) => tip.name),
+    );
+    if (duplicateTip != null) {
+      return 'Tip "$duplicateTip" is duplicated in exam section '
+          '"${examSection.name}".';
+    }
+
+    final duplicateExam = _duplicateName(
+      examSection.practiceExams.map((exam) => exam.name),
+    );
+    if (duplicateExam != null) {
+      return 'Practice exam "$duplicateExam" is duplicated in exam section '
+          '"${examSection.name}".';
+    }
+
     for (final tip in examSection.tips) {
       if (tip.name.trim().isEmpty) {
         return 'Tip name cannot be empty in exam section "${examSection.name}".';
@@ -43,6 +73,100 @@ class StudySeedValidation {
 
       if (tip.markdownText.trim().isEmpty) {
         return 'Tip "${tip.name}" cannot have empty markdown text.';
+      }
+    }
+
+    for (final practiceExam in examSection.practiceExams) {
+      final error = _validatePracticeExam(practiceExam, examSection.name);
+
+      if (error != null) {
+        return error;
+      }
+    }
+
+    return null;
+  }
+
+  String? _validatePracticeExam(
+    SeedPracticeExam practiceExam,
+    String examSectionName,
+  ) {
+    if (practiceExam.name.trim().isEmpty) {
+      return 'Practice exam name cannot be empty in exam section '
+          '"$examSectionName".';
+    }
+
+    if (practiceExam.passingPercentage < 0 ||
+        practiceExam.passingPercentage > 100) {
+      return 'Practice exam "${practiceExam.name}" must have a passing '
+          'percentage between 0 and 100.';
+    }
+
+    final durationMinutes = practiceExam.durationMinutes;
+    if (durationMinutes != null && durationMinutes <= 0) {
+      return 'Practice exam "${practiceExam.name}" must have a positive '
+          'duration.';
+    }
+
+    if (practiceExam.questions.isEmpty) {
+      return 'Practice exam "${practiceExam.name}" must contain at least '
+          'one question.';
+    }
+
+    final duplicateQuestion = _duplicateName(
+      practiceExam.questions.map((question) => question.markdownText),
+    );
+    if (duplicateQuestion != null) {
+      return 'Practice exam "${practiceExam.name}" contains a duplicated '
+          'question.';
+    }
+
+    for (final question in practiceExam.questions) {
+      if (question.markdownText.trim().isEmpty) {
+        return 'Question text cannot be empty in practice exam '
+            '"${practiceExam.name}".';
+      }
+
+      final explanation = question.explanationMarkdown;
+      if (explanation != null && explanation.trim().isEmpty) {
+        return 'Question explanation cannot be empty in practice exam '
+            '"${practiceExam.name}".';
+      }
+
+      final reference = question.subtopicReference;
+      if (reference != null &&
+          (reference.subjectName.trim().isEmpty ||
+              reference.topicName.trim().isEmpty ||
+              reference.subtopicName.trim().isEmpty)) {
+        return 'Practice exam subtopic references cannot contain empty names.';
+      }
+
+      if (question.answerOptions.length < 4) {
+        return 'Every question in practice exam "${practiceExam.name}" '
+            'needs at least 4 answer options.';
+      }
+
+      final duplicateAnswer = _duplicateName(
+        question.answerOptions.map((answer) => answer.markdownText),
+      );
+      if (duplicateAnswer != null) {
+        return 'Practice exam "${practiceExam.name}" contains duplicated '
+            'answer "$duplicateAnswer".';
+      }
+
+      final correctAnswers = question.answerOptions
+          .where((answer) => answer.isCorrect)
+          .length;
+      if (correctAnswers != 1) {
+        return 'Every question in practice exam "${practiceExam.name}" '
+            'needs exactly one correct answer.';
+      }
+
+      if (question.answerOptions.any(
+        (answer) => answer.markdownText.trim().isEmpty,
+      )) {
+        return 'Answer text cannot be empty in practice exam '
+            '"${practiceExam.name}".';
       }
     }
 
@@ -56,6 +180,14 @@ class StudySeedValidation {
 
     if (subject.topics.isEmpty) {
       return 'Subject "${subject.name}" must contain at least one topic.';
+    }
+
+    final duplicateTopic = _duplicateName(
+      subject.topics.map((topic) => topic.name),
+    );
+    if (duplicateTopic != null) {
+      return 'Topic "$duplicateTopic" is duplicated in subject '
+          '"${subject.name}".';
     }
 
     for (final topic in subject.topics) {
@@ -98,6 +230,14 @@ class StudySeedValidation {
           return noteError;
         }
       }
+
+      final duplicateNote = _duplicateName(
+        subtopic.studyNotes.map((note) => note.name),
+      );
+      if (duplicateNote != null) {
+        return 'Study note "$duplicateNote" is duplicated in subtopic '
+            '"${subtopic.name}".';
+      }
     }
 
     final quiz = topic.quiz;
@@ -128,6 +268,13 @@ class StudySeedValidation {
 
     if (quiz.questions.isEmpty) {
       return 'Quiz "${quiz.name}" must contain at least one question.';
+    }
+
+    final duplicateQuestion = _duplicateName(
+      quiz.questions.map((question) => question.markdownText),
+    );
+    if (duplicateQuestion != null) {
+      return 'Quiz "${quiz.name}" contains a duplicated question.';
     }
 
     for (final question in quiz.questions) {
@@ -203,6 +350,25 @@ class StudySeedValidation {
       }
     }
 
+    final duplicateAnswer = _duplicateName(
+      question.answerOptions.map((answer) => answer.markdownText),
+    );
+    if (duplicateAnswer != null) {
+      return 'Quiz "$quizName" contains duplicated answer '
+          '"$duplicateAnswer".';
+    }
+
+    return null;
+  }
+
+  String? _duplicateName(Iterable<String> values) {
+    final normalizedValues = <String>{};
+    for (final value in values) {
+      final normalized = value.trim().toLowerCase();
+      if (!normalizedValues.add(normalized)) {
+        return value.trim();
+      }
+    }
     return null;
   }
 }

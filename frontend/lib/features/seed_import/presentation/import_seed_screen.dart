@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:frontend/features/seed_import/application/import_study_seed_provider.dart';
+import 'package:frontend/features/seed_import/application/seed_import_progress.dart';
 import 'package:frontend/core/widgets/responsive_layout.dart';
 import 'package:frontend/core/widgets/app_snack_bar.dart';
 import 'dart:convert';
@@ -19,6 +20,7 @@ class _ImportSeedScreenState extends ConsumerState<ImportSeedScreen> {
   final _jsonController = TextEditingController();
 
   bool _isImporting = false;
+  SeedImportProgress? _progress;
 
   @override
   void dispose() {
@@ -44,10 +46,26 @@ class _ImportSeedScreenState extends ConsumerState<ImportSeedScreen> {
   Future<void> _importJsonText(String jsonText) async {
     setState(() {
       _isImporting = true;
+      _progress = const SeedImportProgress(
+        processedItems: 0,
+        totalItems: 0,
+        currentStep: 'Validating seed',
+      );
     });
 
     try {
-      await ref.read(importStudySeedProvider).call(jsonText);
+      final result = await ref
+          .read(importStudySeedProvider)
+          .call(
+            jsonText,
+            onProgress: (progress) {
+              if (mounted) {
+                setState(() {
+                  _progress = progress;
+                });
+              }
+            },
+          );
 
       if (!mounted) {
         return;
@@ -56,9 +74,12 @@ class _ImportSeedScreenState extends ConsumerState<ImportSeedScreen> {
       _jsonController.clear();
 
       ScaffoldMessenger.of(context).clearSnackBars();
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(appSuccessSnackBar('Seed imported successfully.'));
+      ScaffoldMessenger.of(context).showSnackBar(
+        appSuccessSnackBar(
+          'Import complete: ${result.createdItems} created, '
+          '${result.skippedItems} already present.',
+        ),
+      );
     } on FormatException catch (error) {
       if (!mounted) {
         return;
@@ -81,6 +102,7 @@ class _ImportSeedScreenState extends ConsumerState<ImportSeedScreen> {
       if (mounted) {
         setState(() {
           _isImporting = false;
+          _progress = null;
         });
       }
     }
@@ -159,6 +181,23 @@ class _ImportSeedScreenState extends ConsumerState<ImportSeedScreen> {
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
+                if (_isImporting) ...[
+                  LinearProgressIndicator(
+                    value: _progress == null || _progress!.totalItems == 0
+                        ? null
+                        : _progress!.fraction,
+                  ),
+                  const SizedBox(height: 8),
+                  Text(
+                    _progress == null
+                        ? 'Preparing import'
+                        : '${_progress!.currentStep} '
+                              '(${_progress!.processedItems}/'
+                              '${_progress!.totalItems})',
+                    textAlign: TextAlign.center,
+                  ),
+                  const SizedBox(height: 16),
+                ],
                 FilledButton(
                   onPressed: _isImporting ? null : _importSeed,
                   child: _isImporting

@@ -61,8 +61,69 @@ class StudySeedParser {
       return SeedExamSection(
         name: item['name'] as String,
         tips: _parseExamTips(item['tips']),
+        practiceExams: _parsePracticeExams(item['practiceExams']),
       );
     }).toList();
+  }
+
+  List<SeedPracticeExam> _parsePracticeExams(Object? value) {
+    if (value == null) {
+      return [];
+    }
+
+    if (value is! List) {
+      throw const FormatException('practiceExams must be a list.');
+    }
+
+    return value.map((item) {
+      if (item is! Map<String, dynamic>) {
+        throw const FormatException('Each practice exam must be an object.');
+      }
+
+      return SeedPracticeExam(
+        name: item['name'] as String,
+        passingPercentage: item['passingPercentage'] as int,
+        durationMinutes: item['durationMinutes'] as int?,
+        questions: _parsePracticeExamQuestions(item['questions']),
+      );
+    }).toList();
+  }
+
+  List<SeedPracticeExamQuestion> _parsePracticeExamQuestions(Object? value) {
+    if (value is! List) {
+      throw const FormatException('Practice exam questions must be a list.');
+    }
+
+    return value.map((item) {
+      if (item is! Map<String, dynamic>) {
+        throw const FormatException(
+          'Each practice exam question must be an object.',
+        );
+      }
+
+      return SeedPracticeExamQuestion(
+        markdownText: item['markdownText'] as String,
+        explanationMarkdown: item['explanationMarkdown'] as String?,
+        subtopicReference: _parseSubtopicReference(item['subtopic']),
+        answerOptions: _parseAnswerOptions(item['answerOptions']),
+      );
+    }).toList();
+  }
+
+  SeedSubtopicReference? _parseSubtopicReference(Object? value) {
+    if (value == null) {
+      return null;
+    }
+
+    if (value is! Map<String, dynamic>) {
+      throw const FormatException('Practice exam subtopic must be an object.');
+    }
+
+    return SeedSubtopicReference(
+      subjectName: value['subject'] as String,
+      topicName: value['topic'] as String,
+      subtopicName: value['subtopic'] as String,
+    );
   }
 
   List<SeedExamTip> _parseExamTips(Object? value) {
