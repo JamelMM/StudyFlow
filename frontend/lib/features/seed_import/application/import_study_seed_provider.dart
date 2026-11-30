@@ -11,6 +11,11 @@ import 'package:frontend/features/study_content/application/providers/topics_rep
 import 'package:frontend/features/study_content/application/providers/subtopics_repository_provider.dart';
 import 'package:frontend/features/exam/application/providers/exam_sections_repository_provider.dart';
 import 'package:frontend/features/exam/application/providers/exam_tips_repository_provider.dart';
+import 'package:frontend/features/exam/application/providers/practice_exam_answer_options_repository_provider.dart';
+import 'package:frontend/features/exam/application/providers/practice_exam_questions_repository_provider.dart';
+import 'package:frontend/features/exam/application/providers/practice_exams_repository_provider.dart';
+import 'package:frontend/features/seed_import/data/tostore_seed_import_batch_writer.dart';
+import 'package:frontend/features/seed_import/data/tostore_seed_import_checkpoint.dart';
 
 final studySeedParserProvider = Provider<StudySeedParser>((ref) {
   return const StudySeedParser();
@@ -33,5 +38,14 @@ final importStudySeedProvider = Provider<ImportStudySeed>((ref) {
     answerOptionsRepository: ref.watch(answerOptionsRepositoryProvider),
     examSectionsRepository: ref.watch(examSectionsRepositoryProvider),
     examTipsRepository: ref.watch(examTipsRepositoryProvider),
+    practiceExamsRepository: ref.watch(practiceExamsRepositoryProvider),
+    practiceExamQuestionsRepository: ref.watch(
+      practiceExamQuestionsRepositoryProvider,
+    ),
+    practiceExamAnswerOptionsRepository: ref.watch(
+      practiceExamAnswerOptionsRepositoryProvider,
+    ),
+    batchWriter: const ToStoreSeedImportBatchWriter(),
+    checkpoint: const ToStoreSeedImportCheckpoint(),
   );
 });

@@ -22,8 +22,12 @@ class WeaknessService {
     required List<PracticeExamQuestion> questions,
     required List<Subtopic> subtopics,
   }) {
-    final questionsById = {for (final question in questions) question.id: question};
-    final subtopicsById = {for (final subtopic in subtopics) subtopic.id: subtopic};
+    final questionsById = {
+      for (final question in questions) question.id: question,
+    };
+    final subtopicsById = {
+      for (final subtopic in subtopics) subtopic.id: subtopic,
+    };
     final countsBySubtopicId = <String, _AnswerCounts>{};
     var unclassifiedAnswersCount = 0;
 
@@ -108,8 +112,8 @@ class WeaknessService {
 }
 
 class _AnswerCounts {
-  var correct = 0;
-  var total = 0;
+  int correct = 0;
+  int total = 0;
 
   void add(bool isCorrect) {
     total++;

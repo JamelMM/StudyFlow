@@ -42,8 +42,6 @@ Future<void> _loadSubjects() async {
 
   }
 
-  
-
   setState(() {
 
     _subjects = loadedSubjects;

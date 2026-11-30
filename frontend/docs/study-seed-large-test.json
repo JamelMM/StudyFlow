@@ -1,0 +1,678 @@
+{
+  "version": 1,
+  "subjects": [
+    {
+      "name": "Anwendungsentwicklung",
+      "topics": [
+        {
+          "name": "Programmierung - Objektorientierung",
+          "studyNotes": [
+            {
+              "name": "Kapselung",
+              "markdownText": "Kapselung schützt den internen Zustand eines Objekts. Der Zugriff erfolgt über eine klar definierte öffentliche Schnittstelle.\n\n## Vorteile\n\n- Verhindert ungültige Zustände\n- Reduziert Abhängigkeiten\n- Erleichtert spätere Änderungen"
+            },
+            {
+              "name": "Polymorphie",
+              "markdownText": "Polymorphie ermöglicht es, verschiedene konkrete Objekte über einen gemeinsamen Typ zu verwenden.\n\nDer aufrufende Code hängt dadurch vom Vertrag und nicht von der konkreten Implementierung ab."
+            }
+          ],
+          "quiz": {
+            "name": "Objektorientierung Quiz",
+            "questions": [
+              {
+                "markdownText": "Welches Ziel verfolgt **Kapselung** hauptsächlich?",
+                "explanationMarkdown": "Kapselung schützt den internen Zustand und stellt kontrollierte Zugriffsmöglichkeiten bereit.",
+                "answerOptions": [
+                  {
+                    "markdownText": "Den internen Zustand eines Objekts zu schützen",
+                    "isCorrect": true
+                  },
+                  {
+                    "markdownText": "Alle Attribute global verfügbar zu machen",
+                    "isCorrect": false
+                  },
+                  {
+                    "markdownText": "Vererbung vollständig zu vermeiden",
+                    "isCorrect": false
+                  },
+                  {
+                    "markdownText": "Jede Klasse in einer eigenen Anwendung auszuführen",
+                    "isCorrect": false
+                  }
+                ]
+              },
+              {
+                "markdownText": "Was beschreibt **Polymorphie** am besten?",
+                "explanationMarkdown": "Verschiedene Implementierungen können über eine gemeinsame Schnittstelle oder Basisklasse angesprochen werden.",
+                "answerOptions": [
+                  {
+                    "markdownText": "Verschiedene Implementierungen werden über einen gemeinsamen Typ verwendet",
+                    "isCorrect": true
+                  },
+                  {
+                    "markdownText": "Eine Variable darf ihren Wert niemals ändern",
+                    "isCorrect": false
+                  },
+                  {
+                    "markdownText": "Eine Klasse darf keine Methoden besitzen",
+                    "isCorrect": false
+                  },
+                  {
+                    "markdownText": "Alle Objekte müssen dieselben Daten enthalten",
+                    "isCorrect": false
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "Architektur - Repository und Dependency Injection",
+          "studyNotes": [
+            {
+              "name": "Repository Pattern",
+              "markdownText": "Ein Repository kapselt den Datenzugriff hinter einem fachlich passenden Vertrag.\n\nDie Anwendung muss dadurch nicht wissen, ob Daten lokal, aus einer API oder aus einer Testimplementierung stammen."
+            },
+            {
+              "name": "Dependency Injection",
+              "markdownText": "Abhängigkeiten werden von außen bereitgestellt, statt innerhalb einer Klasse erzeugt zu werden.\n\nDas verbessert Austauschbarkeit, Testbarkeit und die Trennung von Verantwortlichkeiten."
+            }
+          ],
+          "quiz": {
+            "name": "Architektur Quiz",
+            "questions": [
+              {
+                "markdownText": "Welche Verantwortung hat ein Repository?",
+                "explanationMarkdown": "Ein Repository kapselt das Laden und Speichern von Daten. Die Benutzeroberfläche hängt nicht direkt von einer konkreten Datenbank ab.",
+                "answerOptions": [
+                  {
+                    "markdownText": "Datenzugriff hinter einem Vertrag zu kapseln",
+                    "isCorrect": true
+                  },
+                  {
+                    "markdownText": "Widgets auf dem Bildschirm zu positionieren",
+                    "isCorrect": false
+                  },
+                  {
+                    "markdownText": "Passwörter im Klartext zu speichern",
+                    "isCorrect": false
+                  },
+                  {
+                    "markdownText": "HTTP grundsätzlich zu vermeiden",
+                    "isCorrect": false
+                  }
+                ]
+              },
+              {
+                "markdownText": "Warum verbessert Dependency Injection die Testbarkeit?",
+                "explanationMarkdown": "Im Test kann eine echte Abhängigkeit durch eine kontrollierbare Fake- oder In-Memory-Implementierung ersetzt werden.",
+                "answerOptions": [
+                  {
+                    "markdownText": "Abhängigkeiten können durch Testimplementierungen ersetzt werden",
+                    "isCorrect": true
+                  },
+                  {
+                    "markdownText": "Jede Methode wird automatisch getestet",
+                    "isCorrect": false
+                  },
+                  {
+                    "markdownText": "Die Anwendung benötigt keine Modelle mehr",
+                    "isCorrect": false
+                  },
+                  {
+                    "markdownText": "Fehler können nicht mehr auftreten",
+                    "isCorrect": false
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Flutter",
+      "topics": [
+        {
+          "name": "Flutter - Widgets und Layout",
+          "studyNotes": [
+            {
+              "name": "Widget Tree",
+              "markdownText": "Flutter beschreibt die Benutzeroberfläche als Baum unveränderlicher Widgets. Bei einer Zustandsänderung wird die betroffene Beschreibung neu aufgebaut."
+            },
+            {
+              "name": "Constraints",
+              "markdownText": "Für Flutter-Layouts gilt vereinfacht:\n\n> Constraints go down. Sizes go up. Parents set positions.\n\nEin Parent gibt Grenzen weiter, das Kind wählt darin seine Größe und der Parent positioniert es."
+            }
+          ],
+          "quiz": {
+            "name": "Flutter Layout Quiz",
+            "questions": [
+              {
+                "markdownText": "Was gibt ein Parent-Widget beim Layout an sein Kind weiter?",
+                "explanationMarkdown": "Der Parent übergibt Constraints. Innerhalb dieser Grenzen bestimmt das Kind seine Größe.",
+                "answerOptions": [
+                  {
+                    "markdownText": "Constraints",
+                    "isCorrect": true
+                  },
+                  {
+                    "markdownText": "Eine SQL-Abfrage",
+                    "isCorrect": false
+                  },
+                  {
+                    "markdownText": "Immer eine feste Bildschirmgröße",
+                    "isCorrect": false
+                  },
+                  {
+                    "markdownText": "Den vollständigen App-Zustand",
+                    "isCorrect": false
+                  }
+                ]
+              },
+              {
+                "markdownText": "Wofür wird ein SingleChildScrollView eingesetzt?",
+                "explanationMarkdown": "Es macht ein einzelnes Kind scrollbar und eignet sich für Inhalte, die größer als der verfügbare Bereich werden können.",
+                "answerOptions": [
+                  {
+                    "markdownText": "Um ein möglicherweise zu großes Kind scrollbar zu machen",
+                    "isCorrect": true
+                  },
+                  {
+                    "markdownText": "Um mehrere Datenbanken zu synchronisieren",
+                    "isCorrect": false
+                  },
+                  {
+                    "markdownText": "Um Riverpod Provider zu erzeugen",
+                    "isCorrect": false
+                  },
+                  {
+                    "markdownText": "Um ein Widget dauerhaft global zu machen",
+                    "isCorrect": false
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "Flutter - Riverpod State Management",
+          "studyNotes": [
+            {
+              "name": "ref.watch",
+              "markdownText": "ref.watch beobachtet einen Provider. Ändert sich dessen Wert, wird der abhängige Teil der Oberfläche neu aufgebaut."
+            },
+            {
+              "name": "Provider Family",
+              "markdownText": "Eine Family erzeugt Providerzustände abhängig von einem Parameter.\n\nBeispiel: Fragen werden anhand einer quizId oder practiceExamId geladen."
+            }
+          ],
+          "quiz": {
+            "name": "Riverpod Quiz",
+            "questions": [
+              {
+                "markdownText": "Was bewirkt **ref.watch(provider)**?",
+                "explanationMarkdown": "Es liest den Provider und registriert eine Abhängigkeit, sodass Änderungen einen Rebuild auslösen können.",
+                "answerOptions": [
+                  {
+                    "markdownText": "Es beobachtet den Provider und reagiert auf Änderungen",
+                    "isCorrect": true
+                  },
+                  {
+                    "markdownText": "Es löscht den Provider sofort",
+                    "isCorrect": false
+                  },
+                  {
+                    "markdownText": "Es schreibt Daten direkt in die Datenbank",
+                    "isCorrect": false
+                  },
+                  {
+                    "markdownText": "Es startet immer eine neue Android Activity",
+                    "isCorrect": false
+                  }
+                ]
+              },
+              {
+                "markdownText": "Wann ist eine **Provider Family** passend?",
+                "explanationMarkdown": "Eine Family wird verwendet, wenn ein Provider einen externen Parameter wie eine ID benötigt.",
+                "answerOptions": [
+                  {
+                    "markdownText": "Wenn der Provider von einem Parameter wie einer ID abhängt",
+                    "isCorrect": true
+                  },
+                  {
+                    "markdownText": "Nur wenn keine Parameter erlaubt sind",
+                    "isCorrect": false
+                  },
+                  {
+                    "markdownText": "Ausschließlich für Farben",
+                    "isCorrect": false
+                  },
+                  {
+                    "markdownText": "Um alle Widgets global zu machen",
+                    "isCorrect": false
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "IT-Grundlagen",
+      "topics": [
+        {
+          "name": "Netzwerk - Protokolle und Dienste",
+          "studyNotes": [
+            {
+              "name": "TCP und UDP",
+              "markdownText": "**TCP** ist verbindungsorientiert und stellt Reihenfolge sowie Zustellung sicher.\n\n**UDP** ist verbindungslos und hat einen kleineren Overhead, garantiert die Zustellung aber nicht."
+            },
+            {
+              "name": "DNS",
+              "markdownText": "DNS löst Namen wie example.org in IP-Adressen auf. Häufige Record-Typen sind A, AAAA, CNAME, MX und TXT."
+            }
+          ],
+          "quiz": {
+            "name": "Netzwerkprotokolle Quiz",
+            "questions": [
+              {
+                "markdownText": "Welche Eigenschaft gehört zu **TCP**?",
+                "explanationMarkdown": "TCP baut eine Verbindung auf und kümmert sich unter anderem um Reihenfolge, Bestätigung und erneute Übertragung.",
+                "answerOptions": [
+                  {
+                    "markdownText": "Verbindungsorientierte, zuverlässige Übertragung",
+                    "isCorrect": true
+                  },
+                  {
+                    "markdownText": "Keine Bestätigung und keine Reihenfolge",
+                    "isCorrect": false
+                  },
+                  {
+                    "markdownText": "Ausschließlich Namensauflösung",
+                    "isCorrect": false
+                  },
+                  {
+                    "markdownText": "Nur lokale Dateiübertragung ohne Netzwerk",
+                    "isCorrect": false
+                  }
+                ]
+              },
+              {
+                "markdownText": "Welche Hauptaufgabe hat **DNS**?",
+                "explanationMarkdown": "DNS übersetzt menschenlesbare Domainnamen in IP-Adressen und kann weitere Informationen zu einer Domain liefern.",
+                "answerOptions": [
+                  {
+                    "markdownText": "Domainnamen in IP-Adressen aufzulösen",
+                    "isCorrect": true
+                  },
+                  {
+                    "markdownText": "Dateien symmetrisch zu verschlüsseln",
+                    "isCorrect": false
+                  },
+                  {
+                    "markdownText": "CPU-Prozesse zu planen",
+                    "isCorrect": false
+                  },
+                  {
+                    "markdownText": "HTML im Browser zu rendern",
+                    "isCorrect": false
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "Datenbanken - Relationale Grundlagen",
+          "studyNotes": [
+            {
+              "name": "Primär- und Fremdschlüssel",
+              "markdownText": "Ein **Primärschlüssel** identifiziert einen Datensatz eindeutig.\n\nEin **Fremdschlüssel** verweist auf einen Schlüssel einer anderen oder derselben Tabelle und bildet Beziehungen ab."
+            },
+            {
+              "name": "Normalisierung",
+              "markdownText": "Normalisierung reduziert Redundanzen und Änderungsanomalien. Daten werden dafür in logisch zusammengehörige Tabellen zerlegt."
+            }
+          ],
+          "quiz": {
+            "name": "Datenbankgrundlagen Quiz",
+            "questions": [
+              {
+                "markdownText": "Welche Aufgabe hat ein **Primärschlüssel**?",
+                "explanationMarkdown": "Ein Primärschlüssel identifiziert jeden Datensatz einer Tabelle eindeutig.",
+                "answerOptions": [
+                  {
+                    "markdownText": "Einen Datensatz eindeutig zu identifizieren",
+                    "isCorrect": true
+                  },
+                  {
+                    "markdownText": "Alle Werte einer Tabelle zu verschlüsseln",
+                    "isCorrect": false
+                  },
+                  {
+                    "markdownText": "Eine Benutzeroberfläche zu erzeugen",
+                    "isCorrect": false
+                  },
+                  {
+                    "markdownText": "Automatisch Backups zu erstellen",
+                    "isCorrect": false
+                  }
+                ]
+              },
+              {
+                "markdownText": "Welches Problem soll **Normalisierung** reduzieren?",
+                "explanationMarkdown": "Normalisierung verringert redundante Speicherung und damit verbundene Einfüge-, Änderungs- und Löschanomalien.",
+                "answerOptions": [
+                  {
+                    "markdownText": "Redundanzen und Änderungsanomalien",
+                    "isCorrect": true
+                  },
+                  {
+                    "markdownText": "Die Anzahl verfügbarer Programmiersprachen",
+                    "isCorrect": false
+                  },
+                  {
+                    "markdownText": "Die Bildschirmauflösung",
+                    "isCorrect": false
+                  },
+                  {
+                    "markdownText": "Die Verwendung von Primärschlüsseln",
+                    "isCorrect": false
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Kommunikationstraining",
+      "topics": [
+        {
+          "name": "Gesprächsführung - Fragetechniken",
+          "studyNotes": [
+            {
+              "name": "Offene und geschlossene Fragen",
+              "markdownText": "**Offene Fragen** fördern ausführliche Antworten und beginnen oft mit einem W-Fragewort.\n\n**Geschlossene Fragen** führen meist zu kurzen, eindeutigen Antworten."
+            },
+            {
+              "name": "Aktives Zuhören",
+              "markdownText": "Aktives Zuhören umfasst aufmerksames Wahrnehmen, Paraphrasieren, Nachfragen und das Spiegeln wichtiger Aussagen oder Gefühle."
+            }
+          ],
+          "quiz": {
+            "name": "Fragetechniken Quiz",
+            "questions": [
+              {
+                "markdownText": "Welche Frage ist eine **offene Frage**?",
+                "explanationMarkdown": "Die Frage nach dem gewünschten Ergebnis lässt eine ausführliche Antwort zu und gibt keine festen Antwortmöglichkeiten vor.",
+                "answerOptions": [
+                  {
+                    "markdownText": "Welches Ergebnis möchten Sie erreichen?",
+                    "isCorrect": true
+                  },
+                  {
+                    "markdownText": "Ist das Problem gelöst?",
+                    "isCorrect": false
+                  },
+                  {
+                    "markdownText": "Haben Sie die Datei geöffnet?",
+                    "isCorrect": false
+                  },
+                  {
+                    "markdownText": "Soll ich fortfahren?",
+                    "isCorrect": false
+                  }
+                ]
+              },
+              {
+                "markdownText": "Was gehört zum **aktiven Zuhören**?",
+                "explanationMarkdown": "Beim Paraphrasieren wird die Aussage in eigenen Worten wiedergegeben. Dadurch können Verständnisfehler früh erkannt werden.",
+                "answerOptions": [
+                  {
+                    "markdownText": "Die Aussage in eigenen Worten zusammenzufassen",
+                    "isCorrect": true
+                  },
+                  {
+                    "markdownText": "Das Gespräch sofort zu unterbrechen",
+                    "isCorrect": false
+                  },
+                  {
+                    "markdownText": "Nur auf die eigene Antwort zu warten",
+                    "isCorrect": false
+                  },
+                  {
+                    "markdownText": "Jede Aussage ungeprüft zu bestätigen",
+                    "isCorrect": false
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "Kommunikation - Konflikte und Feedback",
+          "studyNotes": [
+            {
+              "name": "Ich-Botschaften",
+              "markdownText": "Eine Ich-Botschaft beschreibt die eigene Wahrnehmung, Wirkung und ein konkretes Bedürfnis, ohne die andere Person pauschal anzugreifen."
+            },
+            {
+              "name": "Konstruktives Feedback",
+              "markdownText": "Gutes Feedback ist konkret, beobachtbar, zeitnah und respektvoll. Es trennt Verhalten von der Bewertung der Person."
+            }
+          ],
+          "quiz": {
+            "name": "Konflikte und Feedback Quiz",
+            "questions": [
+              {
+                "markdownText": "Welche Formulierung ist am ehesten eine **Ich-Botschaft**?",
+                "explanationMarkdown": "Die Formulierung beschreibt eine konkrete Situation und deren Wirkung aus der eigenen Perspektive, ohne die andere Person pauschal abzuwerten.",
+                "answerOptions": [
+                  {
+                    "markdownText": "Ich kann die Aufgabe schwer planen, wenn sich die Anforderungen kurzfristig ändern.",
+                    "isCorrect": true
+                  },
+                  {
+                    "markdownText": "Du machst grundsätzlich alles falsch.",
+                    "isCorrect": false
+                  },
+                  {
+                    "markdownText": "Niemand kann mit dir arbeiten.",
+                    "isCorrect": false
+                  },
+                  {
+                    "markdownText": "Du bist immer unzuverlässig.",
+                    "isCorrect": false
+                  }
+                ]
+              },
+              {
+                "markdownText": "Welche Eigenschaft hat **konstruktives Feedback**?",
+                "explanationMarkdown": "Konstruktives Feedback bezieht sich auf beobachtbares Verhalten und liefert eine Grundlage für konkrete Verbesserungen.",
+                "answerOptions": [
+                  {
+                    "markdownText": "Es beschreibt konkretes, beobachtbares Verhalten",
+                    "isCorrect": true
+                  },
+                  {
+                    "markdownText": "Es bewertet ausschließlich die Persönlichkeit",
+                    "isCorrect": false
+                  },
+                  {
+                    "markdownText": "Es wird möglichst lange zurückgehalten",
+                    "isCorrect": false
+                  },
+                  {
+                    "markdownText": "Es enthält keine nachvollziehbaren Beispiele",
+                    "isCorrect": false
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "WISO",
+      "topics": [
+        {
+          "name": "Arbeitsrecht - Vertrag und Kündigung",
+          "studyNotes": [
+            {
+              "name": "Arbeitsvertrag",
+              "markdownText": "Ein Arbeitsvertrag regelt unter anderem Tätigkeit, Vergütung, Arbeitszeit, Urlaub und Kündigungsbedingungen.\n\nViele wesentliche Bedingungen müssen dokumentiert werden."
+            },
+            {
+              "name": "Kündigung",
+              "markdownText": "Eine Kündigung beendet ein Arbeitsverhältnis einseitig. Dabei sind Form, Frist und gegebenenfalls Kündigungsschutz zu beachten."
+            }
+          ],
+          "quiz": {
+            "name": "Arbeitsrecht Quiz",
+            "questions": [
+              {
+                "markdownText": "Was wird typischerweise in einem **Arbeitsvertrag** geregelt?",
+                "explanationMarkdown": "Der Arbeitsvertrag enthält wesentliche Rechte und Pflichten, beispielsweise Tätigkeit, Vergütung und Arbeitszeit.",
+                "answerOptions": [
+                  {
+                    "markdownText": "Tätigkeit, Vergütung und Arbeitszeit",
+                    "isCorrect": true
+                  },
+                  {
+                    "markdownText": "Nur die private Wohnadresse des Vorgesetzten",
+                    "isCorrect": false
+                  },
+                  {
+                    "markdownText": "Ausschließlich die Produktpreise des Unternehmens",
+                    "isCorrect": false
+                  },
+                  {
+                    "markdownText": "Die Passwörter aller Beschäftigten",
+                    "isCorrect": false
+                  }
+                ]
+              },
+              {
+                "markdownText": "Welche Aussage zur **Kündigung** ist richtig?",
+                "explanationMarkdown": "Bei einer Kündigung müssen gesetzliche, tarifliche oder vertragliche Vorgaben berücksichtigt werden. Dazu gehören insbesondere Form und Fristen.",
+                "answerOptions": [
+                  {
+                    "markdownText": "Form und Kündigungsfrist müssen berücksichtigt werden",
+                    "isCorrect": true
+                  },
+                  {
+                    "markdownText": "Eine Kündigung ist immer mündlich ausreichend",
+                    "isCorrect": false
+                  },
+                  {
+                    "markdownText": "Kündigungsfristen existieren grundsätzlich nicht",
+                    "isCorrect": false
+                  },
+                  {
+                    "markdownText": "Nur Beschäftigte dürfen ein Arbeitsverhältnis kündigen",
+                    "isCorrect": false
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "Wirtschaft - Unternehmensformen",
+          "studyNotes": [
+            {
+              "name": "Einzelunternehmen",
+              "markdownText": "Ein Einzelunternehmen wird von einer natürlichen Person geführt. Die Gründung ist vergleichsweise einfach, allerdings kann eine persönliche Haftung bestehen."
+            },
+            {
+              "name": "GmbH",
+              "markdownText": "Die GmbH ist eine Kapitalgesellschaft mit eigener Rechtspersönlichkeit. Grundsätzlich haftet die Gesellschaft mit ihrem Vermögen."
+            }
+          ],
+          "quiz": {
+            "name": "Unternehmensformen Quiz",
+            "questions": [
+              {
+                "markdownText": "Welche Aussage passt zum **Einzelunternehmen**?",
+                "explanationMarkdown": "Das Einzelunternehmen wird von einer Person betrieben und kann mit einer persönlichen Haftung verbunden sein.",
+                "answerOptions": [
+                  {
+                    "markdownText": "Es wird von einer natürlichen Person geführt",
+                    "isCorrect": true
+                  },
+                  {
+                    "markdownText": "Es benötigt zwingend mehrere Gesellschafter",
+                    "isCorrect": false
+                  },
+                  {
+                    "markdownText": "Es ist immer eine Aktiengesellschaft",
+                    "isCorrect": false
+                  },
+                  {
+                    "markdownText": "Es besitzt niemals wirtschaftliche Verantwortung",
+                    "isCorrect": false
+                  }
+                ]
+              },
+              {
+                "markdownText": "Welche Art von Unternehmen ist eine **GmbH**?",
+                "explanationMarkdown": "Die Gesellschaft mit beschränkter Haftung gehört zu den Kapitalgesellschaften und ist eine eigene juristische Person.",
+                "answerOptions": [
+                  {
+                    "markdownText": "Eine Kapitalgesellschaft",
+                    "isCorrect": true
+                  },
+                  {
+                    "markdownText": "Eine Behörde",
+                    "isCorrect": false
+                  },
+                  {
+                    "markdownText": "Ein Tarifvertrag",
+                    "isCorrect": false
+                  },
+                  {
+                    "markdownText": "Eine natürliche Person",
+                    "isCorrect": false
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "examSections": [
+    {
+      "name": "AP1",
+      "tips": [
+        {
+          "name": "Aufgaben zuerst überblicken",
+          "markdownText": "- Lies zuerst alle Aufgaben.\n- Markiere Schlüsselwörter.\n- Plane die verfügbare Zeit.\n- Beginne anschließend mit sicheren Aufgaben."
+        },
+        {
+          "name": "Antworten begründen",
+          "markdownText": "Nenne nicht nur das Ergebnis. Verwende Fachbegriffe und erkläre den Zusammenhang in kurzen, klaren Sätzen."
+        }
+      ]
+    },
+    {
+      "name": "AP2",
+      "tips": [
+        {
+          "name": "Zeit kontrollieren",
+          "markdownText": "Teile die verfügbare Zeit nach Punkten auf und reserviere am Ende einige Minuten zur Kontrolle."
+        },
+        {
+          "name": "Antworten prüfen",
+          "markdownText": "Prüfe, ob jede Teilfrage beantwortet wurde und deine Antwort wirklich zur Fragestellung passt."
+        }
+      ]
+    }
+  ]
+}
