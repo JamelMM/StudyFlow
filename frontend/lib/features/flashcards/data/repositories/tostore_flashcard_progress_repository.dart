@@ -1,0 +1,120 @@
+import 'package:frontend/core/database/studyflow_database.dart';
+import 'package:frontend/features/flashcards/domain/models/flashcard_progress.dart';
+import 'package:frontend/features/flashcards/domain/repositories/flashcard_progress_repository.dart';
+import 'package:tostore/tostore.dart';
+
+class ToStoreFlashcardProgressRepository
+    implements FlashcardProgressRepository {
+  ToStoreFlashcardProgressRepository({this.database});
+
+  static const _tableName = 'flashcard_progress';
+  final ToStore? database;
+
+  ToStore get _db => database ?? StudyFlowDatabase.db;
+
+  FlashcardProgress _mapRow(Map<String, dynamic> row) {
+    final lastReviewedAt = row['lastReviewedAt'];
+
+    return FlashcardProgress(
+      id: row['id'].toString(),
+      flashcardId: row['flashcardId'].toString(),
+      repetitions: int.parse(row['repetitions'].toString()),
+      intervalDays: int.parse(row['intervalDays'].toString()),
+      easeFactor: double.parse(row['easeFactor'].toString()),
+      nextReviewAt: DateTime.parse(row['nextReviewAt'].toString()),
+      lastReviewedAt: lastReviewedAt == null
+          ? null
+          : DateTime.parse(lastReviewedAt.toString()),
+    );
+  }
+
+  @override
+  Future<FlashcardProgress?> getProgressByFlashcardId(
+    String flashcardId,
+  ) async {
+    final result = await _db.query(_tableName);
+    final rows = result.data
+        .where((row) => row['flashcardId'].toString() == flashcardId)
+        .toList();
+
+    return rows.isEmpty ? null : _mapRow(rows.first);
+  }
+
+  @override
+  Stream<FlashcardProgress?> watchProgressByFlashcardId(String flashcardId) {
+    return _db.query(_tableName).watch().map((rows) {
+      final matchingRows = rows
+          .where((row) => row['flashcardId'].toString() == flashcardId)
+          .toList();
+
+      return matchingRows.isEmpty ? null : _mapRow(matchingRows.first);
+    });
+  }
+
+  @override
+  Future<FlashcardProgress> saveProgress({
+    required String flashcardId,
+    required int repetitions,
+    required int intervalDays,
+    required double easeFactor,
+    required DateTime nextReviewAt,
+    DateTime? lastReviewedAt,
+  }) async {
+    final existing = await getProgressByFlashcardId(flashcardId);
+    final data = {
+      'flashcardId': flashcardId,
+      'repetitions': repetitions,
+      'intervalDays': intervalDays,
+      'easeFactor': easeFactor,
+      'nextReviewAt': nextReviewAt.toIso8601String(),
+      'lastReviewedAt': lastReviewedAt?.toIso8601String(),
+    };
+
+    if (existing == null) {
+      final result = await _db.insert(_tableName, data);
+
+      if (result.hasErrors) {
+        throw Exception('Could not create flashcard progress.');
+      }
+
+      return FlashcardProgress(
+        id: result.firstPrimaryKey.toString(),
+        flashcardId: flashcardId,
+        repetitions: repetitions,
+        intervalDays: intervalDays,
+        easeFactor: easeFactor,
+        nextReviewAt: nextReviewAt,
+        lastReviewedAt: lastReviewedAt,
+      );
+    }
+
+    final result = await _db
+        .update(_tableName, data)
+        .where('id', '=', existing.id);
+
+    if (result.hasErrors) {
+      throw Exception('Could not update flashcard progress.');
+    }
+
+    return FlashcardProgress(
+      id: existing.id,
+      flashcardId: flashcardId,
+      repetitions: repetitions,
+      intervalDays: intervalDays,
+      easeFactor: easeFactor,
+      nextReviewAt: nextReviewAt,
+      lastReviewedAt: lastReviewedAt,
+    );
+  }
+
+  @override
+  Future<void> removeProgressByFlashcardId(String flashcardId) async {
+    final result = await _db
+        .delete(_tableName)
+        .where('flashcardId', '=', flashcardId);
+
+    if (result.hasErrors) {
+      throw Exception('Could not delete flashcard progress.');
+    }
+  }
+}
