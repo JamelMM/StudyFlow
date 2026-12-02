@@ -59,6 +59,62 @@ final subtopicSchema = TableSchema(
   ],
 );
 
+final flashcardSchema = TableSchema(
+  name: 'flashcards',
+  primaryKeyConfig: PrimaryKeyConfig(
+    name: 'id',
+    type: PrimaryKeyType.timestampBased,
+  ),
+  fields: [
+    FieldSchema(name: 'subtopicId', type: DataType.text, nullable: false),
+    FieldSchema(name: 'frontMarkdown', type: DataType.text, nullable: false),
+    FieldSchema(name: 'backMarkdown', type: DataType.text, nullable: false),
+    FieldSchema(name: 'createdAt', type: DataType.text, nullable: false),
+    FieldSchema(name: 'updatedAt', type: DataType.text, nullable: true),
+  ],
+  foreignKeys: [
+    ForeignKeySchema(
+      name: 'fk_flashcards_subtopic',
+      fields: ['subtopicId'],
+      referencedTable: 'subtopics',
+      referencedFields: ['id'],
+      onDelete: ForeignKeyCascadeAction.cascade,
+      onUpdate: ForeignKeyCascadeAction.cascade,
+    ),
+  ],
+);
+
+final flashcardProgressSchema = TableSchema(
+  name: 'flashcard_progress',
+  primaryKeyConfig: PrimaryKeyConfig(
+    name: 'id',
+    type: PrimaryKeyType.timestampBased,
+  ),
+  fields: [
+    FieldSchema(
+      name: 'flashcardId',
+      type: DataType.text,
+      nullable: false,
+      unique: true,
+    ),
+    FieldSchema(name: 'repetitions', type: DataType.integer, nullable: false),
+    FieldSchema(name: 'intervalDays', type: DataType.integer, nullable: false),
+    FieldSchema(name: 'easeFactor', type: DataType.double, nullable: false),
+    FieldSchema(name: 'nextReviewAt', type: DataType.text, nullable: false),
+    FieldSchema(name: 'lastReviewedAt', type: DataType.text, nullable: true),
+  ],
+  foreignKeys: [
+    ForeignKeySchema(
+      name: 'fk_flashcard_progress_flashcard',
+      fields: ['flashcardId'],
+      referencedTable: 'flashcards',
+      referencedFields: ['id'],
+      onDelete: ForeignKeyCascadeAction.cascade,
+      onUpdate: ForeignKeyCascadeAction.cascade,
+    ),
+  ],
+);
+
 final studyNoteSchema = TableSchema(
   name: 'study_notes',
   primaryKeyConfig: PrimaryKeyConfig(
@@ -395,6 +451,8 @@ final studyFlowSchemas = [
   subjectSchema,
   topicSchema,
   subtopicSchema,
+  flashcardSchema,
+  flashcardProgressSchema,
   studyNoteSchema,
   quizSchema,
   questionSchema,
