@@ -33,6 +33,11 @@ class ToStoreFlashcardProgressRepository
     String flashcardId,
   ) async {
     final result = await _db.query(_tableName);
+
+    if (result.hasErrors) {
+      throw Exception('Could not read flashcard progress: ${result.message}');
+    }
+
     final rows = result.data
         .where((row) => row['flashcardId'].toString() == flashcardId)
         .toList();
@@ -74,7 +79,9 @@ class ToStoreFlashcardProgressRepository
       final result = await _db.insert(_tableName, data);
 
       if (result.hasErrors) {
-        throw Exception('Could not create flashcard progress.');
+        throw Exception(
+          'Could not create flashcard progress: ${result.message}',
+        );
       }
 
       return FlashcardProgress(
@@ -93,7 +100,7 @@ class ToStoreFlashcardProgressRepository
         .where('id', '=', existing.id);
 
     if (result.hasErrors) {
-      throw Exception('Could not update flashcard progress.');
+      throw Exception('Could not update flashcard progress: ${result.message}');
     }
 
     return FlashcardProgress(
@@ -114,7 +121,7 @@ class ToStoreFlashcardProgressRepository
         .where('flashcardId', '=', flashcardId);
 
     if (result.hasErrors) {
-      throw Exception('Could not delete flashcard progress.');
+      throw Exception('Could not delete flashcard progress: ${result.message}');
     }
   }
 }

@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:frontend/features/flashcards/application/controllers/flashcard_progress_controller.dart';
 import 'package:frontend/features/flashcards/domain/models/flashcard_progress.dart';
+import 'package:frontend/features/flashcards/domain/models/flashcard_rating.dart';
 import 'package:frontend/features/flashcards/domain/repositories/flashcard_progress_repository.dart';
 
 void main() {
@@ -41,11 +42,49 @@ void main() {
 
       expect(repository.removedFlashcardId, 'flashcard-1');
     });
+
+    test('rates a flashcard and saves its next review', () async {
+      final reviewedAt = DateTime(2026, 12, 5, 12);
+      final repository = _FakeFlashcardProgressRepository(
+        existingProgress: FlashcardProgress(
+          id: 'progress-1',
+          flashcardId: 'flashcard-1',
+          repetitions: 2,
+          intervalDays: 3,
+          easeFactor: 2.5,
+          nextReviewAt: reviewedAt,
+          lastReviewedAt: DateTime(2026, 12, 2),
+        ),
+      );
+      final controller = FlashcardProgressController(
+        progressRepository: repository,
+        flashcardId: 'flashcard-1',
+      );
+
+      await controller.rateFlashcard(
+        rating: FlashcardRating.again,
+        reviewedAt: reviewedAt,
+      );
+
+      expect(repository.requestedFlashcardId, 'flashcard-1');
+      expect(repository.receivedFlashcardId, 'flashcard-1');
+      expect(repository.receivedRepetitions, 0);
+      expect(repository.receivedIntervalDays, 0);
+      expect(repository.receivedEaseFactor, closeTo(2.3, 0.0001));
+      expect(
+        repository.receivedNextReviewAt,
+        reviewedAt.add(const Duration(minutes: 10)),
+      );
+      expect(repository.receivedLastReviewedAt, reviewedAt);
+    });
   });
 }
 
 class _FakeFlashcardProgressRepository extends Fake
     implements FlashcardProgressRepository {
+  _FakeFlashcardProgressRepository({this.existingProgress});
+
+  final FlashcardProgress? existingProgress;
   String? receivedFlashcardId;
   int? receivedRepetitions;
   int? receivedIntervalDays;
@@ -53,6 +92,15 @@ class _FakeFlashcardProgressRepository extends Fake
   DateTime? receivedNextReviewAt;
   DateTime? receivedLastReviewedAt;
   String? removedFlashcardId;
+  String? requestedFlashcardId;
+
+  @override
+  Future<FlashcardProgress?> getProgressByFlashcardId(
+    String flashcardId,
+  ) async {
+    requestedFlashcardId = flashcardId;
+    return existingProgress;
+  }
 
   @override
   Future<FlashcardProgress> saveProgress({
