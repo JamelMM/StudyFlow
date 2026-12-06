@@ -22,7 +22,7 @@ void main() {
       expect(result.lastReviewedAt, reviewedAt);
     });
 
-    test('schedules Hard with a shorter interval and lower ease', () {
+    test('schedules Hard sooner without changing ease', () {
       final result = service.calculate(
         currentProgress: _existingProgress(),
         rating: FlashcardRating.hard,
@@ -30,9 +30,9 @@ void main() {
       );
 
       expect(result.repetitions, 3);
-      expect(result.intervalDays, 4);
-      expect(result.easeFactor, closeTo(2.35, 0.0001));
-      expect(result.nextReviewAt, reviewedAt.add(const Duration(days: 4)));
+      expect(result.intervalDays, 2);
+      expect(result.easeFactor, 2.5);
+      expect(result.nextReviewAt, reviewedAt.add(const Duration(days: 2)));
     });
 
     test('schedules Good using the current ease factor', () {
@@ -48,17 +48,17 @@ void main() {
       expect(result.nextReviewAt, reviewedAt.add(const Duration(days: 8)));
     });
 
-    test('schedules Easy with a longer interval and higher ease', () {
+    test('schedules Easy using the increased ease factor', () {
       final result = service.calculate(
-        currentProgress: _existingProgress(),
+        currentProgress: _existingProgress(intervalDays: 30),
         rating: FlashcardRating.easy,
         reviewedAt: reviewedAt,
       );
 
       expect(result.repetitions, 3);
-      expect(result.intervalDays, 10);
+      expect(result.intervalDays, 80);
       expect(result.easeFactor, closeTo(2.65, 0.0001));
-      expect(result.nextReviewAt, reviewedAt.add(const Duration(days: 10)));
+      expect(result.nextReviewAt, reviewedAt.add(const Duration(days: 80)));
     });
 
     test('uses deterministic initial intervals for new cards', () {
@@ -91,12 +91,15 @@ void main() {
   });
 }
 
-FlashcardProgress _existingProgress({double easeFactor = 2.5}) {
+FlashcardProgress _existingProgress({
+  double easeFactor = 2.5,
+  int intervalDays = 3,
+}) {
   return FlashcardProgress(
     id: 'progress-1',
     flashcardId: 'flashcard-1',
     repetitions: 2,
-    intervalDays: 3,
+    intervalDays: intervalDays,
     easeFactor: easeFactor,
     nextReviewAt: DateTime(2026, 12, 5),
     lastReviewedAt: DateTime(2026, 12, 2),
