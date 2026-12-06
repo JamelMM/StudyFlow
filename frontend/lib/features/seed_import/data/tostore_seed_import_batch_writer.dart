@@ -6,6 +6,26 @@ import 'package:tostore/tostore.dart';
 class ToStoreSeedImportBatchWriter implements SeedImportBatchWriter {
   const ToStoreSeedImportBatchWriter();
 
+  static const _maxBatchSize = 250;
+
+  @override
+  Future<List<String>> addFlashcards({
+    required String subtopicId,
+    required List<SeedFlashcard> flashcards,
+  }) async {
+    final createdAt = DateTime.now().toIso8601String();
+    return _insert('flashcards', [
+      for (final flashcard in flashcards)
+        {
+          'subtopicId': subtopicId,
+          'frontMarkdown': flashcard.frontMarkdown,
+          'backMarkdown': flashcard.backMarkdown,
+          'createdAt': createdAt,
+          'updatedAt': null,
+        },
+    ]);
+  }
+
   @override
   Future<List<String>> addStudyNotes({
     required String subtopicId,
@@ -36,6 +56,25 @@ class ToStoreSeedImportBatchWriter implements SeedImportBatchWriter {
           'questionId': questionId,
           'markdownText': answer.markdownText,
           'isCorrect': answer.isCorrect,
+          'createdAt': createdAt,
+          'updatedAt': null,
+        },
+    ]);
+  }
+
+  @override
+  Future<List<String>> addQuizQuestions({
+    required String quizId,
+    required List<SeedQuizQuestionBatchItem> questions,
+  }) async {
+    final createdAt = DateTime.now().toIso8601String();
+    return _insert('questions', [
+      for (final item in questions)
+        {
+          'quizId': quizId,
+          'subtopicId': item.subtopicId,
+          'markdownText': item.question.markdownText,
+          'explanationMarkdown': item.question.explanationMarkdown,
           'createdAt': createdAt,
           'updatedAt': null,
         },
@@ -78,6 +117,25 @@ class ToStoreSeedImportBatchWriter implements SeedImportBatchWriter {
     ]);
   }
 
+  @override
+  Future<List<String>> addPracticeExamQuestions({
+    required String practiceExamId,
+    required List<SeedPracticeExamQuestionBatchItem> questions,
+  }) async {
+    final createdAt = DateTime.now().toIso8601String();
+    return _insert('practice_exam_questions', [
+      for (final item in questions)
+        {
+          'practiceExamId': practiceExamId,
+          'subtopicId': item.subtopicId,
+          'markdownText': item.question.markdownText,
+          'explanationMarkdown': item.question.explanationMarkdown,
+          'createdAt': createdAt,
+          'updatedAt': null,
+        },
+    ]);
+  }
+
   Future<List<String>> _insert(
     String tableName,
     List<Map<String, dynamic>> rows,
@@ -86,32 +144,53 @@ class ToStoreSeedImportBatchWriter implements SeedImportBatchWriter {
       return const [];
     }
 
-    final result = await StudyFlowDatabase.db.batchInsert(
-      tableName,
-      rows,
-      allowPartialErrors: false,
-    );
+    final insertedIds = <String>[];
+    for (var start = 0; start < rows.length; start += _maxBatchSize) {
+      final end = (start + _maxBatchSize).clamp(0, rows.length);
+      final result = await StudyFlowDatabase.db.batchInsert(
+        tableName,
+        rows.sublist(start, end),
+        allowPartialErrors: false,
+      );
 
-    if (result.hasErrors) {
-      final insertedIds = result.statuses
+      final chunkIds = result.statuses
           .map((status) => status.primaryKey)
           .whereType<String>()
           .toList();
-      for (final id in insertedIds.reversed) {
-        await StudyFlowDatabase.db.delete(tableName).where('id', '=', id);
+      insertedIds.addAll(chunkIds);
+
+      if (result.hasErrors) {
+        for (final id in insertedIds.reversed) {
+          await StudyFlowDatabase.db.delete(tableName).where('id', '=', id);
+        }
+        throw Exception(
+          'Could not batch import $tableName: ${_formatStatuses(result)}',
+        );
       }
-      throw Exception(
-        'Could not batch import $tableName: ${_formatStatuses(result)}',
-      );
     }
 
-    return result.statuses
-        .map((status) => status.primaryKey)
-        .whereType<String>()
-        .toList();
+    return insertedIds;
   }
 
   String _formatStatuses(DbResult result) {
     return result.statuses.map((status) => status.message).join(', ');
+  }
+
+  @override
+  Future<List<String>> addSubtopics({
+    required String topicId,
+    required List<SeedSubtopic> subtopics,
+  }) async {
+    final createdAt = DateTime.now().toIso8601String();
+
+    return _insert('subtopics', [
+      for (final subtopic in subtopics)
+        {
+          'topicId': topicId,
+          'name': subtopic.name,
+          'createdAt': createdAt,
+          'updatedAt': null,
+        },
+    ]);
   }
 }

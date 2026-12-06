@@ -18,7 +18,7 @@ void main() {
       );
     });
 
-    test('rejects a question with fewer than four answer options', () async {
+    test('rejects a question with fewer than three answer options', () async {
       final question = _question();
       final validator = _createValidator(
         questions: [question],
@@ -26,14 +26,13 @@ void main() {
           question.id: [
             _answer(id: 'answer-1', isCorrect: true),
             _answer(id: 'answer-2'),
-            _answer(id: 'answer-3'),
           ],
         },
       );
 
       final error = await validator('exam-1');
 
-      expect(error, 'Every question needs at least 4 answer options.');
+      expect(error, 'Every question needs at least 3 answer options.');
     });
 
     test('rejects a question without a correct answer', () async {
@@ -74,7 +73,7 @@ void main() {
       expect(error, 'Every question needs exactly one correct answer.');
     });
 
-    test('accepts every question with four options and one correct', () async {
+    test('accepts every question with three options and one correct', () async {
       final firstQuestion = _question();
       final secondQuestion = _question(id: 'question-2');
       final validator = _createValidator(
@@ -84,7 +83,6 @@ void main() {
             _answer(id: 'answer-1', isCorrect: true),
             _answer(id: 'answer-2'),
             _answer(id: 'answer-3'),
-            _answer(id: 'answer-4'),
           ],
           secondQuestion.id: [
             _answer(id: 'answer-5', questionId: secondQuestion.id),
@@ -94,8 +92,6 @@ void main() {
               isCorrect: true,
             ),
             _answer(id: 'answer-7', questionId: secondQuestion.id),
-            _answer(id: 'answer-8', questionId: secondQuestion.id),
-            _answer(id: 'answer-9', questionId: secondQuestion.id),
           ],
         },
       );

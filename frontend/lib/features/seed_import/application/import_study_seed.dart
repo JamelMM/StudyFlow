@@ -4,6 +4,10 @@ import 'package:frontend/features/seed_import/application/study_seed_validation.
 import 'package:frontend/features/seed_import/application/seed_import_progress.dart';
 import 'package:frontend/features/seed_import/application/seed_import_batch_writer.dart';
 import 'package:frontend/features/seed_import/application/seed_import_checkpoint.dart';
+import 'package:frontend/features/seed_import/application/seed_import_transaction.dart';
+import 'package:frontend/features/flashcards/domain/models/flashcard.dart';
+import 'package:frontend/features/flashcards/domain/repositories/flashcards_repository.dart';
+import 'package:frontend/features/quiz/domain/models/question.dart';
 import 'package:frontend/features/quiz/domain/repositories/answer_options_repository.dart';
 import 'package:frontend/features/quiz/domain/repositories/questions_repository.dart';
 import 'package:frontend/features/quiz/domain/repositories/quizzes_repository.dart';
@@ -15,6 +19,7 @@ import 'package:frontend/features/exam/domain/repositories/exam_tips_repository.
 import 'package:frontend/features/exam/domain/repositories/practice_exam_answer_options_repository.dart';
 import 'package:frontend/features/exam/domain/repositories/practice_exam_questions_repository.dart';
 import 'package:frontend/features/exam/domain/repositories/practice_exams_repository.dart';
+import 'package:frontend/features/exam/domain/models/practice_exam_question.dart';
 import 'package:frontend/features/study_content/domain/models/subtopic.dart';
 import 'package:frontend/features/study_content/domain/repositories/subtopics_repository.dart';
 
@@ -26,6 +31,7 @@ class ImportStudySeed {
     required this.topicsRepository,
     required this.subtopicsRepository,
     required this.studyNotesRepository,
+    required this.flashcardsRepository,
     required this.quizzesRepository,
     required this.questionsRepository,
     required this.answerOptionsRepository,
@@ -36,6 +42,7 @@ class ImportStudySeed {
     required this.practiceExamAnswerOptionsRepository,
     this.batchWriter,
     this.checkpoint = const DirectSeedImportCheckpoint(),
+    this.transaction = const DirectSeedImportTransaction(),
   });
 
   final StudySeedParser parser;
@@ -44,6 +51,7 @@ class ImportStudySeed {
   final TopicsRepository topicsRepository;
   final SubtopicsRepository subtopicsRepository;
   final StudyNotesRepository studyNotesRepository;
+  final FlashcardsRepository flashcardsRepository;
   final QuizzesRepository quizzesRepository;
   final QuestionsRepository questionsRepository;
   final AnswerOptionsRepository answerOptionsRepository;
@@ -54,6 +62,7 @@ class ImportStudySeed {
   final PracticeExamAnswerOptionsRepository practiceExamAnswerOptionsRepository;
   final SeedImportBatchWriter? batchWriter;
   final SeedImportCheckpoint checkpoint;
+  final SeedImportTransaction transaction;
 
   static const _maxCreateAttempts = 8;
 
@@ -133,10 +142,14 @@ class ImportStudySeed {
     final rollbackActions = <Future<void> Function()>[];
 
     try {
-      await _importSubjects(seed, report, rollbackActions);
-      await _importExamSections(seed, report, rollbackActions);
+      await transaction.run(() async {
+        await _importSubjects(seed, report, rollbackActions);
+        await _importExamSections(seed, report, rollbackActions);
+      });
     } catch (_) {
-      await _rollback(rollbackActions);
+      if (!transaction.handlesRollback) {
+        await _rollback(rollbackActions);
+      }
       rethrow;
     }
 
@@ -178,40 +191,77 @@ class ImportStudySeed {
         );
         report('Topic: ${seedTopic.name}', created: existingTopic == null);
 
-        final subtopicsByName = <String, Subtopic>{};
+        final existingSubtopics = await subtopicsRepository
+            .getSubtopicsByTopicId(topic.id);
+
+        final missingSeedSubtopics = seedTopic.subtopics.where((seedSubtopic) {
+          return _findByName(existingSubtopics, seedSubtopic.name) == null;
+        }).toList();
+
+        final createdSubtopics = await _addSubtopics(
+          topic.id,
+          missingSeedSubtopics,
+          rollbackActions,
+        );
+
+        final subtopicsByName = <String, Subtopic>{
+          for (final subtopic in [...existingSubtopics, ...createdSubtopics])
+            _normalize(subtopic.name): subtopic,
+        };
+
+        final createdSubtopicNames = {
+          for (final subtopic in missingSeedSubtopics)
+            _normalize(subtopic.name),
+        };
 
         for (final seedSubtopic in seedTopic.subtopics) {
-          final existingSubtopics = await subtopicsRepository
-              .getSubtopicsByTopicId(topic.id);
-          final existingSubtopic = _findByName(
-            existingSubtopics,
-            seedSubtopic.name,
-          );
-          final subtopic = await _existingOrCreate(
-            existing: existingSubtopic,
-            create: () => subtopicsRepository.addSubtopic(
-              topicId: topic.id,
-              name: seedSubtopic.name,
-            ),
-            remove: (item) => subtopicsRepository.removeSubtopic(item.id),
-            rollbackActions: rollbackActions,
-          );
-          subtopicsByName[seedSubtopic.name.trim().toLowerCase()] = subtopic;
+          final normalizedName = _normalize(seedSubtopic.name);
+          final subtopic = subtopicsByName[normalizedName]!;
+
           report(
             'Subtopic: ${seedSubtopic.name}',
-            created: existingSubtopic == null,
+            created: createdSubtopicNames.contains(normalizedName),
           );
 
           final existingNotes = await studyNotesRepository
               .getStudyNotesBySubtopicId(subtopic.id);
+
           final missingNotes = seedSubtopic.studyNotes
               .where((note) => _findByName(existingNotes, note.name) == null)
               .toList();
+
           await _addStudyNotes(subtopic.id, missingNotes, rollbackActions);
+
           for (final seedNote in seedSubtopic.studyNotes) {
             report(
               'Study note: ${seedNote.name}',
               created: missingNotes.contains(seedNote),
+            );
+          }
+
+          final existingFlashcards = await flashcardsRepository
+              .getFlashcardsBySubtopicId(subtopic.id);
+          final missingFlashcards = <SeedFlashcard>[];
+          for (final seedFlashcard in seedSubtopic.flashcards) {
+            final existingFlashcard = _findByFrontMarkdown(
+              existingFlashcards,
+              seedFlashcard.frontMarkdown,
+            );
+            if (existingFlashcard == null) {
+              missingFlashcards.add(seedFlashcard);
+            } else if (_normalize(existingFlashcard.backMarkdown) !=
+                _normalize(seedFlashcard.backMarkdown)) {
+              throw FormatException(
+                'Flashcard "${seedFlashcard.frontMarkdown}" already exists '
+                'with different back text.',
+              );
+            }
+          }
+          await _addFlashcards(subtopic.id, missingFlashcards, rollbackActions);
+          for (final seedFlashcard in seedSubtopic.flashcards) {
+            report(
+              'Flashcard',
+              created: missingFlashcards.contains(seedFlashcard),
             );
           }
         }
@@ -238,31 +288,51 @@ class ImportStudySeed {
         );
         report('Quiz: ${seedQuiz.name}', created: existingQuiz == null);
 
+        final existingQuestions = await questionsRepository
+            .getQuestionsByQuizId(quiz.id);
+        final missingQuestionItems = <SeedQuizQuestionBatchItem>[];
+
         for (final seedQuestion in seedQuiz.questions) {
           final requestedSubtopicName = seedQuestion.subtopicName?.trim();
           final questionSubtopic =
               requestedSubtopicName == null || requestedSubtopicName.isEmpty
               ? subtopicsByName.values.single
-              : subtopicsByName[requestedSubtopicName.toLowerCase()]!;
-
-          final existingQuestions = await questionsRepository
-              .getQuestionsByQuizId(quiz.id);
+              : subtopicsByName[_normalize(requestedSubtopicName)]!;
           final existingQuestion = _findByMarkdown(
             existingQuestions,
             seedQuestion.markdownText,
           );
-          final question = await _existingOrCreate(
-            existing: existingQuestion,
-            create: () => questionsRepository.addQuestion(
-              quizId: quiz.id,
-              subtopicId: questionSubtopic.id,
-              markdownText: seedQuestion.markdownText,
-              explanationMarkdown: seedQuestion.explanationMarkdown,
-            ),
-            remove: (item) => questionsRepository.removeQuestion(item.id),
-            rollbackActions: rollbackActions,
+          if (existingQuestion == null) {
+            missingQuestionItems.add(
+              SeedQuizQuestionBatchItem(
+                question: seedQuestion,
+                subtopicId: questionSubtopic.id,
+              ),
+            );
+          }
+        }
+
+        final createdQuestions = await _addQuizQuestions(
+          quiz.id,
+          missingQuestionItems,
+          rollbackActions,
+        );
+        final questionsByMarkdown = <String, Question>{
+          for (final question in [...existingQuestions, ...createdQuestions])
+            _normalize(question.markdownText): question,
+        };
+        final createdQuestionTexts = {
+          for (final item in missingQuestionItems)
+            _normalize(item.question.markdownText),
+        };
+
+        for (final seedQuestion in seedQuiz.questions) {
+          final normalizedText = _normalize(seedQuestion.markdownText);
+          final question = questionsByMarkdown[normalizedText]!;
+          report(
+            'Quiz question',
+            created: createdQuestionTexts.contains(normalizedText),
           );
-          report('Quiz question', created: existingQuestion == null);
 
           final existingAnswers = await answerOptionsRepository
               .getAnswerOptionsByQuestionId(question.id);
@@ -348,29 +418,48 @@ class ImportStudySeed {
           created: existingExam == null,
         );
 
+        final existingQuestions = await practiceExamQuestionsRepository
+            .getQuestionsByPracticeExamId(practiceExam.id);
+        final missingQuestionItems = <SeedPracticeExamQuestionBatchItem>[];
+
         for (final seedQuestion in seedPracticeExam.questions) {
-          final subtopicId = await _resolveSubtopicId(
-            seedQuestion.subtopicReference,
-          );
-          final existingQuestions = await practiceExamQuestionsRepository
-              .getQuestionsByPracticeExamId(practiceExam.id);
           final existingQuestion = _findByMarkdown(
             existingQuestions,
             seedQuestion.markdownText,
           );
-          final question = await _existingOrCreate(
-            existing: existingQuestion,
-            create: () => practiceExamQuestionsRepository.addQuestion(
-              practiceExamId: practiceExam.id,
-              subtopicId: subtopicId,
-              markdownText: seedQuestion.markdownText,
-              explanationMarkdown: seedQuestion.explanationMarkdown,
-            ),
-            remove: (item) =>
-                practiceExamQuestionsRepository.removeQuestion(item.id),
-            rollbackActions: rollbackActions,
+          if (existingQuestion == null) {
+            missingQuestionItems.add(
+              SeedPracticeExamQuestionBatchItem(
+                question: seedQuestion,
+                subtopicId: await _resolveSubtopicId(
+                  seedQuestion.subtopicReference,
+                ),
+              ),
+            );
+          }
+        }
+
+        final createdQuestions = await _addPracticeExamQuestions(
+          practiceExam.id,
+          missingQuestionItems,
+          rollbackActions,
+        );
+        final questionsByMarkdown = <String, PracticeExamQuestion>{
+          for (final question in [...existingQuestions, ...createdQuestions])
+            _normalize(question.markdownText): question,
+        };
+        final createdQuestionTexts = {
+          for (final item in missingQuestionItems)
+            _normalize(item.question.markdownText),
+        };
+
+        for (final seedQuestion in seedPracticeExam.questions) {
+          final normalizedText = _normalize(seedQuestion.markdownText);
+          final question = questionsByMarkdown[normalizedText]!;
+          report(
+            'Practice exam question',
+            created: createdQuestionTexts.contains(normalizedText),
           );
-          report('Practice exam question', created: existingQuestion == null);
 
           final existingAnswers = await practiceExamAnswerOptionsRepository
               .getAnswerOptionsByQuestionId(question.id);
@@ -443,6 +532,66 @@ class ImportStudySeed {
     return subtopic.id;
   }
 
+  Future<List<Subtopic>> _addSubtopics(
+    String topicId,
+    List<SeedSubtopic> subtopics,
+    List<Future<void> Function()> rollbackActions,
+  ) async {
+    if (subtopics.isEmpty) {
+      return const [];
+    }
+
+    final writer = batchWriter;
+
+    if (writer != null) {
+      final ids = await writer.addSubtopics(
+        topicId: topicId,
+        subtopics: subtopics,
+      );
+
+      if (ids.length != subtopics.length) {
+        throw Exception('Could not batch import all subtopics.');
+      }
+
+      final createdAt = DateTime.now();
+      final createdSubtopics = <Subtopic>[];
+
+      for (var index = 0; index < subtopics.length; index++) {
+        final subtopic = Subtopic(
+          id: ids[index],
+          topicId: topicId,
+          name: subtopics[index].name,
+          createdAt: createdAt,
+        );
+
+        createdSubtopics.add(subtopic);
+        rollbackActions.add(
+          () => subtopicsRepository.removeSubtopic(subtopic.id),
+        );
+      }
+
+      await checkpoint.flush();
+      return createdSubtopics;
+    }
+
+    final createdSubtopics = <Subtopic>[];
+
+    for (final seedSubtopic in subtopics) {
+      final created = await _createWithRetry(
+        () => subtopicsRepository.addSubtopic(
+          topicId: topicId,
+          name: seedSubtopic.name,
+        ),
+      );
+
+      createdSubtopics.add(created);
+      rollbackActions.add(() => subtopicsRepository.removeSubtopic(created.id));
+    }
+
+    await checkpoint.flush();
+    return createdSubtopics;
+  }
+
   Future<void> _addStudyNotes(
     String subtopicId,
     List<SeedStudyNote> notes,
@@ -472,6 +621,93 @@ class ImportStudySeed {
         () => studyNotesRepository.removeStudyNote(created.id),
       );
     }
+  }
+
+  Future<void> _addFlashcards(
+    String subtopicId,
+    List<SeedFlashcard> flashcards,
+    List<Future<void> Function()> rollbackActions,
+  ) async {
+    if (flashcards.isEmpty) return;
+    final writer = batchWriter;
+    if (writer != null) {
+      final ids = await writer.addFlashcards(
+        subtopicId: subtopicId,
+        flashcards: flashcards,
+      );
+      if (ids.length != flashcards.length) {
+        throw Exception('Could not batch import all flashcards.');
+      }
+      for (final id in ids) {
+        rollbackActions.add(() => flashcardsRepository.removeFlashcard(id));
+      }
+      return;
+    }
+    for (final flashcard in flashcards) {
+      final created = await _createWithRetry(
+        () => flashcardsRepository.addFlashcard(
+          subtopicId: subtopicId,
+          frontMarkdown: flashcard.frontMarkdown,
+          backMarkdown: flashcard.backMarkdown,
+        ),
+      );
+      rollbackActions.add(
+        () => flashcardsRepository.removeFlashcard(created.id),
+      );
+    }
+  }
+
+  Future<List<Question>> _addQuizQuestions(
+    String quizId,
+    List<SeedQuizQuestionBatchItem> questions,
+    List<Future<void> Function()> rollbackActions,
+  ) async {
+    if (questions.isEmpty) return const [];
+    final writer = batchWriter;
+    if (writer != null) {
+      final ids = await writer.addQuizQuestions(
+        quizId: quizId,
+        questions: questions,
+      );
+      if (ids.length != questions.length) {
+        throw Exception('Could not batch import all quiz questions.');
+      }
+      final createdAt = DateTime.now();
+      final createdQuestions = <Question>[];
+      for (var index = 0; index < questions.length; index++) {
+        final item = questions[index];
+        final question = Question(
+          id: ids[index],
+          quizId: quizId,
+          subtopicId: item.subtopicId,
+          markdownText: item.question.markdownText,
+          explanationMarkdown: item.question.explanationMarkdown,
+          createdAt: createdAt,
+        );
+        createdQuestions.add(question);
+        rollbackActions.add(
+          () => questionsRepository.removeQuestion(question.id),
+        );
+      }
+      await checkpoint.flush();
+      return createdQuestions;
+    }
+
+    final createdQuestions = <Question>[];
+    for (final item in questions) {
+      final created = await _createWithRetry(
+        () => questionsRepository.addQuestion(
+          quizId: quizId,
+          subtopicId: item.subtopicId,
+          markdownText: item.question.markdownText,
+          explanationMarkdown: item.question.explanationMarkdown,
+        ),
+      );
+      createdQuestions.add(created);
+      rollbackActions.add(() => questionsRepository.removeQuestion(created.id));
+    }
+    await checkpoint.flush();
+    return createdQuestions;
   }
 
   Future<void> _addQuizAnswers(
@@ -570,6 +806,61 @@ class ImportStudySeed {
     }
   }
 
+  Future<List<PracticeExamQuestion>> _addPracticeExamQuestions(
+    String practiceExamId,
+    List<SeedPracticeExamQuestionBatchItem> questions,
+    List<Future<void> Function()> rollbackActions,
+  ) async {
+    if (questions.isEmpty) return const [];
+    final writer = batchWriter;
+    if (writer != null) {
+      final ids = await writer.addPracticeExamQuestions(
+        practiceExamId: practiceExamId,
+        questions: questions,
+      );
+      if (ids.length != questions.length) {
+        throw Exception('Could not batch import all practice exam questions.');
+      }
+      final createdAt = DateTime.now();
+      final createdQuestions = <PracticeExamQuestion>[];
+      for (var index = 0; index < questions.length; index++) {
+        final item = questions[index];
+        final question = PracticeExamQuestion(
+          id: ids[index],
+          practiceExamId: practiceExamId,
+          subtopicId: item.subtopicId,
+          markdownText: item.question.markdownText,
+          explanationMarkdown: item.question.explanationMarkdown,
+          createdAt: createdAt,
+        );
+        createdQuestions.add(question);
+        rollbackActions.add(
+          () => practiceExamQuestionsRepository.removeQuestion(question.id),
+        );
+      }
+      await checkpoint.flush();
+      return createdQuestions;
+    }
+
+    final createdQuestions = <PracticeExamQuestion>[];
+    for (final item in questions) {
+      final created = await _createWithRetry(
+        () => practiceExamQuestionsRepository.addQuestion(
+          practiceExamId: practiceExamId,
+          subtopicId: item.subtopicId,
+          markdownText: item.question.markdownText,
+          explanationMarkdown: item.question.explanationMarkdown,
+        ),
+      );
+      createdQuestions.add(created);
+      rollbackActions.add(
+        () => practiceExamQuestionsRepository.removeQuestion(created.id),
+      );
+    }
+    await checkpoint.flush();
+    return createdQuestions;
+  }
+
   Future<void> _rollback(List<Future<void> Function()> actions) async {
     Object? firstError;
     for (final action in actions.reversed) {
@@ -606,6 +897,19 @@ class ImportStudySeed {
     return null;
   }
 
+  Flashcard? _findByFrontMarkdown(
+    Iterable<Flashcard> items,
+    String frontMarkdown,
+  ) {
+    final normalizedText = _normalize(frontMarkdown);
+    for (final item in items) {
+      if (_normalize(item.frontMarkdown) == normalizedText) {
+        return item;
+      }
+    }
+    return null;
+  }
+
   String _normalize(String value) => value.trim().toLowerCase();
 
   int _countItems(StudySeed seed) {
@@ -615,7 +919,7 @@ class ImportStudySeed {
       for (final topic in subject.topics) {
         count++;
         for (final subtopic in topic.subtopics) {
-          count += 1 + subtopic.studyNotes.length;
+          count += 1 + subtopic.studyNotes.length + subtopic.flashcards.length;
         }
         final quiz = topic.quiz;
         if (quiz != null) {

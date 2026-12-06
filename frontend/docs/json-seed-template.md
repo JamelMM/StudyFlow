@@ -1,5 +1,28 @@
 # StudyFlow JSON Seed Template
 
+## Flashcards
+
+Each subtopic may include a `flashcards` list. It can be imported separately by
+reusing the existing subject, topic and subtopic names and leaving
+`studyNotes` empty and `quiz` as `null`.
+
+```json
+{
+  "name": "Encapsulation",
+  "studyNotes": [],
+  "flashcards": [
+    {
+      "frontMarkdown": "What is encapsulation?",
+      "backMarkdown": "Protecting internal state behind a controlled interface."
+    }
+  ]
+}
+```
+
+The importer skips a flashcard when the same normalized front text already
+exists in that subtopic. If the front exists with different back text, the
+import is rejected instead of silently overwriting content.
+
 Use this template to prepare study content that can be imported into StudyFlow.
 
 The JSON seed can create:

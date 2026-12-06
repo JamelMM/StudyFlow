@@ -141,9 +141,9 @@ class StudySeedValidation {
         return 'Practice exam subtopic references cannot contain empty names.';
       }
 
-      if (question.answerOptions.length < 4) {
+      if (question.answerOptions.length < 3) {
         return 'Every question in practice exam "${practiceExam.name}" '
-            'needs at least 4 answer options.';
+            'needs at least 3 answer options.';
       }
 
       final duplicateAnswer = _duplicateName(
@@ -237,6 +237,22 @@ class StudySeedValidation {
       if (duplicateNote != null) {
         return 'Study note "$duplicateNote" is duplicated in subtopic '
             '"${subtopic.name}".';
+      }
+
+      final duplicateFlashcard = _duplicateName(
+        subtopic.flashcards.map((flashcard) => flashcard.frontMarkdown),
+      );
+      if (duplicateFlashcard != null) {
+        return 'Flashcard "$duplicateFlashcard" is duplicated in subtopic '
+            '"${subtopic.name}".';
+      }
+
+      for (final flashcard in subtopic.flashcards) {
+        if (flashcard.frontMarkdown.trim().isEmpty ||
+            flashcard.backMarkdown.trim().isEmpty) {
+          return 'Flashcards in subtopic "${subtopic.name}" cannot have '
+              'empty front or back text.';
+        }
       }
     }
 
