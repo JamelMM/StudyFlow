@@ -40,7 +40,51 @@ void main() {
       'Question references unknown subtopic "SQL" in topic "Programming".',
     );
   });
+
+  test('parses flashcards inside a subtopic', () {
+    final seed = parser.parse(_flashcardSeedJson);
+    final flashcards =
+        seed.subjects.single.topics.single.subtopics.single.flashcards;
+
+    expect(flashcards, hasLength(2));
+    expect(flashcards.first.frontMarkdown, 'What is encapsulation?');
+    expect(flashcards.first.backMarkdown, 'Protecting internal state.');
+    expect(validation.validate(seed), isNull);
+  });
 }
+
+const _flashcardSeedJson = '''
+{
+  "version": 1,
+  "subjects": [
+    {
+      "name": "Application Development",
+      "topics": [
+        {
+          "name": "Programming",
+          "subtopics": [
+            {
+              "name": "OOP",
+              "studyNotes": [],
+              "flashcards": [
+                {
+                  "frontMarkdown": "What is encapsulation?",
+                  "backMarkdown": "Protecting internal state."
+                },
+                {
+                  "frontMarkdown": "What is polymorphism?",
+                  "backMarkdown": "One interface, multiple forms."
+                }
+              ]
+            }
+          ],
+          "quiz": null
+        }
+      ]
+    }
+  ]
+}
+''';
 
 const _legacySeedJson = '''
 {

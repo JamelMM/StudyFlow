@@ -16,6 +16,8 @@ import 'package:frontend/features/exam/application/providers/practice_exam_quest
 import 'package:frontend/features/exam/application/providers/practice_exams_repository_provider.dart';
 import 'package:frontend/features/seed_import/data/tostore_seed_import_batch_writer.dart';
 import 'package:frontend/features/seed_import/data/tostore_seed_import_checkpoint.dart';
+import 'package:frontend/features/seed_import/data/tostore_seed_import_transaction.dart';
+import 'package:frontend/features/flashcards/application/providers/flashcards_repository_provider.dart';
 
 final studySeedParserProvider = Provider<StudySeedParser>((ref) {
   return const StudySeedParser();
@@ -33,6 +35,7 @@ final importStudySeedProvider = Provider<ImportStudySeed>((ref) {
     topicsRepository: ref.watch(topicsRepositoryProvider),
     subtopicsRepository: ref.watch(subtopicsRepositoryProvider),
     studyNotesRepository: ref.watch(studyNotesRepositoryProvider),
+    flashcardsRepository: ref.watch(flashcardsRepositoryProvider),
     quizzesRepository: ref.watch(quizzesRepositoryProvider),
     questionsRepository: ref.watch(questionsRepositoryProvider),
     answerOptionsRepository: ref.watch(answerOptionsRepositoryProvider),
@@ -47,5 +50,6 @@ final importStudySeedProvider = Provider<ImportStudySeed>((ref) {
     ),
     batchWriter: const ToStoreSeedImportBatchWriter(),
     checkpoint: const ToStoreSeedImportCheckpoint(),
+    transaction: const ToStoreSeedImportTransaction(),
   );
 });

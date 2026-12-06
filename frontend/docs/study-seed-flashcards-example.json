@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "subjects": [
+    {
+      "name": "Application Development",
+      "topics": [
+        {
+          "name": "Object-Oriented Programming",
+          "subtopics": [
+            {
+              "name": "Encapsulation",
+              "studyNotes": [],
+              "flashcards": [
+                {
+                  "frontMarkdown": "What is encapsulation?",
+                  "backMarkdown": "Encapsulation protects an object's internal state behind a controlled public interface."
+                },
+                {
+                  "frontMarkdown": "Why are fields often private?",
+                  "backMarkdown": "To prevent uncontrolled state changes and preserve class invariants."
+                }
+              ]
+            }
+          ],
+          "quiz": null
+        }
+      ]
+    }
+  ]
+}

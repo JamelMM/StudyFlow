@@ -173,6 +173,7 @@ class StudySeedParser {
         SeedSubtopic(
           name: 'General',
           studyNotes: _parseStudyNotes(topicJson['studyNotes']),
+          flashcards: _parseFlashcards(topicJson['flashcards']),
         ),
       ];
     }
@@ -189,6 +190,28 @@ class StudySeedParser {
       return SeedSubtopic(
         name: item['name'] as String,
         studyNotes: _parseStudyNotes(item['studyNotes']),
+        flashcards: _parseFlashcards(item['flashcards']),
+      );
+    }).toList();
+  }
+
+  List<SeedFlashcard> _parseFlashcards(Object? value) {
+    if (value == null) {
+      return [];
+    }
+
+    if (value is! List) {
+      throw const FormatException('flashcards must be a list.');
+    }
+
+    return value.map((item) {
+      if (item is! Map<String, dynamic>) {
+        throw const FormatException('Each flashcard must be an object.');
+      }
+
+      return SeedFlashcard(
+        frontMarkdown: item['frontMarkdown'] as String,
+        backMarkdown: item['backMarkdown'] as String,
       );
     }).toList();
   }

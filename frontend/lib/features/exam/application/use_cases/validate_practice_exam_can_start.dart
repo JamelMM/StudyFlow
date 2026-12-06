@@ -1,7 +1,7 @@
 import 'package:frontend/features/exam/domain/repositories/practice_exam_answer_options_repository.dart';
 import 'package:frontend/features/exam/domain/repositories/practice_exam_questions_repository.dart';
 
-const minimumPracticeExamAnswerOptions = 4;
+const minimumPracticeExamAnswerOptions = 3;
 
 class ValidatePracticeExamCanStart {
   const ValidatePracticeExamCanStart({

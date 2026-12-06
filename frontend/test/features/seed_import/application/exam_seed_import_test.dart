@@ -19,6 +19,7 @@ import 'package:frontend/features/study_content/domain/repositories/study_notes_
 import 'package:frontend/features/study_content/domain/repositories/subjects_repository.dart';
 import 'package:frontend/features/study_content/domain/repositories/subtopics_repository.dart';
 import 'package:frontend/features/study_content/domain/repositories/topics_repository.dart';
+import 'package:frontend/features/flashcards/domain/repositories/flashcards_repository.dart';
 
 void main() {
   test('imports an exam-only seed with Markdown tips', () async {
@@ -33,6 +34,7 @@ void main() {
       topicsRepository: unusedRepositories,
       subtopicsRepository: unusedRepositories,
       studyNotesRepository: unusedRepositories,
+      flashcardsRepository: unusedRepositories,
       quizzesRepository: unusedRepositories,
       questionsRepository: unusedRepositories,
       answerOptionsRepository: unusedRepositories,
@@ -112,6 +114,7 @@ void main() {
       topicsRepository: unusedRepositories,
       subtopicsRepository: unusedRepositories,
       studyNotesRepository: unusedRepositories,
+      flashcardsRepository: unusedRepositories,
       quizzesRepository: unusedRepositories,
       questionsRepository: unusedRepositories,
       answerOptionsRepository: unusedRepositories,
@@ -154,6 +157,7 @@ void main() {
       topicsRepository: unusedRepositories,
       subtopicsRepository: unusedRepositories,
       studyNotesRepository: unusedRepositories,
+      flashcardsRepository: unusedRepositories,
       quizzesRepository: unusedRepositories,
       questionsRepository: unusedRepositories,
       answerOptionsRepository: unusedRepositories,
@@ -411,6 +415,7 @@ class _UnusedStudyRepositories
         TopicsRepository,
         SubtopicsRepository,
         StudyNotesRepository,
+        FlashcardsRepository,
         QuizzesRepository,
         QuestionsRepository,
         AnswerOptionsRepository {

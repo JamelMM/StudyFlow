@@ -85,10 +85,25 @@ class SeedTopic {
 }
 
 class SeedSubtopic {
-  const SeedSubtopic({required this.name, required this.studyNotes});
+  const SeedSubtopic({
+    required this.name,
+    required this.studyNotes,
+    required this.flashcards,
+  });
 
   final String name;
   final List<SeedStudyNote> studyNotes;
+  final List<SeedFlashcard> flashcards;
+}
+
+class SeedFlashcard {
+  const SeedFlashcard({
+    required this.frontMarkdown,
+    required this.backMarkdown,
+  });
+
+  final String frontMarkdown;
+  final String backMarkdown;
 }
 
 class SeedStudyNote {
