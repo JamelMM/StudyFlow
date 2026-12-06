@@ -3,6 +3,7 @@ import 'package:frontend/features/study_content/presentation/screens/subject_scr
 import 'package:frontend/features/app_shell/presentation/widgets/mode_card.dart';
 import 'package:frontend/features/seed_import/presentation/import_seed_screen.dart';
 import 'package:frontend/features/exam/presentation/screens/exam_sections_screen.dart';
+import 'package:frontend/features/flashcards/presentation/screens/flashcard_review_screen.dart';
 import 'package:frontend/core/widgets/responsive_layout.dart';
 
 class ModeSelectionScreen extends StatelessWidget {
@@ -16,6 +17,19 @@ class ModeSelectionScreen extends StatelessWidget {
         centerTitle: true,
         actions: [
           IconButton(
+            tooltip: 'Review flashcards',
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) => const FlashcardReviewScreen(),
+                ),
+              );
+            },
+            icon: const Icon(Icons.style_outlined),
+          ),
+          IconButton(
+            tooltip: 'Import JSON file',
             onPressed: () {
               Navigator.push(
                 context,

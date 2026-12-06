@@ -57,6 +57,13 @@ class ToStoreFlashcardProgressRepository
   }
 
   @override
+  Stream<List<FlashcardProgress>> watchAllProgress() {
+    return _db.query(_tableName).watch().map((rows) {
+      return rows.map(_mapRow).toList();
+    });
+  }
+
+  @override
   Future<FlashcardProgress> saveProgress({
     required String flashcardId,
     required int repetitions,

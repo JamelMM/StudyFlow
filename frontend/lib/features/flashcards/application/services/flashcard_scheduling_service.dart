@@ -28,6 +28,7 @@ class FlashcardSchedulingService {
     final repetitions = currentProgress?.repetitions ?? 0;
     final intervalDays = currentProgress?.intervalDays ?? 0;
     final easeFactor = currentProgress?.easeFactor ?? initialEaseFactor;
+    final easyEaseFactor = _clampEase(easeFactor + 0.15);
 
     return switch (rating) {
       FlashcardRating.again => FlashcardSchedule(
@@ -39,8 +40,8 @@ class FlashcardSchedulingService {
       ),
       FlashcardRating.hard => _scheduleInDays(
         repetitions: repetitions + 1,
-        intervalDays: math.max(1, (intervalDays * 1.2).round()),
-        easeFactor: _clampEase(easeFactor - 0.15),
+        intervalDays: math.max(1, (intervalDays * 0.5).round()),
+        easeFactor: easeFactor,
         reviewedAt: reviewedAt,
       ),
       FlashcardRating.good => _scheduleInDays(
@@ -53,8 +54,8 @@ class FlashcardSchedulingService {
         repetitions: repetitions + 1,
         intervalDays: repetitions == 0
             ? 4
-            : math.max(4, (intervalDays * easeFactor * 1.3).round()),
-        easeFactor: _clampEase(easeFactor + 0.15),
+            : math.max(4, (intervalDays * easyEaseFactor).round()),
+        easeFactor: easyEaseFactor,
         reviewedAt: reviewedAt,
       ),
     };

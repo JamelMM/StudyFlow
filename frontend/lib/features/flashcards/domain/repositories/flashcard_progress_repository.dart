@@ -5,6 +5,8 @@ abstract class FlashcardProgressRepository {
 
   Stream<FlashcardProgress?> watchProgressByFlashcardId(String flashcardId);
 
+  Stream<List<FlashcardProgress>> watchAllProgress();
+
   Future<FlashcardProgress> saveProgress({
     required String flashcardId,
     required int repetitions,

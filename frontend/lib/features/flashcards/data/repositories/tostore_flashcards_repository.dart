@@ -75,6 +75,13 @@ class ToStoreFlashcardsRepository implements FlashcardsRepository {
   }
 
   @override
+  Stream<List<Flashcard>> watchAllFlashcards() {
+    return _db.query(_tableName).watch().map((rows) {
+      return rows.map(_mapRow).toList();
+    });
+  }
+
+  @override
   Future<void> updateFlashcard({
     required String id,
     required String subtopicId,
