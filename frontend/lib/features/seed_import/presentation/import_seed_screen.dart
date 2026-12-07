@@ -89,7 +89,10 @@ class _ImportSeedScreenState extends ConsumerState<ImportSeedScreen> {
       ScaffoldMessenger.of(
         context,
       ).showSnackBar(appErrorSnackBar(error.message));
-    } catch (_) {
+    } catch (error, stackTrace) {
+      debugPrint('Seed import failed: $error');
+      debugPrintStack(stackTrace: stackTrace);
+
       if (!mounted) {
         return;
       }
@@ -97,7 +100,9 @@ class _ImportSeedScreenState extends ConsumerState<ImportSeedScreen> {
       ScaffoldMessenger.of(context).clearSnackBars();
       ScaffoldMessenger.of(
         context,
-      ).showSnackBar(appErrorSnackBar('Could not import seed.'));
+      ).showSnackBar(
+        appErrorSnackBar('Could not import seed: ${_errorMessage(error)}'),
+      );
     } finally {
       if (mounted) {
         setState(() {
@@ -106,6 +111,19 @@ class _ImportSeedScreenState extends ConsumerState<ImportSeedScreen> {
         });
       }
     }
+  }
+
+  String _errorMessage(Object error) {
+    final message = error.toString();
+    const prefixes = ['Exception: ', 'DbException: '];
+
+    for (final prefix in prefixes) {
+      if (message.startsWith(prefix)) {
+        return message.substring(prefix.length);
+      }
+    }
+
+    return message;
   }
 
   Future<void> _importSeedFromFile() async {

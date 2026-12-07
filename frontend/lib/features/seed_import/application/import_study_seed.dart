@@ -87,7 +87,10 @@ class ImportStudySeed {
   }
 
   bool _isToStoreCreateError(Object error) {
-    return error.toString().toLowerCase().contains('could not create');
+    final message = error.toString().toLowerCase();
+    return message.contains('could not create') ||
+        message.contains('failed to generate primary key') ||
+        message.contains('unable to generate id');
   }
 
   Future<T> _existingOrCreate<T>({
