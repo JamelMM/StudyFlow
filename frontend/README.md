@@ -33,12 +33,22 @@ Core backend during V1 development.
 - Create and edit Practice Exam questions and explanations
 - Optionally associate exam questions with a Subtopic
 - Create, edit, and delete answer options
-- Require at least four options and exactly one correct answer
+- Require at least three options and exactly one correct answer
 - Run complete Practice Exam simulations offline
 - Move backwards and forwards while preserving selected answers
 - Show immediate feedback, explanations, final score, and percentage
+- Persist completed attempts and selected answers
+- Browse attempt history and inspect previous results
+- Calculate accuracy and weaknesses by Subtopic and Topic
+- Recommend relevant notes and filtered quizzes after mistakes
 
-Attempt persistence and history are the next Exam Mode milestones.
+#### Flashcards
+
+- Create, edit, and delete Flashcards inside Subtopics
+- Review all due cards from one global queue
+- Reveal answers with a card-flip animation
+- Rate cards with Again, Hard, Good, and Easy
+- Schedule reviews from persisted progress and review intervals
 
 #### Shared Application Features
 
@@ -79,7 +89,8 @@ StartScreen
                -> Question and answer management
                -> PracticeExamPlayScreen
                   -> PracticeExamResultScreen
-            -> History (planned)
+            -> History -> Attempt detail and weakness recommendations
+   -> Flashcard Review -> Global due-card queue
 ```
 
 ### Data Model
@@ -216,9 +227,24 @@ Legacy Topics containing `studyNotes` directly remain valid. Their notes are
 placed in an automatically created `General` Subtopic. With multiple Subtopics,
 every question must name an existing Subtopic from the same Topic.
 
-Practice Exams, attempts, and flashcards are not part of the importer yet.
-Reimporting the same seed can duplicate child content. Large imports also do not
-show detailed progress yet and should not be interrupted.
+The importer supports Study content, Flashcards, Exam Tips, and Practice Exams.
+High-volume child records are inserted in chunks of at most 250 rows. The whole
+operation records every created item and rolls them back in reverse order when
+any write fails. Each batch is written atomically by ToStore.
+Reimporting reuses matching parent entities and skips matching Flashcards.
+
+#### Importer Engineering Note
+
+Android verification exposed two ToStore edge cases: timestamp-based primary
+key generation can fail transiently while its ID pool is warming up, and a
+global transaction cannot validate a batched child foreign key against a parent
+created earlier in that same transaction. The importer now retries only the
+known transient key-generation errors, writes atomic chunks, and records every
+created item for reverse-order compensating rollback. Real persistence and
+validation errors still fail immediately and are shown in the import screen.
+
+The investigation, trade-offs, and rejected global-transaction approach are
+documented in [JSON Seed Import Plan](docs/architecture/json-seed-import-plan.md#implementation-retrospective-tostore-batches-and-foreign-keys).
 
 ### Local Database Version
 
@@ -235,13 +261,17 @@ flutter analyze
 flutter test
 ```
 
-The current suite has 26 passing tests. It covers:
+The current suite has 55 passing tests. It covers:
 
 - Old and new JSON seed formats
 - Optional question explanations
 - Unknown Subtopic rejection
 - Practice Exam data loading and validation
 - Practice Exam controllers
+- Attempt persistence and rollback
+- Weakness calculation and recommendations
+- Flashcard scheduling and the global review queue
+- Batched seed parsing, validation, and compensating rollback
 - Subtopic selection behaviour
 
 ### Run and Build
@@ -267,15 +297,16 @@ The current application version is `1.0.0+1`.
 
 ### Next V1 Steps
 
-- Add `ExamAttempt` and `ExamAttemptAnswer`
-- Persist completed Practice Exams and selected answers
-- Add attempt list and detail screens
-- Calculate basic accuracy by Subtopic and Topic
-- Recommend relevant notes and filtered Topic Quizzes after mistakes
-- Add flashcards with Again, Hard, Good, and Easy
-- Import Practice Exams and flashcards from JSON
-- Add import progress, duplicate protection, and recoverable errors
-- Finish Android phone and tablet release QA
+- [x] Persist Practice Exam attempts and selected answers
+- [x] Add attempt history, detail, and weakness analysis
+- [x] Add Flashcards with Again, Hard, Good, and Easy
+- [x] Add a global due-card review queue
+- [x] Import Practice Exams and Flashcards from JSON
+- [x] Add import rollback, duplicate protection, and batched writes
+- [ ] Test one complete large StudyFlow seed on a physical Android device
+- [ ] Add faster drawer navigation to Quizzes and Flashcards
+- [ ] Finish Android phone and tablet release QA
+- [ ] Generate and distribute the final V1 release APK
 
 ---
 
@@ -356,9 +387,26 @@ befindet sich unter:
 Alte Topics mit direkten `studyNotes` bleiben kompatibel. Ihre Notizen werden
 beim Import einem automatisch erzeugten Subtopic `General` zugeordnet.
 
-Practice Exams, Versuche und Karteikarten werden noch nicht importiert. Ein
-erneuter Import kann untergeordnete Inhalte duplizieren. Grosse Imports zeigen
-noch keinen detaillierten Fortschritt und sollten nicht unterbrochen werden.
+Der Importer unterstuetzt Lerninhalte, Karteikarten, Pruefungstipps und Practice
+Exams. Grosse Kind-Datensaetze werden in Bloecken von maximal 250 Zeilen
+geschrieben. Jedes neu angelegte Element wird protokolliert und bei einem Fehler
+in umgekehrter Reihenfolge entfernt; ToStore schreibt jeden Batch atomar.
+Vorhandene Elternelemente und identische Karteikarten werden beim erneuten
+Import wiederverwendet.
+
+#### Technische Erkenntnis Zum Importer
+
+Die Android-Pruefung zeigte zwei ToStore-Randfaelle: Die zeitbasierte
+Primaerschluessel-Erzeugung kann waehrend des Aufbaus ihres ID-Pools kurzzeitig
+fehlschlagen. Ausserdem kann eine globale Transaktion den Fremdschluessel eines
+Batch-Kinddatensatzes nicht gegen ein zuvor in derselben Transaktion erzeugtes
+Elternelement pruefen. Der Importer wiederholt deshalb nur bekannte temporaere
+Schluesselfehler, schreibt atomare Bloecke und protokolliert alle neuen Elemente
+fuer einen kompensierenden Rollback in umgekehrter Reihenfolge. Echte
+Persistenz- und Validierungsfehler werden weiterhin sofort angezeigt.
+
+Untersuchung und Abwaegungen stehen im
+[JSON Seed Import Plan](docs/architecture/json-seed-import-plan.md#implementation-retrospective-tostore-batches-and-foreign-keys).
 
 ### Lokale Datenbank
 
@@ -402,17 +450,18 @@ Android-Release-APK erstellen:
 flutter build apk --release
 ```
 
-Die aktuelle Testsuite umfasst 26 erfolgreiche Tests. Die App-Version ist
+Die aktuelle Testsuite umfasst 55 erfolgreiche Tests. Die App-Version ist
 `1.0.0+1`.
 
 ### Naechste V1-Schritte
 
-- ExamAttempt und ExamAttemptAnswer einfuehren
-- Practice-Exam-Versuche und Antworten persistieren
-- Verlaufs- und Detailansicht erstellen
-- Accuracy nach Subtopic und Topic berechnen
-- Nach Fehlern passende Notizen und gefilterte Quizzes empfehlen
-- Karteikarten mit Again, Hard, Good und Easy implementieren
-- Practice Exams und Karteikarten per JSON importieren
-- Import-Fortschritt und Duplikatschutz hinzufuegen
-- Release-QA auf Smartphone und Tablet abschliessen
+- [x] Practice-Exam-Versuche und ausgewaehlte Antworten persistieren
+- [x] Verlauf, Detailansicht und Schwachstellenanalyse implementieren
+- [x] Karteikarten mit Again, Hard, Good und Easy implementieren
+- [x] Eine globale Warteschlange fuer faellige Karteikarten bereitstellen
+- [x] Practice Exams und Karteikarten per JSON importieren
+- [x] Import-Rollback, Duplikatschutz und Batch-Import implementieren
+- [ ] Einen vollstaendigen grossen Seed auf einem Android-Geraet testen
+- [ ] Schnellnavigation zu Quizzes und Karteikarten im Drawer ergaenzen
+- [ ] Release-QA auf Smartphone und Tablet abschliessen
+- [ ] Die finale V1-APK erstellen und verteilen

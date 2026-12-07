@@ -418,9 +418,9 @@ External notes
 ## Current Limitations
 
 - The import screen supports pasted JSON and JSON files.
-- Subjects and topics are reused by name.
-- Exam sections are reused by name.
-- Study notes, quizzes, questions, and answer options are currently imported as new content.
-- Exam tips are currently imported as new content.
-- Practice exams are not imported yet.
-- Import rollback is not implemented yet.
+- Matching hierarchy and exam entities are reused by normalized name.
+- Matching questions, notes, and Flashcards are skipped during reimport.
+- Practice Exams, Exam Tips, and Flashcards are supported.
+- High-volume child records are written in chunks of at most 250 rows.
+- Handled failures trigger reverse-order compensating rollback.
+- A process termination during import is not yet recoverable through an import journal.

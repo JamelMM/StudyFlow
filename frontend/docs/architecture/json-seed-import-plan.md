@@ -281,27 +281,49 @@ The use case should not use:
 
 Those belong to the UI layer.
 
-## Transaction Question
+## Implementation Retrospective: ToStore Batches And Foreign Keys
 
-Important open question:
+The importer was initially wired to run the complete operation inside one
+ToStore transaction while also using `batchInsert` for high-volume child data.
+Testing with small in-memory repositories passed, but the first large Android
+imports failed before any useful content was available.
 
-```text
-Should the import be all-or-nothing?
-```
+Two separate persistence problems were found:
 
-Ideal behavior:
+1. ToStore's timestamp-based primary-key pool can temporarily return
+   `Failed to generate primary key` while it is warming up.
+2. Inside one global transaction, `batchInsert` foreign-key validation cannot
+   see a parent row created earlier in that same transaction. A newly created
+   Topic followed by a Subtopic batch therefore produced a foreign-key
+   violation even though the Topic ID was correct.
 
-- If the JSON is invalid, import nothing.
-- If persistence fails halfway, avoid leaving partial data.
+The final V1 strategy is:
 
-If ToStore supports transactions, the import should use one.
+- Parse and validate the complete JSON before writing.
+- Retry only the known transient primary-key generation errors, with a bounded
+  number of attempts and increasing delay.
+- Insert high-volume child records in atomic chunks of at most 250 rows.
+- Record every created entity or generated ID.
+- On failure, remove those records in reverse dependency order.
+- Reuse matching existing content so a repeated import remains idempotent.
+- Surface the concrete persistence error in the import screen.
 
-If ToStore does not support transactions yet, V1 can:
+The global transaction was deliberately removed from the production provider.
+It looked stronger in isolation, but it was incompatible with ToStore's batched
+foreign-key validation for newly created parent-child hierarchies. Compensating
+rollback preserves all-or-nothing behavior for handled import failures while
+allowing batching to work with real Android data.
 
-- Validate everything before writing.
-- Import in a clear order.
-- Show a warning if a write fails.
-- Later add rollback or transaction support.
+This has one explicit limitation: if the operating system terminates the app
+process during the import, application-level rollback cannot run. A future
+crash-safe version should use an import journal or a ToStore transaction model
+that exposes newly created parent rows to batched foreign-key checks.
+
+The fix was verified on Android with the real StudyFlow files:
+
+- A Flashcards seed with 883 processed items.
+- A complete StudyFlow seed with 5,723 processed items.
+- No importer, foreign-key, or primary-key errors in Android logs.
 
 ## V1 Scope
 
@@ -392,7 +414,7 @@ notes or exam material
 - Add import summary.
 - Add duplicate detection.
 - Add import history.
-- Add rollback support.
+- Add a crash-safe import journal.
 - Add backend sync after import.
 - Add templates for AI-generated JSON.
 

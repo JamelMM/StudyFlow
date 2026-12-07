@@ -175,6 +175,42 @@ void main() {
     expect(questionsRepository.items, isEmpty);
     expect(answersRepository.items, isEmpty);
   });
+
+  test('retries a transient ToStore primary key generation failure', () async {
+    final examSectionsRepository = _RetryingExamSectionsRepository();
+    final unusedRepositories = _UnusedStudyRepositories();
+    final unusedPracticeRepositories = _UnusedPracticeRepositories();
+    final importer = ImportStudySeed(
+      parser: const StudySeedParser(),
+      validation: const StudySeedValidation(),
+      subjectsRepository: unusedRepositories,
+      topicsRepository: unusedRepositories,
+      subtopicsRepository: unusedRepositories,
+      studyNotesRepository: unusedRepositories,
+      flashcardsRepository: unusedRepositories,
+      quizzesRepository: unusedRepositories,
+      questionsRepository: unusedRepositories,
+      answerOptionsRepository: unusedRepositories,
+      examSectionsRepository: examSectionsRepository,
+      examTipsRepository: _MemoryExamTipsRepository(),
+      practiceExamsRepository: unusedPracticeRepositories,
+      practiceExamQuestionsRepository: unusedPracticeRepositories,
+      practiceExamAnswerOptionsRepository: unusedPracticeRepositories,
+    );
+
+    final result = await importer.call('''
+      {
+        "version": 1,
+        "examSections": [
+          {"name": "AP1", "tips": [], "practiceExams": []}
+        ]
+      }
+    ''');
+
+    expect(examSectionsRepository.addAttempts, 2);
+    expect(examSectionsRepository.items.single.name, 'AP1');
+    expect(result.createdItems, 1);
+  });
 }
 
 const _miniAp1Json = '''
@@ -406,6 +442,19 @@ class _FailingPracticeExamAnswersRepository
     required bool isCorrect,
   }) {
     throw Exception('Simulated answer insert failure.');
+  }
+}
+
+class _RetryingExamSectionsRepository extends _MemoryExamSectionsRepository {
+  var addAttempts = 0;
+
+  @override
+  Future<ExamSection> addExamSection(String name) async {
+    addAttempts++;
+    if (addAttempts == 1) {
+      throw Exception('Failed to generate primary key');
+    }
+    return super.addExamSection(name);
   }
 }
 

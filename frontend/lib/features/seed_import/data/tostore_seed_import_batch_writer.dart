@@ -7,6 +7,7 @@ class ToStoreSeedImportBatchWriter implements SeedImportBatchWriter {
   const ToStoreSeedImportBatchWriter();
 
   static const _maxBatchSize = 250;
+  static const _maxInsertAttempts = 8;
 
   @override
   Future<List<String>> addFlashcards({
@@ -147,10 +148,9 @@ class ToStoreSeedImportBatchWriter implements SeedImportBatchWriter {
     final insertedIds = <String>[];
     for (var start = 0; start < rows.length; start += _maxBatchSize) {
       final end = (start + _maxBatchSize).clamp(0, rows.length);
-      final result = await StudyFlowDatabase.db.batchInsert(
+      final result = await _insertChunk(
         tableName,
         rows.sublist(start, end),
-        allowPartialErrors: false,
       );
 
       final chunkIds = result.statuses
@@ -170,6 +170,45 @@ class ToStoreSeedImportBatchWriter implements SeedImportBatchWriter {
     }
 
     return insertedIds;
+  }
+
+  Future<DbResult> _insertChunk(
+    String tableName,
+    List<Map<String, dynamic>> rows,
+  ) async {
+    for (var attempt = 1; attempt <= _maxInsertAttempts; attempt++) {
+      try {
+        final result = await StudyFlowDatabase.db.batchInsert(
+          tableName,
+          rows,
+          allowPartialErrors: false,
+        );
+
+        if (!_isPrimaryKeyGenerationError(result) ||
+            attempt == _maxInsertAttempts) {
+          return result;
+        }
+      } catch (error) {
+        if (!_isPrimaryKeyGenerationError(error) ||
+            attempt == _maxInsertAttempts) {
+          rethrow;
+        }
+      }
+
+      await Future.delayed(Duration(milliseconds: 120 * attempt));
+    }
+
+    throw StateError('Batch insert retry loop completed unexpectedly.');
+  }
+
+  bool _isPrimaryKeyGenerationError(Object resultOrError) {
+    final message = resultOrError is DbResult
+        ? _formatStatuses(resultOrError)
+        : resultOrError.toString();
+    final normalizedMessage = message.toLowerCase();
+    return normalizedMessage.contains('failed to generate primary key') ||
+        normalizedMessage.contains('failed to generate enough primary keys') ||
+        normalizedMessage.contains('unable to generate id');
   }
 
   String _formatStatuses(DbResult result) {
