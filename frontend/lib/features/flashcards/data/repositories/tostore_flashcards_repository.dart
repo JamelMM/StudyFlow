@@ -56,22 +56,41 @@ class ToStoreFlashcardsRepository implements FlashcardsRepository {
 
   @override
   Future<List<Flashcard>> getFlashcardsBySubtopicId(String subtopicId) async {
-    final result = await _db.query(_tableName);
+    final result = await _db
+        .query(_tableName)
+        .where('subtopicId', '=', subtopicId);
 
-    return result.data
-        .where((row) => row['subtopicId'].toString() == subtopicId)
-        .map(_mapRow)
-        .toList();
+    return result.data.map(_mapRow).toList();
   }
 
   @override
   Stream<List<Flashcard>> watchFlashcardsBySubtopicId(String subtopicId) {
-    return _db.query(_tableName).watch().map((rows) {
-      return rows
-          .where((row) => row['subtopicId'].toString() == subtopicId)
-          .map(_mapRow)
-          .toList();
-    });
+    return _db
+        .query(_tableName)
+        .where('subtopicId', '=', subtopicId)
+        .watch()
+        .map((rows) => rows.map(_mapRow).toList());
+  }
+
+  @override
+  Stream<List<Flashcard>> watchFlashcardsByTopicId(String topicId) async* {
+    final subtopicResult = await _db
+        .query('subtopics')
+        .where('topicId', '=', topicId);
+    final subtopicIds = subtopicResult.data
+        .map((row) => row['id'].toString())
+        .toList();
+
+    if (subtopicIds.isEmpty) {
+      yield const [];
+      return;
+    }
+
+    yield* _db
+        .query(_tableName)
+        .whereIn('subtopicId', subtopicIds)
+        .watch()
+        .map((rows) => rows.map(_mapRow).toList());
   }
 
   @override

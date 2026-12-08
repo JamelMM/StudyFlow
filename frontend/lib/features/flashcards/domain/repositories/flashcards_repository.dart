@@ -5,6 +5,8 @@ abstract class FlashcardsRepository {
 
   Stream<List<Flashcard>> watchFlashcardsBySubtopicId(String subtopicId);
 
+  Stream<List<Flashcard>> watchFlashcardsByTopicId(String topicId);
+
   Stream<List<Flashcard>> watchAllFlashcards();
 
   Future<Flashcard> addFlashcard({

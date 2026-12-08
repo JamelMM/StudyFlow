@@ -53,22 +53,20 @@ class ToStoreStudyNotesRepository implements StudyNotesRepository {
 
   @override
   Future<List<StudyNote>> getStudyNotesBySubtopicId(String subtopicId) async {
-    final result = await StudyFlowDatabase.db.query(_tableName);
+    final result = await StudyFlowDatabase.db
+        .query(_tableName)
+        .where('subtopicId', '=', subtopicId);
 
-    return result.data
-        .where((row) => row['subtopicId'].toString() == subtopicId)
-        .map(_mapRow)
-        .toList();
+    return result.data.map(_mapRow).toList();
   }
 
   @override
   Stream<List<StudyNote>> watchStudyNotesBySubtopicId(String subtopicId) {
-    return StudyFlowDatabase.db.query(_tableName).watch().map((rows) {
-      return rows
-          .where((row) => row['subtopicId'].toString() == subtopicId)
-          .map(_mapRow)
-          .toList();
-    });
+    return StudyFlowDatabase.db
+        .query(_tableName)
+        .where('subtopicId', '=', subtopicId)
+        .watch()
+        .map((rows) => rows.map(_mapRow).toList());
   }
 
   @override
