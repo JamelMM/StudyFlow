@@ -5,6 +5,7 @@ import 'package:frontend/features/seed_import/presentation/import_seed_screen.da
 import 'package:frontend/features/exam/presentation/screens/exam_sections_screen.dart';
 import 'package:frontend/features/flashcards/presentation/screens/flashcard_review_screen.dart';
 import 'package:frontend/core/widgets/responsive_layout.dart';
+import 'package:frontend/features/app_shell/presentation/screens/mode_selection_preview_screen.dart';
 
 class ModeSelectionScreen extends StatelessWidget {
   const ModeSelectionScreen({super.key});
@@ -16,6 +17,18 @@ class ModeSelectionScreen extends StatelessWidget {
         title: const Text('StudyFlow'),
         centerTitle: true,
         actions: [
+          IconButton(
+            tooltip: 'Preview new home',
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) => const ModeSelectionPreviewScreen(),
+                ),
+              );
+            },
+            icon: const Icon(Icons.dashboard_customize_outlined),
+          ),
           IconButton(
             tooltip: 'Review flashcards',
             onPressed: () {

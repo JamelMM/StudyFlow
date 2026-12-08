@@ -261,7 +261,7 @@ flutter analyze
 flutter test
 ```
 
-The current suite has 55 passing tests. It covers:
+The current suite has 57 passing tests. It covers:
 
 - Old and new JSON seed formats
 - Optional question explanations
@@ -297,16 +297,43 @@ The current application version is `1.0.0+1`.
 
 ### Next V1 Steps
 
+Estimated remaining effort: **4-7 focused development days**. The current goal
+is an Android V1 release candidate between **December 14 and 18, 2026**, with a
+buffer until **December 20, 2026** for device-only issues.
+
+#### Main Navigation And Daily Use
+
 - [x] Persist Practice Exam attempts and selected answers
 - [x] Add attempt history, detail, and weakness analysis
 - [x] Add Flashcards with Again, Hard, Good, and Easy
 - [x] Add a global due-card review queue
+- [x] Prototype swipe navigation for Study, Quizzes, Cards, and Exams
+- [ ] Replace the old mode-selection screen with the approved swipe dashboard
+- [ ] Add a global Quiz library with direct access to every Quiz
+- [ ] Add a global Flashcard library grouped by Topic
+- [ ] Replace dashboard placeholders with real favorites and recent activity
+
+#### Import And Real Data
+
 - [x] Import Practice Exams and Flashcards from JSON
 - [x] Add import rollback, duplicate protection, and batched writes
+- [ ] Reset the emulator and import the complete seed followed by Flashcards
+- [ ] Verify that partial reimports preserve Notes, Quizzes, and existing data
 - [ ] Test one complete large StudyFlow seed on a physical Android device
-- [ ] Add faster drawer navigation to Quizzes and Flashcards
-- [ ] Finish Android phone and tablet release QA
+
+#### Release QA
+
+- [ ] Run the complete test suite and static analysis on the release candidate
+- [ ] Verify portrait, landscape, dark mode, small phone, and tablet layouts
+- [ ] Verify large-import and 800+ Flashcard performance on a real device
+- [ ] Remove preview-only navigation and obsolete mode-selection code
+- [ ] Finish the complete Android smoke test without losing data
 - [ ] Generate and distribute the final V1 release APK
+
+#### After Android V1
+
+- [ ] Build and validate the first Windows desktop release
+- [ ] Prepare iOS signing and device testing when a Mac is available
 
 ---
 
@@ -450,18 +477,46 @@ Android-Release-APK erstellen:
 flutter build apk --release
 ```
 
-Die aktuelle Testsuite umfasst 55 erfolgreiche Tests. Die App-Version ist
+Die aktuelle Testsuite umfasst 57 erfolgreiche Tests. Die App-Version ist
 `1.0.0+1`.
 
 ### Naechste V1-Schritte
+
+Geschaetzter Restaufwand: **4-7 konzentrierte Entwicklungstage**. Das aktuelle
+Ziel ist ein Android-V1-Release-Candidate zwischen dem **14. und 18. Dezember
+2026**, mit Puffer bis zum **20. Dezember 2026** fuer Probleme, die nur auf
+echten Geraeten auftreten.
+
+#### Hauptnavigation und taegliche Nutzung
 
 - [x] Practice-Exam-Versuche und ausgewaehlte Antworten persistieren
 - [x] Verlauf, Detailansicht und Schwachstellenanalyse implementieren
 - [x] Karteikarten mit Again, Hard, Good und Easy implementieren
 - [x] Eine globale Warteschlange fuer faellige Karteikarten bereitstellen
+- [x] Wischbare Navigation fuer Study, Quizzes, Cards und Exams prototypisieren
+- [ ] Alte Modusauswahl durch das freigegebene Swipe-Dashboard ersetzen
+- [ ] Globale Quiz-Bibliothek mit direktem Zugriff auf alle Quizzes ergaenzen
+- [ ] Globale Karteikarten-Bibliothek nach Topics gruppieren
+- [ ] Dashboard-Platzhalter durch echte Favoriten und letzte Aktivitaeten ersetzen
+
+#### Import und echte Daten
+
 - [x] Practice Exams und Karteikarten per JSON importieren
 - [x] Import-Rollback, Duplikatschutz und Batch-Import implementieren
+- [ ] Emulator zuruecksetzen und kompletten Seed, danach Flashcards importieren
+- [ ] Sicherstellen, dass Teilimporte Notes, Quizzes und vorhandene Daten erhalten
 - [ ] Einen vollstaendigen grossen Seed auf einem Android-Geraet testen
-- [ ] Schnellnavigation zu Quizzes und Karteikarten im Drawer ergaenzen
-- [ ] Release-QA auf Smartphone und Tablet abschliessen
+
+#### Release-QA
+
+- [ ] Komplette Testsuite und statische Analyse fuer den Release-Candidate ausfuehren
+- [ ] Hochformat, Querformat, Dark Mode, kleines Smartphone und Tablet pruefen
+- [ ] Grosse Imports und mehr als 800 Karteikarten auf echtem Geraet pruefen
+- [ ] Reine Preview-Navigation und alte Modusauswahl entfernen
+- [ ] Vollstaendigen Android-Smoke-Test ohne Datenverlust abschliessen
 - [ ] Die finale V1-APK erstellen und verteilen
+
+#### Nach Android V1
+
+- [ ] Erste Windows-Desktop-Version erstellen und pruefen
+- [ ] iOS-Signierung und Geraetetests vorbereiten, sobald ein Mac verfuegbar ist
