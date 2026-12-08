@@ -1,7 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:frontend/features/study_content/application/controllers/subtopics_controller.dart';
+import 'package:frontend/features/study_content/application/providers/subtopics_stream_provider.dart';
+import 'package:frontend/features/study_content/domain/models/subtopic.dart';
 import 'package:frontend/features/study_content/domain/models/topic.dart';
+import 'package:frontend/features/flashcards/application/providers/flashcards_controller_provider.dart';
+import 'package:frontend/features/flashcards/presentation/screens/flashcard_form.dart';
+import 'package:frontend/features/flashcards/presentation/screens/flashcards_screen.dart';
 import 'package:frontend/features/study_content/presentation/screens/new_subtopic.dart';
 import 'package:frontend/features/quiz/presentation/screens/quizzes_screen.dart';
 import 'package:frontend/features/study_content/presentation/screens/subtopics_screen.dart';
@@ -50,6 +55,72 @@ class _TopicDetailScreenState extends ConsumerState<TopicDetailScreen> {
     ).showSnackBar(appSuccessSnackBar('Subtopic successfully created'));
   }
 
+  Future<void> _addFlashcard(
+    String subtopicId,
+    String frontMarkdown,
+    String backMarkdown,
+  ) async {
+    await ref
+        .read(flashcardsControllerProvider(subtopicId))
+        .addFlashcard(frontMarkdown: frontMarkdown, backMarkdown: backMarkdown);
+
+    if (!mounted) {
+      return;
+    }
+
+    ScaffoldMessenger.of(context)
+      ..clearSnackBars()
+      ..showSnackBar(appSuccessSnackBar('Flashcard successfully created'));
+  }
+
+  Future<void> _openAddFlashcardOverlay() async {
+    final subtopics = await ref.read(
+      subtopicsStreamProvider(widget.topic.id).future,
+    );
+
+    if (!mounted) {
+      return;
+    }
+
+    if (subtopics.isEmpty) {
+      ScaffoldMessenger.of(context)
+        ..clearSnackBars()
+        ..showSnackBar(appErrorSnackBar('Create a subtopic first.'));
+      return;
+    }
+
+    final selectedSubtopic = subtopics.length == 1
+        ? subtopics.single
+        : await showDialog<Subtopic>(
+            context: context,
+            builder: (context) => SimpleDialog(
+              title: const Text('Choose a subtopic'),
+              children: [
+                for (final subtopic in subtopics)
+                  SimpleDialogOption(
+                    onPressed: () => Navigator.pop(context, subtopic),
+                    child: Text(subtopic.name),
+                  ),
+              ],
+            ),
+          );
+
+    if (!mounted || selectedSubtopic == null) {
+      return;
+    }
+
+    await showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      useSafeArea: true,
+      constraints: BoxConstraints(maxWidth: MediaQuery.sizeOf(context).width),
+      builder: (context) => FlashcardForm(
+        onSubmit: (frontMarkdown, backMarkdown) =>
+            _addFlashcard(selectedSubtopic.id, frontMarkdown, backMarkdown),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final pages = <Widget>[
@@ -58,16 +129,25 @@ class _TopicDetailScreenState extends ConsumerState<TopicDetailScreen> {
         onAddSubtopicPressed: _openAddSubtopicOverlay,
       ),
       QuizzesScreen(topic: widget.topic),
+      FlashcardsScreen(
+        topicId: widget.topic.id,
+        collectionName: widget.topic.name,
+        onAddFlashcardPressed: _openAddFlashcardOverlay,
+      ),
     ];
 
     return Scaffold(
       appBar: AppBar(
         title: Text(widget.topic.name),
         actions: [
-          if (_selectedPageIndex == 0)
+          if (_selectedPageIndex != 1)
             IconButton(
-              tooltip: 'Add subtopic',
-              onPressed: _openAddSubtopicOverlay,
+              tooltip: _selectedPageIndex == 0
+                  ? 'Add subtopic'
+                  : 'Add flashcard',
+              onPressed: _selectedPageIndex == 0
+                  ? _openAddSubtopicOverlay
+                  : _openAddFlashcardOverlay,
               icon: const Icon(Icons.add),
             ),
         ],
@@ -82,6 +162,11 @@ class _TopicDetailScreenState extends ConsumerState<TopicDetailScreen> {
             label: 'Subtopics',
           ),
           BottomNavigationBarItem(icon: Icon(Icons.quiz), label: 'Quiz'),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.style_outlined),
+            activeIcon: Icon(Icons.style),
+            label: 'Flashcards',
+          ),
         ],
       ),
     );
