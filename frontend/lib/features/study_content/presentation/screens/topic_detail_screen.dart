@@ -13,16 +13,27 @@ import 'package:frontend/features/study_content/presentation/screens/subtopics_s
 import 'package:frontend/core/widgets/app_snack_bar.dart';
 
 class TopicDetailScreen extends ConsumerStatefulWidget {
-  const TopicDetailScreen({super.key, required this.topic});
+  const TopicDetailScreen({
+    super.key,
+    required this.topic,
+    this.initialPageIndex = 0,
+  });
 
   final Topic topic;
+  final int initialPageIndex;
 
   @override
   ConsumerState<TopicDetailScreen> createState() => _TopicDetailScreenState();
 }
 
 class _TopicDetailScreenState extends ConsumerState<TopicDetailScreen> {
-  int _selectedPageIndex = 0;
+  late int _selectedPageIndex;
+
+  @override
+  void initState() {
+    super.initState();
+    _selectedPageIndex = widget.initialPageIndex;
+  }
 
   void _onSelectedPage(int index) {
     setState(() {

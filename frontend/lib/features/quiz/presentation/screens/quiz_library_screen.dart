@@ -1,0 +1,173 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:frontend/features/quiz/application/providers/quizzes_stream_provider.dart';
+import 'package:frontend/features/study_content/application/providers/subjects_stream_provider.dart';
+import 'package:frontend/features/study_content/application/providers/topics_stream_provider.dart';
+import 'package:frontend/features/study_content/domain/models/subject.dart';
+import 'package:frontend/features/study_content/domain/models/topic.dart';
+import 'package:frontend/features/study_content/presentation/screens/topic_detail_screen.dart';
+
+class QuizLibraryScreen extends ConsumerWidget {
+  const QuizLibraryScreen({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final subjectsAsync = ref.watch(subjectsStreamProvider);
+
+    return Scaffold(
+      appBar: AppBar(title: const Text('Quiz library')),
+      body: subjectsAsync.when(
+        loading: () => const Center(child: CircularProgressIndicator()),
+        error: (error, stackTrace) =>
+            const Center(child: Text('Could not load subjects.')),
+        data: (subjects) {
+          if (subjects.isEmpty) {
+            return const Center(child: Text('No subjects available.'));
+          }
+
+          final sortedSubjects = [...subjects]
+            ..sort((a, b) => a.name.compareTo(b.name));
+
+          return ListView.separated(
+            padding: const EdgeInsets.all(16),
+            itemCount: sortedSubjects.length,
+            separatorBuilder: (context, index) => const SizedBox(height: 12),
+            itemBuilder: (context, index) =>
+                _SubjectQuizSection(subject: sortedSubjects[index]),
+          );
+        },
+      ),
+    );
+  }
+}
+
+class _SubjectQuizSection extends ConsumerWidget {
+  const _SubjectQuizSection({required this.subject});
+
+  final Subject subject;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final topicsAsync = ref.watch(topicsStreamProvider(subject.id));
+
+    return Card(
+      margin: EdgeInsets.zero,
+      elevation: 3,
+      clipBehavior: Clip.antiAlias,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+      child: topicsAsync.when(
+        loading: () => ListTile(
+          leading: const Icon(Icons.folder_outlined),
+          title: Text(subject.name),
+          subtitle: const Text('Loading topics...'),
+        ),
+        error: (error, stackTrace) => ListTile(
+          leading: const Icon(Icons.error_outline),
+          title: Text(subject.name),
+          subtitle: const Text('Could not load topics.'),
+        ),
+        data: (topics) {
+          final sortedTopics = [...topics]
+            ..sort((a, b) => a.name.compareTo(b.name));
+
+          return ExpansionTile(
+            leading: const Icon(Icons.folder_outlined),
+            title: Text(subject.name),
+            subtitle: Text(
+              '${topics.length} ${topics.length == 1 ? 'topic' : 'topics'}',
+            ),
+            children: [
+              for (final topic in sortedTopics) _TopicQuizTile(topic: topic),
+            ],
+          );
+        },
+      ),
+    );
+  }
+}
+
+class _TopicQuizTile extends ConsumerWidget {
+  const _TopicQuizTile({required this.topic});
+
+  final Topic topic;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final quizAsync = ref.watch(quizzesStreamProvider(topic.id));
+    final isDarkMode = Theme.of(context).brightness == Brightness.dark;
+    final background = isDarkMode
+        ? const Color(0xFF263A6B)
+        : const Color(0xFFDCE5FF);
+    final foreground = isDarkMode
+        ? const Color(0xFFE0E7FF)
+        : const Color(0xFF304C89);
+
+    Widget quizCard(Widget child) {
+      return Padding(
+        padding: const EdgeInsets.fromLTRB(12, 0, 12, 10),
+        child: Card(
+          margin: EdgeInsets.zero,
+          elevation: 1,
+          color: background,
+          clipBehavior: Clip.antiAlias,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(8),
+            side: BorderSide(color: foreground.withValues(alpha: 0.16)),
+          ),
+          child: IconTheme(
+            data: IconThemeData(color: foreground),
+            child: DefaultTextStyle.merge(
+              style: TextStyle(color: foreground),
+              child: child,
+            ),
+          ),
+        ),
+      );
+    }
+
+    return quizAsync.when(
+      loading: () => quizCard(
+        ListTile(
+          leading: const Icon(Icons.quiz_outlined),
+          title: Text(topic.name),
+          subtitle: const Text('Loading quiz...'),
+        ),
+      ),
+      error: (error, stackTrace) => quizCard(
+        ListTile(
+          leading: const Icon(Icons.error_outline),
+          title: Text(topic.name),
+          subtitle: const Text('Could not load quiz.'),
+        ),
+      ),
+      data: (quiz) {
+        if (quiz == null) {
+          return const SizedBox.shrink();
+        }
+
+        return quizCard(
+          ListTile(
+            iconColor: foreground,
+            textColor: foreground,
+            leading: const Icon(Icons.quiz_outlined),
+            title: Text(
+              quiz.name,
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+            ),
+            subtitle: Text(topic.name),
+            onTap: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) =>
+                      TopicDetailScreen(topic: topic, initialPageIndex: 1),
+                ),
+              );
+            },
+          ),
+        );
+      },
+    );
+  }
+}

@@ -65,8 +65,16 @@ Study Mode content.
 - Practice Exam validation with at least four options and exactly one correct answer
 - Complete Practice Exam simulation with previous/next navigation
 - Preserved answers, immediate feedback, explanations, and final results
+- Persisted Practice Exam attempts, selected answers, history, and weakness analysis
+- Flashcards with animated reveal and Again, Hard, Good, and Easy scheduling
+- Global due-card review queue with persisted progress
+- Swipe dashboard for direct access to Study, Quizzes, Cards, and Exams
+- Global Quiz and Flashcard libraries grouped by Subject and Topic
+- Stable daily Study Note, Quiz, and Flashcard suggestions with Subject filters
 - JSON import from pasted text or a selected file
 - New nested Subtopic seed format and legacy seed compatibility
+- Batched JSON import for Practice Exams and Flashcards with duplicate protection
+- Compensating rollback when a multi-level import fails
 - Responsive phone and tablet layouts in portrait and landscape
 - Light and dark themes
 - Custom StudyFlow launcher icon
@@ -86,6 +94,8 @@ The current seed format supports:
 - Answer options
 - Optional Markdown explanations
 - Exam Sections and Exam Tips
+- Practice Exams, questions, and answer options
+- Flashcards without initial progress
 
 Legacy Topics that contain `studyNotes` directly are still accepted. Their
 notes are placed in an automatically created `General` Subtopic. In the new
@@ -95,9 +105,10 @@ The canonical example is:
 
 - [`frontend/docs/study-seed-subtopics-example.json`](frontend/docs/study-seed-subtopics-example.json)
 
-Practice Exams and attempt history are not imported from JSON yet. Reimporting
-the same seed can still duplicate notes, quizzes, questions, and answers, so a
-large production import should currently be performed only once.
+High-volume records are inserted in bounded batches. Reimports reuse matching
+parents and skip matching content, while a failed multi-level import removes
+the records it created in reverse order. Attempt history and Flashcard progress
+remain user-generated data and are not part of a seed.
 
 ### Local Database
 
@@ -125,6 +136,7 @@ frontend/lib/
 |-- features/
 |   |-- app_shell/           Startup and mode selection
 |   |-- exam/                Exam Sections, Tips, and Practice Exams
+|   |-- flashcards/          Card management, scheduling, and review
 |   |-- quiz/                Topic quizzes and quiz play
 |   |-- seed_import/         JSON parsing, validation, and import UI
 |   `-- study_content/       Subjects, Topics, Subtopics, and Study Notes
@@ -151,15 +163,16 @@ are stable.
 
 ### Verification
 
-The current frontend state passes:
+Use the following commands to verify the frontend:
 
 ```powershell
 flutter analyze
 flutter test
 ```
 
-The suite currently contains 26 passing tests covering seed parsing and
-validation, Practice Exam use cases and controllers, and Subtopic selection.
+The suite covers seed parsing and validation, Practice Exam workflows and
+attempt persistence, weakness analysis, Flashcard scheduling, daily content
+selection, batching, rollback, and Subtopic selection.
 
 ### Run the Frontend
 
@@ -183,14 +196,12 @@ frontend/build/app/outputs/flutter-apk/app-release.apk
 
 ### Remaining V1 Work
 
-- Persist Practice Exam attempts and selected answers
-- Add basic history and attempt details
-- Calculate accuracy by Subtopic and Topic
-- Link failed exam areas to relevant notes and filtered quizzes
-- Add flashcards with simple spaced repetition
-- Import Practice Exams and flashcards from JSON
-- Improve large imports with progress, duplicate protection, and recovery
-- Complete release QA on phones and tablets
+- Run the complete test suite without the local Flutter runner lock
+- Verify large imports and 800+ Flashcards on a physical Android device
+- Verify portrait, landscape, dark mode, small-phone, and tablet layouts
+- Remove obsolete preview naming and superseded mode-selection code
+- Complete the Android smoke test without losing existing data
+- Build, install, and validate the final V1 release APK
 
 ---
 
@@ -242,8 +253,16 @@ Study-Mode-Inhalten fuehren.
 - Validierung mit mindestens vier Optionen und genau einer richtigen Antwort
 - Vollstaendige Practice-Exam-Simulation mit Zurueck/Weiter-Navigation
 - Gespeicherte Antworten, direktes Feedback, Erklaerungen und Ergebnis
+- Persistierte Versuche, ausgewaehlte Antworten, Verlauf und Schwachstellenanalyse
+- Karteikarten mit Animation sowie Again, Hard, Good und Easy
+- Globale Warteschlange fuer faellige Karten mit gespeichertem Fortschritt
+- Wischbares Dashboard fuer Study, Quizzes, Cards und Exams
+- Globale Quiz- und Kartenbibliotheken nach Subject und Topic
+- Stabile taegliche Vorschlaege mit Subject-Filtern
 - JSON-Import ueber Text oder Dateiauswahl
 - Neues verschachteltes Subtopic-Format und Kompatibilitaet mit alten Seeds
+- Batch-Import fuer Practice Exams und Karteikarten mit Duplikatschutz
+- Kompensierender Rollback bei fehlgeschlagenen mehrstufigen Importen
 - Responsive Layouts fuer Smartphone und Tablet
 - Light Mode, Dark Mode und eigenes App-Icon
 - Riverpod-Provider, Streams und Controller
@@ -253,7 +272,8 @@ Study-Mode-Inhalten fuehren.
 
 Das aktuelle Format unterstuetzt Subjects, Topics, Subtopics, Study Notes,
 Topic Quizzes, klassifizierte Fragen, Antwortoptionen, optionale
-Markdown-Erklaerungen sowie Exam Sections und Exam Tips.
+Markdown-Erklaerungen, Exam Sections, Exam Tips, Practice Exams und
+Karteikarten ohne initialen Fortschritt.
 
 Alte Topics mit direkten `studyNotes` bleiben gueltig. Beim Import werden diese
 Notizen einem automatisch erstellten Subtopic `General` zugeordnet. Im neuen
@@ -264,8 +284,10 @@ Das verbindliche Beispiel befindet sich hier:
 
 - [`frontend/docs/study-seed-subtopics-example.json`](frontend/docs/study-seed-subtopics-example.json)
 
-Practice Exams und Versuche koennen noch nicht aus JSON importiert werden. Ein
-erneuter Import desselben Seeds kann Inhalte duplizieren.
+Grosse Datenmengen werden in begrenzten Batches geschrieben. Reimporte verwenden
+passende Elternelemente erneut und ueberspringen identische Inhalte. Bei einem
+Fehler werden neu erstellte Datensaetze in umgekehrter Reihenfolge entfernt.
+Versuche und Karteikartenfortschritt bleiben nutzergenerierte Daten.
 
 ### Lokale Datenbank
 
@@ -293,6 +315,7 @@ frontend/lib/
 |-- features/
 |   |-- app_shell/           Start und Modusauswahl
 |   |-- exam/                Exam Sections, Tips und Practice Exams
+|   |-- flashcards/          Kartenverwaltung, Planung und Wiederholung
 |   |-- quiz/                Topic Quizzes und Quiz-Ablauf
 |   |-- seed_import/         JSON-Parsing, Validierung und Import
 |   `-- study_content/       Subjects, Topics, Subtopics und Study Notes
@@ -334,11 +357,9 @@ flutter build apk --release
 
 ### Noch offen fuer V1
 
-- Practice-Exam-Versuche und ausgewaehlte Antworten persistieren
-- Einfachen Verlauf und Versuchdetails anzeigen
-- Accuracy nach Subtopic und Topic berechnen
-- Fehler mit passenden Notizen und gefilterten Quizzes verknuepfen
-- Karteikarten mit einfacher Spaced Repetition
-- Practice Exams und Karteikarten aus JSON importieren
-- Grosse Imports mit Fortschritt und Duplikatschutz verbessern
-- Release-QA auf Smartphone und Tablet abschliessen
+- Komplette Testsuite ohne lokalen Flutter-Runner-Lock ausfuehren
+- Grosse Imports und mehr als 800 Karteikarten auf Android-Hardware pruefen
+- Hochformat, Querformat, Dark Mode, kleines Smartphone und Tablet pruefen
+- Veraltete Preview-Namen und alte Modusauswahl entfernen
+- Android-Smoke-Test ohne Datenverlust abschliessen
+- Finale V1-APK bauen, installieren und pruefen

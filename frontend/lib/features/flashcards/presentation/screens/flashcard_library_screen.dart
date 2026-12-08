@@ -1,0 +1,175 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:frontend/features/flashcards/application/providers/topic_flashcards_stream_provider.dart';
+import 'package:frontend/features/study_content/application/providers/subjects_stream_provider.dart';
+import 'package:frontend/features/study_content/application/providers/topics_stream_provider.dart';
+import 'package:frontend/features/study_content/domain/models/subject.dart';
+import 'package:frontend/features/study_content/domain/models/topic.dart';
+import 'package:frontend/features/study_content/presentation/screens/topic_detail_screen.dart';
+
+class FlashcardLibraryScreen extends ConsumerWidget {
+  const FlashcardLibraryScreen({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final subjectsAsync = ref.watch(subjectsStreamProvider);
+
+    return Scaffold(
+      appBar: AppBar(title: const Text('Flashcard library')),
+      body: subjectsAsync.when(
+        loading: () => const Center(child: CircularProgressIndicator()),
+        error: (error, stackTrace) =>
+            const Center(child: Text('Could not load subjects.')),
+        data: (subjects) {
+          if (subjects.isEmpty) {
+            return const Center(child: Text('No subjects available.'));
+          }
+
+          final sortedSubjects = [...subjects]
+            ..sort((a, b) => a.name.compareTo(b.name));
+
+          return ListView.separated(
+            padding: const EdgeInsets.all(16),
+            itemCount: sortedSubjects.length,
+            separatorBuilder: (context, index) => const SizedBox(height: 12),
+            itemBuilder: (context, index) {
+              return _SubjectFlashcardSection(subject: sortedSubjects[index]);
+            },
+          );
+        },
+      ),
+    );
+  }
+}
+
+class _SubjectFlashcardSection extends ConsumerWidget {
+  const _SubjectFlashcardSection({required this.subject});
+
+  final Subject subject;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final topicsAsync = ref.watch(topicsStreamProvider(subject.id));
+
+    return Card(
+      margin: EdgeInsets.zero,
+      elevation: 3,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+      clipBehavior: Clip.antiAlias,
+      child: topicsAsync.when(
+        loading: () => ListTile(
+          leading: const Icon(Icons.folder_outlined),
+          title: Text(subject.name),
+          subtitle: const Text('Loading topics...'),
+        ),
+        error: (error, stackTrace) => ListTile(
+          leading: const Icon(Icons.error_outline),
+          title: Text(subject.name),
+          subtitle: const Text('Could not load topics.'),
+        ),
+        data: (topics) {
+          final sortedTopics = [...topics]
+            ..sort((a, b) => a.name.compareTo(b.name));
+
+          return ExpansionTile(
+            leading: const Icon(Icons.folder_outlined),
+            title: Text(subject.name),
+            subtitle: Text(
+              '${topics.length} ${topics.length == 1 ? 'topic' : 'topics'}',
+            ),
+            children: [
+              for (final topic in sortedTopics)
+                _TopicFlashcardTile(topic: topic),
+            ],
+          );
+        },
+      ),
+    );
+  }
+}
+
+class _TopicFlashcardTile extends ConsumerWidget {
+  const _TopicFlashcardTile({required this.topic});
+
+  final Topic topic;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final flashcardsAsync = ref.watch(topicFlashcardsStreamProvider(topic.id));
+    final isDarkMode = Theme.of(context).brightness == Brightness.dark;
+    final background = isDarkMode
+        ? const Color(0xFF263A6B)
+        : const Color(0xFFDCE5FF);
+    final foreground = isDarkMode
+        ? const Color(0xFFE0E7FF)
+        : const Color(0xFF304C89);
+
+    Widget flashcardCollectionCard(Widget child) {
+      return Padding(
+        padding: const EdgeInsets.fromLTRB(12, 0, 12, 10),
+        child: Card(
+          margin: EdgeInsets.zero,
+          elevation: 1,
+          color: background,
+          clipBehavior: Clip.antiAlias,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(8),
+            side: BorderSide(color: foreground.withValues(alpha: 0.16)),
+          ),
+          child: child,
+        ),
+      );
+    }
+
+    return flashcardsAsync.when(
+      loading: () => flashcardCollectionCard(
+        ListTile(
+          iconColor: foreground,
+          textColor: foreground,
+          leading: const Icon(Icons.style_outlined),
+          title: Text(topic.name),
+          subtitle: const Text('Loading flashcards...'),
+        ),
+      ),
+      error: (error, stackTrace) => flashcardCollectionCard(
+        ListTile(
+          iconColor: foreground,
+          textColor: foreground,
+          leading: const Icon(Icons.error_outline),
+          title: Text(topic.name),
+          subtitle: const Text('Could not load flashcards.'),
+        ),
+      ),
+      data: (flashcards) {
+        if (flashcards.isEmpty) {
+          return const SizedBox.shrink();
+        }
+
+        final count = flashcards.length;
+
+        return flashcardCollectionCard(
+          ListTile(
+            iconColor: foreground,
+            textColor: foreground,
+            leading: const Icon(Icons.style_outlined),
+            title: Text(
+              topic.name,
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+            ),
+            subtitle: Text('$count ${count == 1 ? 'flashcard' : 'flashcards'}'),
+            onTap: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) =>
+                      TopicDetailScreen(topic: topic, initialPageIndex: 2),
+                ),
+              );
+            },
+          ),
+        );
+      },
+    );
+  }
+}

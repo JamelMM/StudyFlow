@@ -5,9 +5,13 @@ abstract class SubtopicsRepository {
 
   Stream<List<Subtopic>> watchSubtopicsByTopicId(String topicId);
 
+  Stream<Subtopic?> watchSubtopicById(String id);
+
   Future<Subtopic> addSubtopic({required String topicId, required String name});
 
   Future<void> removeSubtopic(String id);
 
   Future<void> updateSubtopic({required String id, required String name});
+
+  Stream<List<Subtopic>> watchAllSubtopics();
 }
