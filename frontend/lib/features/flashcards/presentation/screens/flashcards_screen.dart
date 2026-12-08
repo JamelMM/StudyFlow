@@ -1,25 +1,24 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_markdown/flutter_markdown.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:frontend/core/widgets/app_snack_bar.dart';
 import 'package:frontend/core/widgets/empty_state_message.dart';
 import 'package:frontend/core/widgets/responsive_layout.dart';
-import 'package:frontend/features/flashcards/application/controllers/flashcards_controller.dart';
 import 'package:frontend/features/flashcards/application/providers/flashcards_controller_provider.dart';
-import 'package:frontend/features/flashcards/application/providers/flashcards_stream_provider.dart';
+import 'package:frontend/features/flashcards/application/providers/topic_flashcards_stream_provider.dart';
 import 'package:frontend/features/flashcards/domain/models/flashcard.dart';
 import 'package:frontend/features/flashcards/presentation/screens/flashcard_form.dart';
 import 'package:frontend/features/flashcards/presentation/screens/flashcard_study_screen.dart';
-import 'package:frontend/features/study_content/domain/models/subtopic.dart';
 
 class FlashcardsScreen extends ConsumerStatefulWidget {
   const FlashcardsScreen({
     super.key,
-    required this.subtopic,
+    required this.topicId,
+    required this.collectionName,
     required this.onAddFlashcardPressed,
   });
 
-  final Subtopic subtopic;
+  final String topicId;
+  final String collectionName;
   final VoidCallback onAddFlashcardPressed;
 
   @override
@@ -27,19 +26,18 @@ class FlashcardsScreen extends ConsumerStatefulWidget {
 }
 
 class _FlashcardsScreenState extends ConsumerState<FlashcardsScreen> {
-  FlashcardsController get _controller =>
-      ref.read(flashcardsControllerProvider(widget.subtopic.id));
-
   Future<void> _updateFlashcard(
     Flashcard flashcard,
     String frontMarkdown,
     String backMarkdown,
   ) async {
-    await _controller.updateFlashcard(
-      id: flashcard.id,
-      frontMarkdown: frontMarkdown,
-      backMarkdown: backMarkdown,
-    );
+    await ref
+        .read(flashcardsControllerProvider(flashcard.subtopicId))
+        .updateFlashcard(
+          id: flashcard.id,
+          frontMarkdown: frontMarkdown,
+          backMarkdown: backMarkdown,
+        );
 
     if (!mounted) {
       return;
@@ -89,7 +87,9 @@ class _FlashcardsScreenState extends ConsumerState<FlashcardsScreen> {
       return;
     }
 
-    await _controller.removeFlashcard(flashcard.id);
+    await ref
+        .read(flashcardsControllerProvider(flashcard.subtopicId))
+        .removeFlashcard(flashcard.id);
 
     if (!mounted) {
       return;
@@ -106,7 +106,7 @@ class _FlashcardsScreenState extends ConsumerState<FlashcardsScreen> {
       MaterialPageRoute(
         builder: (context) => FlashcardStudyScreen(
           flashcards: List.unmodifiable(flashcards),
-          subtopicName: widget.subtopic.name,
+          subtopicName: widget.collectionName,
           initialIndex: initialIndex,
         ),
       ),
@@ -116,7 +116,7 @@ class _FlashcardsScreenState extends ConsumerState<FlashcardsScreen> {
   @override
   Widget build(BuildContext context) {
     final flashcardsAsync = ref.watch(
-      flashcardsStreamProvider(widget.subtopic.id),
+      topicFlashcardsStreamProvider(widget.topicId),
     );
 
     return flashcardsAsync.when(
@@ -128,7 +128,7 @@ class _FlashcardsScreenState extends ConsumerState<FlashcardsScreen> {
           return EmptyStateMessage(
             icon: Icons.style_outlined,
             title: 'No flashcards yet.',
-            message: 'Create a card for this subtopic.',
+            message: 'Create a card for one of this topic\'s subtopics.',
             buttonText: 'Add flashcard',
             onPressed: widget.onAddFlashcardPressed,
           );
@@ -186,11 +186,13 @@ class _FlashcardsScreenState extends ConsumerState<FlashcardsScreen> {
                                   const Icon(Icons.style_outlined),
                                   const SizedBox(width: 12),
                                   Expanded(
-                                    child: ClipRect(
-                                      child: MarkdownBody(
-                                        data: flashcard.frontMarkdown,
-                                        shrinkWrap: true,
-                                      ),
+                                    child: Text(
+                                      flashcard.frontMarkdown,
+                                      maxLines: 3,
+                                      overflow: TextOverflow.ellipsis,
+                                      style: Theme.of(
+                                        context,
+                                      ).textTheme.bodyLarge,
                                     ),
                                   ),
                                   PopupMenuButton<_FlashcardAction>(
