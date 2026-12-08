@@ -8,17 +8,21 @@ import 'package:frontend/features/flashcards/application/providers/flashcard_pro
 import 'package:frontend/features/flashcards/domain/models/flashcard.dart';
 import 'package:frontend/features/flashcards/domain/models/flashcard_rating.dart';
 
+enum FlashcardSessionMode { review, browse }
+
 class FlashcardStudyScreen extends ConsumerStatefulWidget {
   const FlashcardStudyScreen({
     super.key,
     required this.flashcards,
     required this.subtopicName,
     this.initialIndex = 0,
+    this.sessionMode = FlashcardSessionMode.review,
   }) : assert(flashcards.length > 0);
 
   final List<Flashcard> flashcards;
   final String subtopicName;
   final int initialIndex;
+  final FlashcardSessionMode sessionMode;
 
   @override
   ConsumerState<FlashcardStudyScreen> createState() =>
@@ -67,6 +71,9 @@ class _FlashcardStudyScreenState extends ConsumerState<FlashcardStudyScreen> {
   }
 
   Future<void> _rateFlashcard(FlashcardRating rating) async {
+    if (widget.sessionMode != FlashcardSessionMode.review) {
+      return;
+    }
     if (_isSavingRating) {
       return;
     }
@@ -130,6 +137,7 @@ class _FlashcardStudyScreenState extends ConsumerState<FlashcardStudyScreen> {
   @override
   Widget build(BuildContext context) {
     final flashcard = widget.flashcards[_currentIndex];
+    final isLastCard = _currentIndex == widget.flashcards.length - 1;
 
     return Scaffold(
       appBar: AppBar(title: Text(widget.subtopicName)),
@@ -186,15 +194,23 @@ class _FlashcardStudyScreenState extends ConsumerState<FlashcardStudyScreen> {
                   ),
                   const SizedBox(width: 12),
                   IconButton.filledTonal(
-                    tooltip: 'Next card',
-                    onPressed: _currentIndex == widget.flashcards.length - 1
-                        ? null
+                    tooltip: isLastCard ? 'Finish' : 'Next card',
+                    onPressed: isLastCard
+                        ? widget.sessionMode == FlashcardSessionMode.browse
+                              ? () => Navigator.pop(context)
+                              : null
                         : _showNext,
-                    icon: const Icon(Icons.arrow_forward),
+                    icon: Icon(
+                      isLastCard &&
+                              widget.sessionMode == FlashcardSessionMode.browse
+                          ? Icons.check
+                          : Icons.arrow_forward,
+                    ),
                   ),
                 ],
               ),
-              if (_showBack) ...[
+              if (_showBack &&
+                  widget.sessionMode == FlashcardSessionMode.review) ...[
                 const SizedBox(height: 12),
                 _RatingButtons(
                   isSaving: _isSavingRating,

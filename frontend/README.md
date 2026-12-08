@@ -49,6 +49,8 @@ Core backend during V1 development.
 - Reveal answers with a card-flip animation
 - Rate cards with Again, Hard, Good, and Easy
 - Schedule reviews from persisted progress and review intervals
+- Browse untracked daily cards selected from one or more Subjects
+- Open a global library grouped by Subject and Topic
 
 #### Shared Application Features
 
@@ -56,6 +58,9 @@ Core backend during V1 development.
 - Riverpod repository, stream, controller, and use-case providers
 - Repository contracts separating UI and persistence
 - JSON import from pasted text or a selected `.json` file
+- Swipe dashboard with direct Study, Quiz, Card, and Exam access
+- Stable daily Study Note, Quiz, and Flashcard suggestions
+- Subject filters for daily Quiz and Flashcard sessions
 - Responsive layouts for phone and tablet orientations
 - Light and dark themes
 - Markdown rendering
@@ -66,8 +71,9 @@ Core backend during V1 development.
 
 ```text
 StartScreen
--> ModeSelectionScreen
+-> Swipe dashboard
    -> Study Mode
+      -> Daily Study Notes
       -> SubjectsScreen
          -> TopicsScreen
             -> TopicDetailScreen
@@ -81,6 +87,8 @@ StartScreen
                      -> QuizResultScreen
                   -> QuizQuestionsScreen
                      -> QuestionDetailScreen
+   -> Quizzes -> Global Subject / Topic library or daily suggestions
+   -> Cards -> Global Subject / Topic library, daily cards, or due queue
    -> Exam Mode
       -> ExamSectionsScreen
          -> ExamSectionDetailScreen
@@ -90,7 +98,6 @@ StartScreen
                -> PracticeExamPlayScreen
                   -> PracticeExamResultScreen
             -> History -> Attempt detail and weakness recommendations
-   -> Flashcard Review -> Global due-card queue
 ```
 
 ### Data Model
@@ -110,6 +117,12 @@ ExamSection 1 --- * PracticeExam
 PracticeExam 1 -- * PracticeExamQuestion
 PracticeExamQuestion 1 -- * PracticeExamAnswerOption
 Subtopic 0..1 --- * PracticeExamQuestion
+
+Subtopic 1 ------ * Flashcard
+Flashcard 1 ----- 0..1 FlashcardProgress
+
+PracticeExam 1 -- * ExamAttempt
+ExamAttempt 1 --- * ExamAttemptAnswer
 ```
 
 Deleting a Subtopic deletes its Study Notes and regular quiz questions. A
@@ -132,6 +145,7 @@ frontend/
 |   |-- features/
 |   |   |-- app_shell/           Startup and mode selection
 |   |   |-- exam/                Exam Mode and Practice Exams
+|   |   |-- flashcards/          Card CRUD, scheduling, and review
 |   |   |-- quiz/                Topic quizzes and quiz play
 |   |   |-- seed_import/         JSON parsing, validation, and import UI
 |   |   `-- study_content/       Subject to Study Note hierarchy
@@ -261,7 +275,7 @@ flutter analyze
 flutter test
 ```
 
-The current suite has 57 passing tests. It covers:
+The suite covers:
 
 - Old and new JSON seed formats
 - Optional question explanations
@@ -273,6 +287,7 @@ The current suite has 57 passing tests. It covers:
 - Flashcard scheduling and the global review queue
 - Batched seed parsing, validation, and compensating rollback
 - Subtopic selection behaviour
+- Stable daily Study Note, Quiz, and Flashcard selection
 
 ### Run and Build
 
@@ -308,10 +323,11 @@ buffer until **December 20, 2026** for device-only issues.
 - [x] Add Flashcards with Again, Hard, Good, and Easy
 - [x] Add a global due-card review queue
 - [x] Prototype swipe navigation for Study, Quizzes, Cards, and Exams
-- [ ] Replace the old mode-selection screen with the approved swipe dashboard
-- [ ] Add a global Quiz library with direct access to every Quiz
-- [ ] Add a global Flashcard library grouped by Topic
-- [ ] Replace dashboard placeholders with real favorites and recent activity
+- [x] Replace the old mode-selection screen with the approved swipe dashboard
+- [x] Add a global Quiz library grouped by Subject and Topic
+- [x] Add a global Flashcard library grouped by Subject and Topic
+- [x] Add Subject filters and stable daily Quiz and Flashcard suggestions
+- [x] Replace Study dashboard placeholders with rotating daily Study Notes
 
 #### Import And Real Data
 
@@ -369,7 +385,20 @@ buffer until **December 20, 2026** for device-only issues.
 - Mit erhaltenen Antworten vor- und zuruecknavigieren
 - Direktes Feedback, Erklaerungen und Endergebnis anzeigen
 
-Die Persistenz von Versuchen und der Verlauf sind die naechsten Meilensteine.
+- Abgeschlossene Versuche und ausgewaehlte Antworten persistieren
+- Verlauf und fruehere Ergebnisse anzeigen
+- Accuracy und Schwaechen nach Subtopic und Topic berechnen
+- Passende Notizen und gefilterte Quizzes nach Fehlern empfehlen
+
+#### Karteikarten
+
+- Karteikarten innerhalb von Subtopics erstellen, bearbeiten und loeschen
+- Faellige Karten ueber eine globale Warteschlange wiederholen
+- Antworten mit einer Kartenanimation aufdecken
+- Mit Again, Hard, Good und Easy bewerten
+- Fortschritt und naechsten Termin lokal speichern
+- Taegliche Karten aus ausgewaehlten Subjects ohne Fortschrittsaenderung ansehen
+- Globale Bibliothek nach Subject und Topic verwenden
 
 #### Gemeinsame Funktionen
 
@@ -377,6 +406,9 @@ Die Persistenz von Versuchen und der Verlauf sind die naechsten Meilensteine.
 - Riverpod-Provider, Streams, Controller und Use Cases
 - Repository-Vertraege zwischen UI und Persistenz
 - JSON-Import ueber Text oder Dateiauswahl
+- Wischbares Dashboard mit direktem Zugriff auf alle vier Modi
+- Stabile taegliche Vorschlaege fuer Notes, Quizzes und Karteikarten
+- Subject-Filter fuer taegliche Quiz- und Kartensitzungen
 - Responsive Layouts fuer Smartphone und Tablet
 - Light Mode und Dark Mode
 - Markdown-Darstellung
@@ -386,15 +418,17 @@ Die Persistenz von Versuchen und der Verlauf sind die naechsten Meilensteine.
 
 ```text
 StartScreen
--> ModeSelectionScreen
+-> Wischbares Dashboard
    -> Study Mode
+      -> Taegliche Study Notes
       -> Subjects -> Topics -> Subtopics -> Study Notes
-      -> Topic Quiz -> Subtopic-Auswahl -> Quiz -> Ergebnis
+   -> Quizzes -> Globale Bibliothek oder taegliche Vorschlaege
+   -> Cards -> Globale Bibliothek, taegliche Karten oder faellige Karten
    -> Exam Mode
       -> Exam Sections
          -> Tips
          -> Practice Exams -> Simulation -> Ergebnis
-         -> History (geplant)
+         -> History -> Versuchdetails und Empfehlungen
 ```
 
 ### JSON-Import
@@ -451,7 +485,7 @@ dass eine funktionale Aenderung ueber viele Ordner mit nicht zusammengehoerigen
 Dateien verteilt war.
 
 Der Code ist deshalb jetzt nach Produktfunktionen organisiert: `study_content`,
-`quiz`, `exam`, `seed_import` und `app_shell`. Groessere Features behalten intern
+`quiz`, `exam`, `flashcards`, `seed_import` und `app_shell`. Groessere Features behalten intern
 die Schichten `domain`, `data`, `application` und `presentation`. Dadurch bleibt
 die Abhaengigkeitsrichtung nachvollziehbar, waehrend alle Dateien eines Ablaufs
 nah beieinander liegen. `core` enthaelt nur Datenbank-, Theme- und UI-Code, der
@@ -477,8 +511,9 @@ Android-Release-APK erstellen:
 flutter build apk --release
 ```
 
-Die aktuelle Testsuite umfasst 57 erfolgreiche Tests. Die App-Version ist
-`1.0.0+1`.
+Die Tests decken Import, Practice Exams, Versuche, Schwachstellenanalyse,
+Karteikartenplanung, taegliche Inhaltsauswahl, Batch-Schreiben und Rollback ab.
+Die App-Version ist `1.0.0+1`.
 
 ### Naechste V1-Schritte
 
@@ -494,10 +529,11 @@ echten Geraeten auftreten.
 - [x] Karteikarten mit Again, Hard, Good und Easy implementieren
 - [x] Eine globale Warteschlange fuer faellige Karteikarten bereitstellen
 - [x] Wischbare Navigation fuer Study, Quizzes, Cards und Exams prototypisieren
-- [ ] Alte Modusauswahl durch das freigegebene Swipe-Dashboard ersetzen
-- [ ] Globale Quiz-Bibliothek mit direktem Zugriff auf alle Quizzes ergaenzen
-- [ ] Globale Karteikarten-Bibliothek nach Topics gruppieren
-- [ ] Dashboard-Platzhalter durch echte Favoriten und letzte Aktivitaeten ersetzen
+- [x] Alte Modusauswahl durch das freigegebene Swipe-Dashboard ersetzen
+- [x] Globale Quiz-Bibliothek nach Subjects und Topics gruppieren
+- [x] Globale Karteikarten-Bibliothek nach Subjects und Topics gruppieren
+- [x] Subject-Filter und stabile taegliche Quiz- und Kartenvorschlaege ergaenzen
+- [x] Study-Platzhalter durch rotierende taegliche Study Notes ersetzen
 
 #### Import und echte Daten
 

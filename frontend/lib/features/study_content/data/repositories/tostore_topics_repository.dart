@@ -5,6 +5,15 @@ import 'package:frontend/features/study_content/domain/repositories/topics_repos
 class ToStoreTopicsRepository implements TopicsRepository {
   static const _tableName = 'topics';
 
+  Topic _mapRow(Map<String, dynamic> row) {
+    return Topic(
+      id: row['id'].toString(),
+      subjectId: row['subjectId'].toString(),
+      name: row['name'].toString(),
+      createdAt: DateTime.parse(row['createdAt'].toString()),
+    );
+  }
+
   @override
   Future<Topic> addTopic({
     required String subjectId,
@@ -38,30 +47,17 @@ class ToStoreTopicsRepository implements TopicsRepository {
 
     return result.data
         .where((row) => row['subjectId'].toString() == subjectId)
-        .map((row) {
-          return Topic(
-            id: row['id'].toString(),
-            subjectId: row['subjectId'].toString(),
-            name: row['name'].toString(),
-            createdAt: DateTime.parse(row['createdAt'].toString()),
-          );
-        })
+        .map(_mapRow)
         .toList();
   }
 
   @override
   Stream<List<Topic>> watchTopicsBySubjectId(String subjectId) {
     return StudyFlowDatabase.db.query(_tableName).watch().map((rows) {
-      return rows.where((row) => row['subjectId'].toString() == subjectId).map((
-        row,
-      ) {
-        return Topic(
-          id: row['id'].toString(),
-          subjectId: row['subjectId'].toString(),
-          name: row['name'].toString(),
-          createdAt: DateTime.parse(row['createdAt'].toString()),
-        );
-      }).toList();
+      return rows
+          .where((row) => row['subjectId'].toString() == subjectId)
+          .map(_mapRow)
+          .toList();
     });
   }
 
@@ -90,5 +86,25 @@ class ToStoreTopicsRepository implements TopicsRepository {
     if (result.hasErrors) {
       throw Exception('Could not update topic.');
     }
+  }
+
+  @override
+  Stream<Topic?> watchTopicById(String topicId) {
+    return StudyFlowDatabase.db.query(_tableName).watch().map((rows) {
+      for (final row in rows) {
+        if (row['id'].toString() == topicId) {
+          return _mapRow(row);
+        }
+      }
+
+      return null;
+    });
+  }
+
+  @override
+  Stream<List<Topic>> watchAllTopics() {
+    return StudyFlowDatabase.db.query(_tableName).watch().map((rows) {
+      return rows.map(_mapRow).toList();
+    });
   }
 }

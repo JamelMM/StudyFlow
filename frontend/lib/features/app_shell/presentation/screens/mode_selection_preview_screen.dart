@@ -1,12 +1,29 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:frontend/features/app_shell/presentation/widgets/subject_selection_dialog.dart';
 import 'package:frontend/features/exam/application/providers/exam_sections_stream_provider.dart';
 import 'package:frontend/features/exam/presentation/screens/exam_sections_screen.dart';
 import 'package:frontend/features/flashcards/application/providers/all_flashcards_stream_provider.dart';
 import 'package:frontend/features/flashcards/application/providers/flashcard_review_queue_provider.dart';
+import 'package:frontend/features/flashcards/domain/models/flashcard.dart';
+import 'package:frontend/features/flashcards/presentation/screens/flashcard_library_screen.dart';
 import 'package:frontend/features/flashcards/presentation/screens/flashcard_review_screen.dart';
-import 'package:frontend/features/study_content/application/providers/subjects_stream_provider.dart';
+import 'package:frontend/features/quiz/application/providers/all_quizzes_stream_provider.dart';
+import 'package:frontend/features/quiz/application/use_cases/select_daily_quizzes.dart';
+import 'package:frontend/features/quiz/presentation/screens/quiz_library_screen.dart';
+import 'package:frontend/features/study_content/application/providers/subtopic_by_id_provider.dart';
+import 'package:frontend/features/study_content/domain/models/subject.dart';
+import 'package:frontend/features/study_content/domain/models/topic.dart';
+import 'package:frontend/features/study_content/presentation/screens/note_screen.dart';
 import 'package:frontend/features/study_content/presentation/screens/subject_screen.dart';
+import 'package:frontend/features/study_content/presentation/screens/topic_detail_screen.dart';
+import 'package:frontend/features/seed_import/presentation/import_seed_screen.dart';
+import 'package:frontend/features/study_content/application/providers/daily_study_notes_stream_provider.dart';
+import 'package:frontend/features/flashcards/domain/services/daily_flashcard_selection_service.dart';
+import 'package:frontend/features/flashcards/presentation/screens/flashcard_study_screen.dart';
+import 'package:frontend/features/study_content/application/providers/all_subtopics_stream_provider.dart';
+import 'package:frontend/features/study_content/application/providers/all_topics_stream_provider.dart';
+import 'package:frontend/features/study_content/application/providers/subjects_stream_provider.dart';
 
 class ModeSelectionPreviewScreen extends ConsumerStatefulWidget {
   const ModeSelectionPreviewScreen({super.key});
@@ -20,6 +37,8 @@ class _ModeSelectionPreviewScreenState
     extends ConsumerState<ModeSelectionPreviewScreen> {
   final PageController _pageController = PageController();
   int _currentPage = 0;
+  Set<String> _selectedQuizSubjectIds = {};
+  Set<String> _selectedFlashcardSubjectIds = {};
 
   static const _modes = [
     _WorkspaceMode(
@@ -90,28 +109,125 @@ class _ModeSelectionPreviewScreenState
     Navigator.push(context, MaterialPageRoute(builder: (context) => screen));
   }
 
-  void _showQuizLibraryPreview(BuildContext context) {
-    ScaffoldMessenger.of(context)
-      ..clearSnackBars()
-      ..showSnackBar(
-        const SnackBar(
-          content: Text('The global quiz library will be connected next.'),
+  Future<void> _chooseQuizSubjects(List<Subject> subjects) async {
+    final selectedSubjectIds = await showDialog<Set<String>>(
+      context: context,
+      builder: (context) => SubjectSelectionDialog(
+        subjects: subjects,
+        initialSelectedSubjectIds: _selectedQuizSubjectIds,
+      ),
+    );
+
+    if (!mounted || selectedSubjectIds == null) {
+      return;
+    }
+
+    setState(() => _selectedQuizSubjectIds = selectedSubjectIds);
+  }
+
+  Future<void> _chooseFlashcardSubjects(List<Subject> subjects) async {
+    final selectedSubjectIds = await showDialog<Set<String>>(
+      context: context,
+      builder: (context) => SubjectSelectionDialog(
+        subjects: subjects,
+        initialSelectedSubjectIds: _selectedFlashcardSubjectIds,
+      ),
+    );
+
+    if (!mounted || selectedSubjectIds == null) {
+      return;
+    }
+
+    setState(() => _selectedFlashcardSubjectIds = selectedSubjectIds);
+  }
+
+  void _openDailyFlashcards(
+    List<Flashcard> dailyCards, {
+    int initialIndex = 0,
+  }) {
+    if (dailyCards.isEmpty) {
+      return;
+    }
+
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (context) => FlashcardStudyScreen(
+          flashcards: dailyCards,
+          subtopicName: 'Cards of the day',
+          initialIndex: initialIndex,
+          sessionMode: FlashcardSessionMode.browse,
         ),
-      );
+      ),
+    );
+  }
+
+  Topic? _findTopic(List<Topic> topics, String topicId) {
+    for (final topic in topics) {
+      if (topic.id == topicId) {
+        return topic;
+      }
+    }
+    return null;
   }
 
   @override
   Widget build(BuildContext context) {
-    final subjectsCount = _countItems(ref.watch(subjectsStreamProvider));
+    final subjectsAsync = ref.watch(subjectsStreamProvider);
+    final flashcardsAsync = ref.watch(allFlashcardsStreamProvider);
+    final subtopicsAsync = ref.watch(allSubtopicsStreamProvider);
+    final topicsAsync = ref.watch(allTopicsStreamProvider);
+    final quizzesAsync = ref.watch(allQuizzesStreamProvider);
     final examSectionsCount = _countItems(
       ref.watch(examSectionsStreamProvider),
     );
-    final totalCards = _countItems(ref.watch(allFlashcardsStreamProvider));
     final reviewCount = _countItems(ref.watch(flashcardReviewQueueProvider));
     final currentMode = _modes[_currentPage];
+    final dailyNotesAsync = ref.watch(dailyStudyNotesProvider);
+
+    final subjects = subjectsAsync.asData?.value;
+    final flashcards = flashcardsAsync.asData?.value;
+    final subtopics = subtopicsAsync.asData?.value;
+    final topics = topicsAsync.asData?.value;
+    final quizzes = quizzesAsync.asData?.value;
+
+    final dailyCards = flashcards == null || subtopics == null || topics == null
+        ? null
+        : const DailyFlashcardSelectionService().selectCardsForDate(
+            flashcards: flashcards,
+            subtopics: subtopics,
+            topics: topics,
+            selectedSubjectIds: _selectedFlashcardSubjectIds,
+            date: DateTime.now(),
+          );
+
+    final dailyQuizzes = quizzes == null || topics == null
+        ? null
+        : const SelectDailyQuizzes()(
+            quizzes: quizzes,
+            topics: topics,
+            selectedSubjectIds: _selectedQuizSubjectIds,
+            date: DateTime.now(),
+          );
 
     return Scaffold(
-      appBar: AppBar(title: const Text('StudyFlow')),
+      appBar: AppBar(
+        title: const Text('StudyFlow'),
+        actions: [
+          IconButton(
+            tooltip: 'Import JSON file',
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) => const ImportSeedScreen(),
+                ),
+              );
+            },
+            icon: const Icon(Icons.upload_file),
+          ),
+        ],
+      ),
       body: SafeArea(
         child: Column(
           children: [
@@ -132,30 +248,67 @@ class _ModeSelectionPreviewScreenState
                     onAction: () => _open(context, const SubjectScreen()),
                     sections: [
                       _WorkspaceSection(
-                        title: 'Your study library',
+                        title: 'Today\'s study notes',
+                        groupChildren: false,
                         children: [
-                          _WorkspaceTile(
-                            icon: Icons.folder_outlined,
-                            title: subjectsCount == null
-                                ? 'Loading subjects'
-                                : '$subjectsCount ${subjectsCount == 1 ? 'subject' : 'subjects'}',
-                            subtitle: 'Topics, subtopics and notes',
-                            onTap: () => _open(context, const SubjectScreen()),
-                          ),
-                        ],
-                      ),
-                      const _WorkspaceSection(
-                        title: 'Recent notes',
-                        children: [
-                          _WorkspaceTile(
-                            icon: Icons.description_outlined,
-                            title: 'Encapsulation',
-                            subtitle: 'Object-oriented programming',
-                          ),
-                          _WorkspaceTile(
-                            icon: Icons.description_outlined,
-                            title: 'E-Commerce models',
-                            subtitle: 'Last opened recently',
+                          dailyNotesAsync.when(
+                            data: (notes) {
+                              if (notes.isEmpty) {
+                                return const Padding(
+                                  padding: EdgeInsets.all(16),
+                                  child: Text('No study notes yet.'),
+                                );
+                              }
+
+                              return Column(
+                                children: [
+                                  ...notes.map((note) {
+                                    final subtopicAsync = ref.watch(
+                                      subtopicByIdProvider(note.subtopicId),
+                                    );
+
+                                    return Card(
+                                      margin: const EdgeInsets.only(bottom: 12),
+                                      elevation: 3,
+                                      shadowColor: Colors.black26,
+                                      clipBehavior: Clip.antiAlias,
+                                      shape: RoundedRectangleBorder(
+                                        borderRadius: BorderRadius.circular(8),
+                                      ),
+                                      child: _WorkspaceTile(
+                                        icon: Icons.description_outlined,
+                                        title: note.name,
+                                        subtitle: subtopicAsync.when(
+                                          data: (subtopic) =>
+                                              subtopic?.name ??
+                                              'Unknown subtopic',
+                                          loading: () => 'Loading subtopic...',
+                                          error: (error, stackTrace) =>
+                                              'Could not load recent notes.',
+                                        ),
+                                        onTap: () {
+                                          Navigator.push(
+                                            context,
+                                            MaterialPageRoute(
+                                              builder: (context) =>
+                                                  NoteScreen(note: note),
+                                            ),
+                                          );
+                                        },
+                                      ),
+                                    );
+                                  }),
+                                ],
+                              );
+                            },
+                            loading: () => const Padding(
+                              padding: EdgeInsets.all(16),
+                              child: Center(child: CircularProgressIndicator()),
+                            ),
+                            error: (error, stackTrace) => const Padding(
+                              padding: EdgeInsets.all(16),
+                              child: Text('Could not load recent notes.'),
+                            ),
                           ),
                         ],
                       ),
@@ -164,40 +317,79 @@ class _ModeSelectionPreviewScreenState
                   _WorkspacePage(
                     mode: _modes[1],
                     actionLabel: 'Open quiz library',
-                    onAction: () => _showQuizLibraryPreview(context),
-                    sections: const [
+                    onAction: () => _open(context, const QuizLibraryScreen()),
+                    sections: [
                       _WorkspaceSection(
-                        title: 'Favorite quizzes',
+                        title: 'Quiz subjects',
                         children: [
                           _WorkspaceTile(
-                            icon: Icons.star_outline,
-                            title: 'IT-Grundlagen',
-                            subtitle: '6 questions',
-                          ),
-                          _WorkspaceTile(
-                            icon: Icons.star_outline,
-                            title: 'OOP Basics',
-                            subtitle: 'Quick practice',
+                            icon: Icons.tune,
+                            title: _selectedQuizSubjectIds.isEmpty
+                                ? 'All subjects'
+                                : '${_selectedQuizSubjectIds.length} ${_selectedQuizSubjectIds.length == 1 ? 'subject' : 'subjects'} selected',
+                            subtitle: 'Choose what appears in today\'s quizzes',
+                            onTap: subjects == null
+                                ? null
+                                : () => _chooseQuizSubjects(subjects),
                           ),
                         ],
                       ),
                       _WorkspaceSection(
-                        title: 'Continue practicing',
-                        children: [
-                          _WorkspaceTile(
-                            icon: Icons.restore,
-                            title: 'E-Commerce',
-                            subtitle: 'Last played quiz',
-                          ),
-                        ],
+                        title: 'Quizzes of the day',
+                        groupChildren: false,
+                        separateChildren: true,
+                        children: dailyQuizzes == null
+                            ? const [
+                                _WorkspaceTile(
+                                  icon: Icons.hourglass_top,
+                                  title: 'Loading quizzes',
+                                  subtitle: 'Preparing today\'s selection',
+                                ),
+                              ]
+                            : dailyQuizzes.isEmpty
+                            ? const [
+                                _WorkspaceTile(
+                                  icon: Icons.quiz_outlined,
+                                  title: 'No quizzes available',
+                                  subtitle: 'Try another subject selection',
+                                ),
+                              ]
+                            : [
+                                for (final quiz in dailyQuizzes)
+                                  _WorkspaceTile(
+                                    icon: Icons.quiz_outlined,
+                                    title: quiz.name,
+                                    subtitle:
+                                        _findTopic(
+                                          topics!,
+                                          quiz.topicId,
+                                        )?.name ??
+                                        'Unknown topic',
+                                    onTap: () {
+                                      final topic = _findTopic(
+                                        topics,
+                                        quiz.topicId,
+                                      );
+                                      if (topic != null) {
+                                        _open(
+                                          context,
+                                          TopicDetailScreen(
+                                            topic: topic,
+                                            initialPageIndex: 1,
+                                          ),
+                                        );
+                                      }
+                                    },
+                                  ),
+                              ],
                       ),
                     ],
                   ),
                   _WorkspacePage(
                     mode: _modes[2],
-                    actionLabel: 'Open review queue',
+                    actionLabel: 'Open flashcard library',
                     onAction: () =>
-                        _open(context, const FlashcardReviewScreen()),
+                        _open(context, const FlashcardLibraryScreen()),
                     sections: [
                       _WorkspaceSection(
                         title: 'Ready to review',
@@ -214,21 +406,57 @@ class _ModeSelectionPreviewScreenState
                         ],
                       ),
                       _WorkspaceSection(
-                        title: 'Your collection',
+                        title: 'Card subjects',
                         children: [
                           _WorkspaceTile(
-                            icon: Icons.style_outlined,
-                            title: totalCards == null
-                                ? 'Loading flashcards'
-                                : '$totalCards ${totalCards == 1 ? 'flashcard' : 'flashcards'}',
-                            subtitle: 'Organized by topic and subtopic',
-                          ),
-                          const _WorkspaceTile(
-                            icon: Icons.bookmark_outline,
-                            title: 'Favorite cards',
-                            subtitle: 'Cards you want to keep close',
+                            icon: Icons.tune,
+                            title: _selectedFlashcardSubjectIds.isEmpty
+                                ? 'All subjects'
+                                : '${_selectedFlashcardSubjectIds.length} ${_selectedFlashcardSubjectIds.length == 1 ? 'subject' : 'subjects'} selected',
+                            subtitle: 'Choose what appears in today\'s cards',
+                            onTap: subjects == null
+                                ? null
+                                : () => _chooseFlashcardSubjects(subjects),
                           ),
                         ],
+                      ),
+                      _WorkspaceSection(
+                        title: 'Cards of the day',
+                        groupChildren: false,
+                        separateChildren: true,
+                        children: dailyCards == null
+                            ? const [
+                                _WorkspaceTile(
+                                  icon: Icons.hourglass_top,
+                                  title: 'Loading flashcards',
+                                  subtitle: 'Preparing today\'s selection',
+                                ),
+                              ]
+                            : dailyCards.isEmpty
+                            ? const [
+                                _WorkspaceTile(
+                                  icon: Icons.style_outlined,
+                                  title: 'No flashcards available',
+                                  subtitle: 'Try another subject selection',
+                                ),
+                              ]
+                            : [
+                                for (
+                                  var index = 0;
+                                  index < dailyCards.length && index < 3;
+                                  index++
+                                )
+                                  _WorkspaceTile(
+                                    icon: Icons.style_outlined,
+                                    title: dailyCards[index].frontMarkdown,
+                                    subtitle:
+                                        'Card ${index + 1} of ${dailyCards.length} today',
+                                    onTap: () => _openDailyFlashcards(
+                                      dailyCards,
+                                      initialIndex: index,
+                                    ),
+                                  ),
+                              ],
                       ),
                     ],
                   ),
@@ -498,10 +726,17 @@ class _WorkspaceHeader extends StatelessWidget {
 }
 
 class _WorkspaceSection extends StatelessWidget {
-  const _WorkspaceSection({required this.title, required this.children});
+  const _WorkspaceSection({
+    required this.title,
+    required this.children,
+    this.groupChildren = true,
+    this.separateChildren = false,
+  });
 
   final String title;
   final List<Widget> children;
+  final bool groupChildren;
+  final bool separateChildren;
 
   @override
   Widget build(BuildContext context) {
@@ -512,23 +747,45 @@ class _WorkspaceSection extends StatelessWidget {
         children: [
           Text(title, style: Theme.of(context).textTheme.titleMedium),
           const SizedBox(height: 10),
-          Card(
-            margin: EdgeInsets.zero,
-            elevation: 3,
-            shadowColor: Colors.black26,
-            clipBehavior: Clip.antiAlias,
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(8),
-            ),
-            child: Column(
+
+          if (groupChildren)
+            Card(
+              margin: EdgeInsets.zero,
+              elevation: 3,
+              shadowColor: Colors.black26,
+              clipBehavior: Clip.antiAlias,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(8),
+              ),
+              child: Column(
+                children: [
+                  for (var index = 0; index < children.length; index++) ...[
+                    children[index],
+                    if (index < children.length - 1) const Divider(height: 1),
+                  ],
+                ],
+              ),
+            )
+          else if (separateChildren)
+            Column(
               children: [
                 for (var index = 0; index < children.length; index++) ...[
-                  children[index],
-                  if (index < children.length - 1) const Divider(height: 1),
+                  Card(
+                    margin: EdgeInsets.zero,
+                    elevation: 3,
+                    shadowColor: Colors.black26,
+                    clipBehavior: Clip.antiAlias,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(8),
+                    ),
+                    child: children[index],
+                  ),
+                  if (index < children.length - 1) const SizedBox(height: 12),
                 ],
               ],
-            ),
-          ),
+            )
+          else
+            Column(children: children),
         ],
       ),
     );

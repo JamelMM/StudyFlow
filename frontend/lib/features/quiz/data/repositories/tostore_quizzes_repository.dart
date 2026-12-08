@@ -5,6 +5,20 @@ import 'package:frontend/core/database/studyflow_database.dart';
 class ToStoreQuizzesRepository implements QuizzesRepository {
   static const _tableName = 'quizzes';
 
+  Quiz _mapRow(Map<String, dynamic> row) {
+    final updatedAt = row['updatedAt'];
+
+    return Quiz(
+      id: row['id'].toString(),
+      topicId: row['topicId'].toString(),
+      name: row['name'].toString(),
+      createdAt: DateTime.parse(row['createdAt'].toString()),
+      updatedAt: updatedAt == null
+          ? null
+          : DateTime.parse(updatedAt.toString()),
+    );
+  }
+
   @override
   Future<Quiz> addQuiz({required String name, required String topicId}) async {
     final createdAt = DateTime.now();
@@ -41,18 +55,7 @@ class ToStoreQuizzesRepository implements QuizzesRepository {
         return null;
       }
 
-      final row = matchingRows.first;
-      final updatedAtValue = row['updatedAt'];
-
-      return Quiz(
-        id: row['id'].toString(),
-        topicId: row['topicId'].toString(),
-        name: row['name'].toString(),
-        createdAt: DateTime.parse(row['createdAt'].toString()),
-        updatedAt: updatedAtValue == null
-            ? null
-            : DateTime.parse(updatedAtValue.toString()),
-      );
+      return _mapRow(matchingRows.first);
     });
   }
 
@@ -67,19 +70,7 @@ class ToStoreQuizzesRepository implements QuizzesRepository {
     if (rows.isEmpty) {
       return null;
     }
-
-    final row = rows.first;
-    final updatedAtValue = row['updatedAt'];
-
-    return Quiz(
-      id: row['id'].toString(),
-      topicId: row['topicId'].toString(),
-      name: row['name'].toString(),
-      createdAt: DateTime.parse(row['createdAt'].toString()),
-      updatedAt: updatedAtValue == null
-          ? null
-          : DateTime.parse(updatedAtValue.toString()),
-    );
+    return _mapRow(rows.first);
   }
 
   @override
@@ -91,5 +82,12 @@ class ToStoreQuizzesRepository implements QuizzesRepository {
     if (result.hasErrors) {
       throw Exception('Could not delete the quiz.');
     }
+  }
+
+  @override
+  Stream<List<Quiz>> watchAllQuizzes() {
+    return StudyFlowDatabase.db.query(_tableName).watch().map((rows) {
+      return rows.map(_mapRow).toList();
+    });
   }
 }

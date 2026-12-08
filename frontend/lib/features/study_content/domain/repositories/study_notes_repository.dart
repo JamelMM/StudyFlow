@@ -9,6 +9,8 @@ abstract class StudyNotesRepository {
     required String markdownText,
   });
 
+  Stream<List<StudyNote>> watchAllStudyNotes();
+
   Stream<List<StudyNote>> watchStudyNotesBySubtopicId(String subtopicId);
 
   Future<void> removeStudyNote(String id);

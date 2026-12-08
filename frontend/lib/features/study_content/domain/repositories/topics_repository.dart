@@ -10,4 +10,8 @@ abstract class TopicsRepository {
   Future<void> removeTopic(String id);
 
   Future<void> updateTopic({required String id, required String name});
+
+  Stream<Topic?> watchTopicById(String topicId);
+
+  Stream<List<Topic>> watchAllTopics();
 }

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import 'package:frontend/features/app_shell/presentation/screens/mode_selection_screen.dart';
+import 'package:frontend/features/app_shell/presentation/screens/mode_selection_preview_screen.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'dart:async';
 
@@ -19,7 +19,9 @@ class _StartScreenState extends State<StartScreen> {
     Timer(const Duration(seconds: 3), () {
       Navigator.pushReplacement(
         context,
-        MaterialPageRoute(builder: (context) => const ModeSelectionScreen()),
+        MaterialPageRoute(
+          builder: (context) => const ModeSelectionPreviewScreen(),
+        ),
       );
     });
   }

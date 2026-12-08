@@ -96,4 +96,23 @@ class ToStoreSubtopicsRepository implements SubtopicsRepository {
           .toList();
     });
   }
+
+  @override
+  Stream<Subtopic?> watchSubtopicById(String subtopicId) {
+    return StudyFlowDatabase.db.query(_tableName).watch().map((rows) {
+      for (final row in rows) {
+        if (row['id'].toString() == subtopicId) {
+          return _mapRow(row);
+        }
+      }
+      return null;
+    });
+  }
+
+  @override
+  Stream<List<Subtopic>> watchAllSubtopics() {
+    return StudyFlowDatabase.db.query(_tableName).watch().map((rows) {
+      return rows.map(_mapRow).toList();
+    });
+  }
 }
