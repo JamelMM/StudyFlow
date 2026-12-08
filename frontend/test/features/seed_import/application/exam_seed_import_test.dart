@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:frontend/features/seed_import/application/import_study_seed.dart';
+import 'package:frontend/features/seed_import/application/seed_import_checkpoint.dart';
 import 'package:frontend/features/seed_import/application/study_seed_parser.dart';
 import 'package:frontend/features/seed_import/application/study_seed_validation.dart';
 import 'package:frontend/features/exam/domain/models/exam_section.dart';
@@ -210,6 +211,45 @@ void main() {
     expect(examSectionsRepository.addAttempts, 2);
     expect(examSectionsRepository.items.single.name, 'AP1');
     expect(result.createdItems, 1);
+  });
+
+  test('flushes pending writes before reporting a successful import', () async {
+    final examSectionsRepository = _MemoryExamSectionsRepository();
+    examSectionsRepository.items.add(
+      ExamSection(id: 'section-1', name: 'AP1', createdAt: DateTime(2026)),
+    );
+    final checkpoint = _TrackingSeedImportCheckpoint();
+    final unusedRepositories = _UnusedStudyRepositories();
+    final unusedPracticeRepositories = _UnusedPracticeRepositories();
+    final importer = ImportStudySeed(
+      parser: const StudySeedParser(),
+      validation: const StudySeedValidation(),
+      subjectsRepository: unusedRepositories,
+      topicsRepository: unusedRepositories,
+      subtopicsRepository: unusedRepositories,
+      studyNotesRepository: unusedRepositories,
+      flashcardsRepository: unusedRepositories,
+      quizzesRepository: unusedRepositories,
+      questionsRepository: unusedRepositories,
+      answerOptionsRepository: unusedRepositories,
+      examSectionsRepository: examSectionsRepository,
+      examTipsRepository: _MemoryExamTipsRepository(),
+      practiceExamsRepository: unusedPracticeRepositories,
+      practiceExamQuestionsRepository: unusedPracticeRepositories,
+      practiceExamAnswerOptionsRepository: unusedPracticeRepositories,
+      checkpoint: checkpoint,
+    );
+
+    await importer.call('''
+      {
+        "version": 1,
+        "examSections": [
+          {"name": "AP1", "tips": [], "practiceExams": []}
+        ]
+      }
+    ''');
+
+    expect(checkpoint.flushCount, 1);
   });
 }
 
@@ -455,6 +495,15 @@ class _RetryingExamSectionsRepository extends _MemoryExamSectionsRepository {
       throw Exception('Failed to generate primary key');
     }
     return super.addExamSection(name);
+  }
+}
+
+class _TrackingSeedImportCheckpoint extends SeedImportCheckpoint {
+  var flushCount = 0;
+
+  @override
+  Future<void> flush() async {
+    flushCount++;
   }
 }
 

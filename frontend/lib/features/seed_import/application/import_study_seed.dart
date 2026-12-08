@@ -148,6 +148,7 @@ class ImportStudySeed {
       await transaction.run(() async {
         await _importSubjects(seed, report, rollbackActions);
         await _importExamSections(seed, report, rollbackActions);
+        await checkpoint.flush();
       });
     } catch (_) {
       if (!transaction.handlesRollback) {
@@ -246,17 +247,34 @@ class ImportStudySeed {
               .getFlashcardsBySubtopicId(subtopic.id);
           final missingFlashcards = <SeedFlashcard>[];
           for (final seedFlashcard in seedSubtopic.flashcards) {
-            final existingFlashcard = _findByFrontMarkdown(
+            var existingFlashcard = _findByFrontMarkdown(
               existingFlashcards,
               seedFlashcard.frontMarkdown,
             );
+            existingFlashcard ??= _findUniqueByBackMarkdown(
+              existingFlashcards,
+              seedFlashcard.backMarkdown,
+            );
             if (existingFlashcard == null) {
               missingFlashcards.add(seedFlashcard);
-            } else if (_normalize(existingFlashcard.backMarkdown) !=
-                _normalize(seedFlashcard.backMarkdown)) {
-              throw FormatException(
-                'Flashcard "${seedFlashcard.frontMarkdown}" already exists '
-                'with different back text.',
+            } else if (_normalize(existingFlashcard.frontMarkdown) !=
+                    _normalize(seedFlashcard.frontMarkdown) ||
+                _normalize(existingFlashcard.backMarkdown) !=
+                    _normalize(seedFlashcard.backMarkdown)) {
+              final matchedFlashcard = existingFlashcard;
+              await flashcardsRepository.updateFlashcard(
+                id: matchedFlashcard.id,
+                subtopicId: subtopic.id,
+                frontMarkdown: seedFlashcard.frontMarkdown,
+                backMarkdown: seedFlashcard.backMarkdown,
+              );
+              rollbackActions.add(
+                () => flashcardsRepository.updateFlashcard(
+                  id: matchedFlashcard.id,
+                  subtopicId: matchedFlashcard.subtopicId,
+                  frontMarkdown: matchedFlashcard.frontMarkdown,
+                  backMarkdown: matchedFlashcard.backMarkdown,
+                ),
               );
             }
           }
@@ -341,17 +359,33 @@ class ImportStudySeed {
               .getAnswerOptionsByQuestionId(question.id);
           final missingAnswers = <SeedAnswerOption>[];
           for (final seedAnswerOption in seedQuestion.answerOptions) {
-            final existingAnswer = _findByMarkdown(
-              existingAnswers,
-              seedAnswerOption.markdownText,
-            );
-            if (existingAnswer == null) {
+            final matchingAnswers = existingAnswers
+                .where(
+                  (answer) =>
+                      _normalize(answer.markdownText) ==
+                      _normalize(seedAnswerOption.markdownText),
+                )
+                .toList();
+            if (matchingAnswers.isEmpty) {
               missingAnswers.add(seedAnswerOption);
-            } else if (existingAnswer.isCorrect != seedAnswerOption.isCorrect) {
+            } else if (matchingAnswers.any(
+              (answer) => answer.isCorrect != seedAnswerOption.isCorrect,
+            )) {
               throw FormatException(
                 'Answer "${seedAnswerOption.markdownText}" already exists '
                 'with a different correctness value.',
               );
+            } else {
+              for (final duplicate in matchingAnswers.skip(1)) {
+                await answerOptionsRepository.removeAnswerOption(duplicate.id);
+                rollbackActions.add(
+                  () => answerOptionsRepository.addAnswerOption(
+                    questionId: duplicate.questionId,
+                    markdownText: duplicate.markdownText,
+                    isCorrect: duplicate.isCorrect,
+                  ),
+                );
+              }
             }
           }
           await _addQuizAnswers(question.id, missingAnswers, rollbackActions);
@@ -468,17 +502,35 @@ class ImportStudySeed {
               .getAnswerOptionsByQuestionId(question.id);
           final missingAnswers = <SeedAnswerOption>[];
           for (final seedAnswer in seedQuestion.answerOptions) {
-            final existingAnswer = _findByMarkdown(
-              existingAnswers,
-              seedAnswer.markdownText,
-            );
-            if (existingAnswer == null) {
+            final matchingAnswers = existingAnswers
+                .where(
+                  (answer) =>
+                      _normalize(answer.markdownText) ==
+                      _normalize(seedAnswer.markdownText),
+                )
+                .toList();
+            if (matchingAnswers.isEmpty) {
               missingAnswers.add(seedAnswer);
-            } else if (existingAnswer.isCorrect != seedAnswer.isCorrect) {
+            } else if (matchingAnswers.any(
+              (answer) => answer.isCorrect != seedAnswer.isCorrect,
+            )) {
               throw FormatException(
                 'Practice exam answer "${seedAnswer.markdownText}" already '
                 'exists with a different correctness value.',
               );
+            } else {
+              for (final duplicate in matchingAnswers.skip(1)) {
+                await practiceExamAnswerOptionsRepository.removeAnswerOption(
+                  duplicate.id,
+                );
+                rollbackActions.add(
+                  () => practiceExamAnswerOptionsRepository.addAnswerOption(
+                    practiceExamQuestionId: duplicate.practiceExamQuestionId,
+                    markdownText: duplicate.markdownText,
+                    isCorrect: duplicate.isCorrect,
+                  ),
+                );
+              }
             }
           }
           await _addPracticeExamAnswers(
@@ -607,6 +659,9 @@ class ImportStudySeed {
         subtopicId: subtopicId,
         notes: notes,
       );
+      if (ids.length != notes.length) {
+        throw Exception('Could not batch import all study notes.');
+      }
       for (final id in ids) {
         rollbackActions.add(() => studyNotesRepository.removeStudyNote(id));
       }
@@ -719,19 +774,8 @@ class ImportStudySeed {
     List<Future<void> Function()> rollbackActions,
   ) async {
     if (answers.isEmpty) return;
-    final writer = batchWriter;
-    if (writer != null) {
-      final ids = await writer.addQuizAnswers(
-        questionId: questionId,
-        answers: answers,
-      );
-      for (final id in ids) {
-        rollbackActions.add(
-          () => answerOptionsRepository.removeAnswerOption(id),
-        );
-      }
-      return;
-    }
+    // ToStore can report successful child batches before the FK rows are
+    // durable. Answer sets are small, so regular inserts are safer here.
     for (final answer in answers) {
       final created = await _createWithRetry(
         () => answerOptionsRepository.addAnswerOption(
@@ -758,6 +802,9 @@ class ImportStudySeed {
         examSectionId: examSectionId,
         tips: tips,
       );
+      if (ids.length != tips.length) {
+        throw Exception('Could not batch import all exam tips.');
+      }
       for (final id in ids) {
         rollbackActions.add(() => examTipsRepository.removeExamTip(id));
       }
@@ -781,19 +828,6 @@ class ImportStudySeed {
     List<Future<void> Function()> rollbackActions,
   ) async {
     if (answers.isEmpty) return;
-    final writer = batchWriter;
-    if (writer != null) {
-      final ids = await writer.addPracticeExamAnswers(
-        practiceExamQuestionId: questionId,
-        answers: answers,
-      );
-      for (final id in ids) {
-        rollbackActions.add(
-          () => practiceExamAnswerOptionsRepository.removeAnswerOption(id),
-        );
-      }
-      return;
-    }
     for (final answer in answers) {
       final created = await _createWithRetry(
         () => practiceExamAnswerOptionsRepository.addAnswerOption(
@@ -911,6 +945,18 @@ class ImportStudySeed {
       }
     }
     return null;
+  }
+
+  Flashcard? _findUniqueByBackMarkdown(
+    Iterable<Flashcard> items,
+    String backMarkdown,
+  ) {
+    final normalizedText = _normalize(backMarkdown);
+    final matches = items
+        .where((item) => _normalize(item.backMarkdown) == normalizedText)
+        .toList();
+
+    return matches.length == 1 ? matches.single : null;
   }
 
   String _normalize(String value) => value.trim().toLowerCase();

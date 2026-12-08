@@ -54,16 +54,11 @@ class ToStorePracticeExamAnswerOptionsRepository
   Future<List<PracticeExamAnswerOption>> getAnswerOptionsByQuestionId(
     String practiceExamQuestionId,
   ) async {
-    final result = await StudyFlowDatabase.db.query(_tableName);
+    final result = await StudyFlowDatabase.db
+        .query(_tableName)
+        .where('practiceExamQuestionId', '=', practiceExamQuestionId);
 
-    return result.data
-        .where(
-          (row) =>
-              row['practiceExamQuestionId'].toString() ==
-              practiceExamQuestionId,
-        )
-        .map((row) => _mapRow(row))
-        .toList();
+    return result.data.map(_mapRow).toList();
   }
 
   @override
@@ -100,15 +95,10 @@ class ToStorePracticeExamAnswerOptionsRepository
   Stream<List<PracticeExamAnswerOption>> watchAnswerOptionsByQuestionId(
     String practiceExamQuestionId,
   ) {
-    return StudyFlowDatabase.db.query(_tableName).watch().map((rows) {
-      return rows
-          .where(
-            (row) =>
-                row['practiceExamQuestionId'].toString() ==
-                practiceExamQuestionId,
-          )
-          .map(_mapRow)
-          .toList();
-    });
+    return StudyFlowDatabase.db
+        .query(_tableName)
+        .where('practiceExamQuestionId', '=', practiceExamQuestionId)
+        .watch()
+        .map((rows) => rows.map(_mapRow).toList());
   }
 }

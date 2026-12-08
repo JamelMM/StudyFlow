@@ -57,12 +57,11 @@ class ToStoreQuestionsRepository implements QuestionsRepository {
 
   @override
   Future<List<Question>> getQuestionsByQuizId(String quizId) async {
-    final result = await StudyFlowDatabase.db.query(_tableName);
+    final result = await StudyFlowDatabase.db
+        .query(_tableName)
+        .where('quizId', '=', quizId);
 
-    return result.data
-        .where((row) => row['quizId'].toString() == quizId)
-        .map(_mapRow)
-        .toList();
+    return result.data.map(_mapRow).toList();
   }
 
   @override
@@ -101,11 +100,10 @@ class ToStoreQuestionsRepository implements QuestionsRepository {
 
   @override
   Stream<List<Question>> watchQuestionsByQuizId(String quizId) {
-    return StudyFlowDatabase.db.query(_tableName).watch().map((rows) {
-      return rows
-          .where((row) => row['quizId'].toString() == quizId)
-          .map(_mapRow)
-          .toList();
-    });
+    return StudyFlowDatabase.db
+        .query(_tableName)
+        .where('quizId', '=', quizId)
+        .watch()
+        .map((rows) => rows.map(_mapRow).toList());
   }
 }

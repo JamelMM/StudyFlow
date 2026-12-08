@@ -40,27 +40,25 @@ class ToStoreAnswerOptionsRepository implements AnswerOptionsRepository {
   Future<List<AnswerOption>> getAnswerOptionsByQuestionId(
     String questionId,
   ) async {
-    final result = await StudyFlowDatabase.db.query(_tableName);
+    final result = await StudyFlowDatabase.db
+        .query(_tableName)
+        .where('questionId', '=', questionId);
 
-    return result.data
-        .where((row) => row['questionId'].toString() == questionId)
-        .map((row) {
-          final updatedAtValue = row['updatedAt'];
+    return result.data.map((row) {
+      final updatedAtValue = row['updatedAt'];
 
-          return AnswerOption(
-            id: row['id'].toString(),
-            questionId: row['questionId'].toString(),
-            markdownText: row['markdownText'].toString(),
-            isCorrect:
-                row['isCorrect'] == true ||
-                row['isCorrect'].toString() == 'true',
-            createdAt: DateTime.parse(row['createdAt'].toString()),
-            updatedAt: updatedAtValue == null
-                ? null
-                : DateTime.parse(updatedAtValue.toString()),
-          );
-        })
-        .toList();
+      return AnswerOption(
+        id: row['id'].toString(),
+        questionId: row['questionId'].toString(),
+        markdownText: row['markdownText'].toString(),
+        isCorrect:
+            row['isCorrect'] == true || row['isCorrect'].toString() == 'true',
+        createdAt: DateTime.parse(row['createdAt'].toString()),
+        updatedAt: updatedAtValue == null
+            ? null
+            : DateTime.parse(updatedAtValue.toString()),
+      );
+    }).toList();
   }
 
   @override
@@ -97,10 +95,12 @@ class ToStoreAnswerOptionsRepository implements AnswerOptionsRepository {
 
   @override
   Stream<List<AnswerOption>> watchAnswerOptionsByQuestionId(String questionId) {
-    return StudyFlowDatabase.db.query(_tableName).watch().map((rows) {
-      return rows
-          .where((row) => row['questionId'].toString() == questionId)
-          .map((row) {
+    return StudyFlowDatabase.db
+        .query(_tableName)
+        .where('questionId', '=', questionId)
+        .watch()
+        .map((rows) {
+          return rows.map((row) {
             final updatedAtValue = row['updatedAt'];
 
             return AnswerOption(
@@ -115,8 +115,7 @@ class ToStoreAnswerOptionsRepository implements AnswerOptionsRepository {
                   ? null
                   : DateTime.parse(updatedAtValue.toString()),
             );
-          })
-          .toList();
-    });
+          }).toList();
+        });
   }
 }
