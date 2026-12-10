@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:frontend/features/seed_import/application/import_study_seed.dart';
 import 'package:frontend/features/seed_import/application/seed_import_checkpoint.dart';
+import 'package:frontend/features/seed_import/application/seed_import_progress.dart';
 import 'package:frontend/features/seed_import/application/study_seed_parser.dart';
 import 'package:frontend/features/seed_import/application/study_seed_validation.dart';
 import 'package:frontend/features/exam/domain/models/exam_section.dart';
@@ -143,6 +144,52 @@ void main() {
           .markdownText,
       '30',
     );
+  });
+
+  test('reports complete progress when an exam seed is reimported', () async {
+    final examSectionsRepository = _MemoryExamSectionsRepository();
+    final examTipsRepository = _MemoryExamTipsRepository();
+    final practiceExamsRepository = _MemoryPracticeExamsRepository();
+    final questionsRepository = _MemoryPracticeExamQuestionsRepository();
+    final answersRepository = _MemoryPracticeExamAnswersRepository();
+    final unusedRepositories = _UnusedStudyRepositories();
+    final importer = ImportStudySeed(
+      parser: const StudySeedParser(),
+      validation: const StudySeedValidation(),
+      subjectsRepository: unusedRepositories,
+      topicsRepository: unusedRepositories,
+      subtopicsRepository: unusedRepositories,
+      studyNotesRepository: unusedRepositories,
+      flashcardsRepository: unusedRepositories,
+      quizzesRepository: unusedRepositories,
+      questionsRepository: unusedRepositories,
+      answerOptionsRepository: unusedRepositories,
+      examSectionsRepository: examSectionsRepository,
+      examTipsRepository: examTipsRepository,
+      practiceExamsRepository: practiceExamsRepository,
+      practiceExamQuestionsRepository: questionsRepository,
+      practiceExamAnswerOptionsRepository: answersRepository,
+    );
+
+    await importer.call(_miniAp1Json);
+    final progressUpdates = <SeedImportProgress>[];
+
+    final result = await importer.call(
+      _miniAp1Json,
+      onProgress: progressUpdates.add,
+    );
+
+    expect(progressUpdates, isNotEmpty);
+    expect(
+      progressUpdates.map((progress) => progress.processedItems),
+      orderedEquals(List.generate(7, (index) => index + 1)),
+    );
+    expect(progressUpdates.last.totalItems, 7);
+    expect(progressUpdates.last.processedItems, 7);
+    expect(progressUpdates.last.fraction, 1);
+    expect(progressUpdates.every((progress) => progress.currentStep.isNotEmpty), isTrue);
+    expect(result.createdItems, 0);
+    expect(result.skippedItems, 7);
   });
 
   test('rolls back newly created Mini-AP1 data when an answer fails', () async {
