@@ -342,7 +342,7 @@ buffer until **December 20, 2026** for device-only issues.
 - [ ] Run the complete test suite and static analysis on the release candidate
 - [ ] Verify portrait, landscape, dark mode, small phone, and tablet layouts
 - [ ] Verify large-import and 800+ Flashcard performance on a real device
-- [ ] Remove preview-only navigation and obsolete mode-selection code
+- [x] Remove preview-only navigation and obsolete mode-selection code
 - [ ] Finish the complete Android smoke test without losing data
 - [ ] Generate and distribute the final V1 release APK
 
@@ -548,7 +548,7 @@ echten Geraeten auftreten.
 - [ ] Komplette Testsuite und statische Analyse fuer den Release-Candidate ausfuehren
 - [ ] Hochformat, Querformat, Dark Mode, kleines Smartphone und Tablet pruefen
 - [ ] Grosse Imports und mehr als 800 Karteikarten auf echtem Geraet pruefen
-- [ ] Reine Preview-Navigation und alte Modusauswahl entfernen
+- [x] Reine Preview-Navigation und alte Modusauswahl entfernen
 - [ ] Vollstaendigen Android-Smoke-Test ohne Datenverlust abschliessen
 - [ ] Die finale V1-APK erstellen und verteilen
 

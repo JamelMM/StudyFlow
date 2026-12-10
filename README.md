@@ -199,7 +199,6 @@ frontend/build/app/outputs/flutter-apk/app-release.apk
 - Run the complete test suite without the local Flutter runner lock
 - Verify large imports and 800+ Flashcards on a physical Android device
 - Verify portrait, landscape, dark mode, small-phone, and tablet layouts
-- Remove obsolete preview naming and superseded mode-selection code
 - Complete the Android smoke test without losing existing data
 - Build, install, and validate the final V1 release APK
 
@@ -360,6 +359,5 @@ flutter build apk --release
 - Komplette Testsuite ohne lokalen Flutter-Runner-Lock ausfuehren
 - Grosse Imports und mehr als 800 Karteikarten auf Android-Hardware pruefen
 - Hochformat, Querformat, Dark Mode, kleines Smartphone und Tablet pruefen
-- Veraltete Preview-Namen und alte Modusauswahl entfernen
 - Android-Smoke-Test ohne Datenverlust abschliessen
 - Finale V1-APK bauen, installieren und pruefen
