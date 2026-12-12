@@ -2,7 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:frontend/features/app_shell/presentation/widgets/subject_selection_dialog.dart';
 import 'package:frontend/features/exam/application/providers/exam_sections_stream_provider.dart';
+import 'package:frontend/features/exam/application/providers/practice_exams_stream_provider.dart';
+import 'package:frontend/features/exam/application/providers/validate_practice_exam_can_start_provider.dart';
+import 'package:frontend/features/exam/application/use_cases/select_daily_practice_exam.dart';
+import 'package:frontend/features/exam/domain/models/practice_exam.dart';
 import 'package:frontend/features/exam/presentation/screens/exam_sections_screen.dart';
+import 'package:frontend/features/exam/presentation/screens/practice_exam_play_screen.dart';
+import 'package:frontend/features/exam/presentation/screens/weak_topics_screen.dart';
 import 'package:frontend/features/flashcards/application/providers/all_flashcards_stream_provider.dart';
 import 'package:frontend/features/flashcards/application/providers/flashcard_review_queue_provider.dart';
 import 'package:frontend/features/flashcards/domain/models/flashcard.dart';
@@ -24,6 +30,9 @@ import 'package:frontend/features/flashcards/presentation/screens/flashcard_stud
 import 'package:frontend/features/study_content/application/providers/all_subtopics_stream_provider.dart';
 import 'package:frontend/features/study_content/application/providers/all_topics_stream_provider.dart';
 import 'package:frontend/features/study_content/application/providers/subjects_stream_provider.dart';
+import 'package:frontend/core/widgets/app_snack_bar.dart';
+import 'package:frontend/features/settings/presentation/screens/settings_screen.dart';
+import 'package:frontend/l10n/app_localizations.dart';
 
 class ModeSelectionScreen extends ConsumerStatefulWidget {
   const ModeSelectionScreen({super.key});
@@ -39,11 +48,11 @@ class _ModeSelectionScreenState extends ConsumerState<ModeSelectionScreen> {
   Set<String> _selectedQuizSubjectIds = {};
   Set<String> _selectedFlashcardSubjectIds = {};
 
-  static const _modes = [
+  List<_WorkspaceMode> _buildModes(AppLocalizations l10n) => [
     _WorkspaceMode(
-      label: 'Study',
-      title: 'Study Mode',
-      subtitle: 'Organize knowledge and continue learning.',
+      label: l10n.study,
+      title: l10n.studyMode,
+      subtitle: l10n.studyModeSubtitle,
       icon: Icons.auto_stories_outlined,
       lightBackground: Color(0xFFDCE5FF),
       lightForeground: Color(0xFF304C89),
@@ -51,9 +60,9 @@ class _ModeSelectionScreenState extends ConsumerState<ModeSelectionScreen> {
       darkForeground: Color(0xFFE0E7FF),
     ),
     _WorkspaceMode(
-      label: 'Quizzes',
-      title: 'Quizzes',
-      subtitle: 'Practice a topic in a few focused minutes.',
+      label: l10n.quizzes,
+      title: l10n.quizzes,
+      subtitle: l10n.quizzesSubtitle,
       icon: Icons.quiz_outlined,
       lightBackground: Color(0xFFD8F0E8),
       lightForeground: Color(0xFF155E52),
@@ -61,9 +70,9 @@ class _ModeSelectionScreenState extends ConsumerState<ModeSelectionScreen> {
       darkForeground: Color(0xFFC9F4E6),
     ),
     _WorkspaceMode(
-      label: 'Cards',
-      title: 'Karteikarten',
-      subtitle: 'Review what is ready and strengthen your memory.',
+      label: l10n.cards,
+      title: l10n.flashcards,
+      subtitle: l10n.flashcardsSubtitle,
       icon: Icons.style_outlined,
       lightBackground: Color(0xFFFFE7A8),
       lightForeground: Color(0xFF704800),
@@ -71,9 +80,9 @@ class _ModeSelectionScreenState extends ConsumerState<ModeSelectionScreen> {
       darkForeground: Color(0xFFFFE7A8),
     ),
     _WorkspaceMode(
-      label: 'Exams',
-      title: 'Exam Mode',
-      subtitle: 'Simulate exams and understand your results.',
+      label: l10n.exams,
+      title: l10n.examMode,
+      subtitle: l10n.examModeSubtitle,
       icon: Icons.assignment_outlined,
       lightBackground: Color(0xFFDDE3EA),
       lightForeground: Color(0xFF344054),
@@ -153,12 +162,42 @@ class _ModeSelectionScreenState extends ConsumerState<ModeSelectionScreen> {
       MaterialPageRoute(
         builder: (context) => FlashcardStudyScreen(
           flashcards: dailyCards,
-          subtopicName: 'Cards of the day',
+          subtopicName: AppLocalizations.of(context).cardsOfTheDay,
           initialIndex: initialIndex,
           sessionMode: FlashcardSessionMode.browse,
         ),
       ),
     );
+  }
+
+  Future<void> _startPracticeExam(PracticeExam practiceExam) async {
+    try {
+      final validatePracticeExamCanStart = ref.read(
+        validatePracticeExamCanStartProvider,
+      );
+      final errorMessage = await validatePracticeExamCanStart(practiceExam.id);
+
+      if (!mounted) {
+        return;
+      }
+
+      if (errorMessage != null) {
+        ScaffoldMessenger.of(context)
+          ..clearSnackBars()
+          ..showSnackBar(appErrorSnackBar(errorMessage));
+        return;
+      }
+
+      _open(context, PracticeExamPlayScreen(practiceExam: practiceExam));
+    } catch (_) {
+      if (mounted) {
+        ScaffoldMessenger.of(context)
+          ..clearSnackBars()
+          ..showSnackBar(
+            appErrorSnackBar(AppLocalizations.of(context).couldNotStartExam),
+          );
+      }
+    }
   }
 
   Topic? _findTopic(List<Topic> topics, String topicId) {
@@ -172,16 +211,16 @@ class _ModeSelectionScreenState extends ConsumerState<ModeSelectionScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final modes = _buildModes(l10n);
     final subjectsAsync = ref.watch(subjectsStreamProvider);
     final flashcardsAsync = ref.watch(allFlashcardsStreamProvider);
     final subtopicsAsync = ref.watch(allSubtopicsStreamProvider);
     final topicsAsync = ref.watch(allTopicsStreamProvider);
     final quizzesAsync = ref.watch(allQuizzesStreamProvider);
-    final examSectionsCount = _countItems(
-      ref.watch(examSectionsStreamProvider),
-    );
+    final examSectionsAsync = ref.watch(examSectionsStreamProvider);
     final reviewCount = _countItems(ref.watch(flashcardReviewQueueProvider));
-    final currentMode = _modes[_currentPage];
+    final currentMode = modes[_currentPage];
     final dailyNotesAsync = ref.watch(dailyStudyNotesProvider);
 
     final subjects = subjectsAsync.asData?.value;
@@ -189,6 +228,29 @@ class _ModeSelectionScreenState extends ConsumerState<ModeSelectionScreen> {
     final subtopics = subtopicsAsync.asData?.value;
     final topics = topicsAsync.asData?.value;
     final quizzes = quizzesAsync.asData?.value;
+    final examSections = examSectionsAsync.asData?.value;
+    List<PracticeExam>? practiceExams;
+
+    if (examSections != null) {
+      final loadedPracticeExams = <PracticeExam>[];
+      var allSectionsLoaded = true;
+
+      for (final section in examSections) {
+        final sectionExams = ref
+            .watch(practiceExamsStreamProvider(section.id))
+            .asData
+            ?.value;
+
+        if (sectionExams == null) {
+          allSectionsLoaded = false;
+          break;
+        }
+
+        loadedPracticeExams.addAll(sectionExams);
+      }
+
+      practiceExams = allSectionsLoaded ? loadedPracticeExams : null;
+    }
 
     final dailyCards = flashcards == null || subtopics == null || topics == null
         ? null
@@ -208,13 +270,24 @@ class _ModeSelectionScreenState extends ConsumerState<ModeSelectionScreen> {
             selectedSubjectIds: _selectedQuizSubjectIds,
             date: DateTime.now(),
           );
+    final dailyPracticeExam = practiceExams == null
+        ? null
+        : const SelectDailyPracticeExam()(
+            practiceExams: practiceExams,
+            date: DateTime.now(),
+          );
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('StudyFlow'),
+        title: Text(l10n.appName),
         actions: [
           IconButton(
-            tooltip: 'Import JSON file',
+            tooltip: l10n.settings,
+            onPressed: () => _open(context, const SettingsScreen()),
+            icon: const Icon(Icons.settings_outlined),
+          ),
+          IconButton(
+            tooltip: l10n.importJsonFile,
             onPressed: () {
               Navigator.push(
                 context,
@@ -231,7 +304,7 @@ class _ModeSelectionScreenState extends ConsumerState<ModeSelectionScreen> {
         child: Column(
           children: [
             _ModeSelector(
-              modes: _modes,
+              modes: modes,
               selectedIndex: _currentPage,
               mode: currentMode,
               onSelected: _selectPage,
@@ -242,20 +315,20 @@ class _ModeSelectionScreenState extends ConsumerState<ModeSelectionScreen> {
                 onPageChanged: (page) => setState(() => _currentPage = page),
                 children: [
                   _WorkspacePage(
-                    mode: _modes[0],
-                    actionLabel: 'Open study library',
+                    mode: modes[0],
+                    actionLabel: l10n.openStudyLibrary,
                     onAction: () => _open(context, const SubjectScreen()),
                     sections: [
                       _WorkspaceSection(
-                        title: 'Today\'s study notes',
+                        title: l10n.notesOfTheDay,
                         groupChildren: false,
                         children: [
                           dailyNotesAsync.when(
                             data: (notes) {
                               if (notes.isEmpty) {
-                                return const Padding(
-                                  padding: EdgeInsets.all(16),
-                                  child: Text('No study notes yet.'),
+                                return Padding(
+                                  padding: const EdgeInsets.all(16),
+                                  child: Text(l10n.noStudyNotesYet),
                                 );
                               }
 
@@ -280,10 +353,10 @@ class _ModeSelectionScreenState extends ConsumerState<ModeSelectionScreen> {
                                         subtitle: subtopicAsync.when(
                                           data: (subtopic) =>
                                               subtopic?.name ??
-                                              'Unknown subtopic',
-                                          loading: () => 'Loading subtopic...',
+                                              l10n.unknownSubtopic,
+                                          loading: () => l10n.loadingSubtopic,
                                           error: (error, stackTrace) =>
-                                              'Could not load recent notes.',
+                                              l10n.couldNotLoadNotes,
                                         ),
                                         onTap: () {
                                           Navigator.push(
@@ -304,9 +377,9 @@ class _ModeSelectionScreenState extends ConsumerState<ModeSelectionScreen> {
                               padding: EdgeInsets.all(16),
                               child: Center(child: CircularProgressIndicator()),
                             ),
-                            error: (error, stackTrace) => const Padding(
-                              padding: EdgeInsets.all(16),
-                              child: Text('Could not load recent notes.'),
+                            error: (error, stackTrace) => Padding(
+                              padding: const EdgeInsets.all(16),
+                              child: Text(l10n.couldNotLoadNotes),
                             ),
                           ),
                         ],
@@ -314,43 +387,28 @@ class _ModeSelectionScreenState extends ConsumerState<ModeSelectionScreen> {
                     ],
                   ),
                   _WorkspacePage(
-                    mode: _modes[1],
-                    actionLabel: 'Open quiz library',
+                    mode: modes[1],
+                    actionLabel: l10n.openQuizLibrary,
                     onAction: () => _open(context, const QuizLibraryScreen()),
                     sections: [
                       _WorkspaceSection(
-                        title: 'Quiz subjects',
-                        children: [
-                          _WorkspaceTile(
-                            icon: Icons.tune,
-                            title: _selectedQuizSubjectIds.isEmpty
-                                ? 'All subjects'
-                                : '${_selectedQuizSubjectIds.length} ${_selectedQuizSubjectIds.length == 1 ? 'subject' : 'subjects'} selected',
-                            subtitle: 'Choose what appears in today\'s quizzes',
-                            onTap: subjects == null
-                                ? null
-                                : () => _chooseQuizSubjects(subjects),
-                          ),
-                        ],
-                      ),
-                      _WorkspaceSection(
-                        title: 'Quizzes of the day',
+                        title: l10n.quizzesOfTheDay,
                         groupChildren: false,
                         separateChildren: true,
                         children: dailyQuizzes == null
-                            ? const [
+                            ? [
                                 _WorkspaceTile(
                                   icon: Icons.hourglass_top,
-                                  title: 'Loading quizzes',
-                                  subtitle: 'Preparing today\'s selection',
+                                  title: l10n.loadingQuizzes,
+                                  subtitle: l10n.preparingTodaySelection,
                                 ),
                               ]
                             : dailyQuizzes.isEmpty
-                            ? const [
+                            ? [
                                 _WorkspaceTile(
                                   icon: Icons.quiz_outlined,
-                                  title: 'No quizzes available',
-                                  subtitle: 'Try another subject selection',
+                                  title: l10n.noQuizzesAvailable,
+                                  subtitle: l10n.tryAnotherSubjectSelection,
                                 ),
                               ]
                             : [
@@ -363,7 +421,7 @@ class _ModeSelectionScreenState extends ConsumerState<ModeSelectionScreen> {
                                           topics!,
                                           quiz.topicId,
                                         )?.name ??
-                                        'Unknown topic',
+                                        l10n.unknownTopic,
                                     onTap: () {
                                       final topic = _findTopic(
                                         topics,
@@ -382,61 +440,49 @@ class _ModeSelectionScreenState extends ConsumerState<ModeSelectionScreen> {
                                   ),
                               ],
                       ),
+                      _WorkspaceSection(
+                        title: l10n.quizSubjects,
+                        children: [
+                          _WorkspaceTile(
+                            icon: Icons.tune,
+                            title: _selectedQuizSubjectIds.isEmpty
+                                ? l10n.allSubjects
+                                : l10n.selectedSubjects(
+                                    _selectedQuizSubjectIds.length,
+                                  ),
+                            subtitle: l10n.chooseTodayQuizzes,
+                            onTap: subjects == null
+                                ? null
+                                : () => _chooseQuizSubjects(subjects),
+                          ),
+                        ],
+                      ),
                     ],
                   ),
                   _WorkspacePage(
-                    mode: _modes[2],
-                    actionLabel: 'Open flashcard library',
+                    mode: modes[2],
+                    actionLabel: l10n.openFlashcardLibrary,
                     onAction: () =>
                         _open(context, const FlashcardLibraryScreen()),
                     sections: [
                       _WorkspaceSection(
-                        title: 'Ready to review',
-                        children: [
-                          _WorkspaceTile(
-                            icon: Icons.schedule,
-                            title: reviewCount == null
-                                ? 'Loading review queue'
-                                : '$reviewCount ${reviewCount == 1 ? 'card' : 'cards'} ready',
-                            subtitle: 'Scheduled and new cards',
-                            onTap: () =>
-                                _open(context, const FlashcardReviewScreen()),
-                          ),
-                        ],
-                      ),
-                      _WorkspaceSection(
-                        title: 'Card subjects',
-                        children: [
-                          _WorkspaceTile(
-                            icon: Icons.tune,
-                            title: _selectedFlashcardSubjectIds.isEmpty
-                                ? 'All subjects'
-                                : '${_selectedFlashcardSubjectIds.length} ${_selectedFlashcardSubjectIds.length == 1 ? 'subject' : 'subjects'} selected',
-                            subtitle: 'Choose what appears in today\'s cards',
-                            onTap: subjects == null
-                                ? null
-                                : () => _chooseFlashcardSubjects(subjects),
-                          ),
-                        ],
-                      ),
-                      _WorkspaceSection(
-                        title: 'Cards of the day',
+                        title: l10n.cardsOfTheDay,
                         groupChildren: false,
                         separateChildren: true,
                         children: dailyCards == null
-                            ? const [
+                            ? [
                                 _WorkspaceTile(
                                   icon: Icons.hourglass_top,
-                                  title: 'Loading flashcards',
-                                  subtitle: 'Preparing today\'s selection',
+                                  title: l10n.loadingFlashcards,
+                                  subtitle: l10n.preparingTodaySelection,
                                 ),
                               ]
                             : dailyCards.isEmpty
-                            ? const [
+                            ? [
                                 _WorkspaceTile(
                                   icon: Icons.style_outlined,
-                                  title: 'No flashcards available',
-                                  subtitle: 'Try another subject selection',
+                                  title: l10n.noFlashcardsAvailable,
+                                  subtitle: l10n.tryAnotherSubjectSelection,
                                 ),
                               ]
                             : [
@@ -448,8 +494,10 @@ class _ModeSelectionScreenState extends ConsumerState<ModeSelectionScreen> {
                                   _WorkspaceTile(
                                     icon: Icons.style_outlined,
                                     title: dailyCards[index].frontMarkdown,
-                                    subtitle:
-                                        'Card ${index + 1} of ${dailyCards.length} today',
+                                    subtitle: l10n.cardOfToday(
+                                      index + 1,
+                                      dailyCards.length,
+                                    ),
                                     onTap: () => _openDailyFlashcards(
                                       dailyCards,
                                       initialIndex: index,
@@ -457,39 +505,108 @@ class _ModeSelectionScreenState extends ConsumerState<ModeSelectionScreen> {
                                   ),
                               ],
                       ),
-                    ],
-                  ),
-                  _WorkspacePage(
-                    mode: _modes[3],
-                    actionLabel: 'Open exam library',
-                    onAction: () => _open(context, const ExamSectionsScreen()),
-                    sections: [
                       _WorkspaceSection(
-                        title: 'Your exams',
+                        title: l10n.readyToReview,
                         children: [
                           _WorkspaceTile(
-                            icon: Icons.inventory_2_outlined,
-                            title: examSectionsCount == null
-                                ? 'Loading exam sections'
-                                : '$examSectionsCount ${examSectionsCount == 1 ? 'section' : 'sections'}',
-                            subtitle: 'Practice exams, tips and history',
+                            icon: Icons.schedule,
+                            title: reviewCount == null
+                                ? l10n.loadingReviewQueue
+                                : l10n.cardsReady(reviewCount),
+                            subtitle: l10n.scheduledAndNewCards,
                             onTap: () =>
-                                _open(context, const ExamSectionsScreen()),
+                                _open(context, const FlashcardReviewScreen()),
                           ),
                         ],
                       ),
-                      const _WorkspaceSection(
-                        title: 'Recent activity',
+                      _WorkspaceSection(
+                        title: l10n.cardSubjects,
+                        children: [
+                          _WorkspaceTile(
+                            icon: Icons.tune,
+                            title: _selectedFlashcardSubjectIds.isEmpty
+                                ? l10n.allSubjects
+                                : l10n.selectedSubjects(
+                                    _selectedFlashcardSubjectIds.length,
+                                  ),
+                            subtitle: l10n.chooseTodayCards,
+                            onTap: subjects == null
+                                ? null
+                                : () => _chooseFlashcardSubjects(subjects),
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
+                  _WorkspacePage(
+                    mode: modes[3],
+                    actionLabel: l10n.openExamLibrary,
+                    onAction: () => _open(context, const ExamSectionsScreen()),
+                    sections: [
+                      _WorkspaceSection(
+                        title: l10n.recentActivity,
                         children: [
                           _WorkspaceTile(
                             icon: Icons.history,
-                            title: 'Exam history',
-                            subtitle: 'Your latest attempts will appear here',
+                            title: l10n.examHistory,
+                            subtitle: l10n.latestAttemptsHere,
                           ),
                           _WorkspaceTile(
                             icon: Icons.trending_up,
-                            title: 'Weak topics',
-                            subtitle: 'Areas that need more practice',
+                            title: l10n.weakTopics,
+                            subtitle: l10n.areasNeedPractice,
+                            onTap: () =>
+                                _open(context, const WeakTopicsScreen()),
+                          ),
+                        ],
+                      ),
+                      _WorkspaceSection(
+                        title: l10n.examOfTheDay,
+                        children: practiceExams == null
+                            ? [
+                                _WorkspaceTile(
+                                  icon: Icons.hourglass_top,
+                                  title: l10n.loadingPracticeExams,
+                                  subtitle: l10n.preparingTodayExam,
+                                ),
+                              ]
+                            : dailyPracticeExam == null
+                            ? [
+                                _WorkspaceTile(
+                                  icon: Icons.assignment_outlined,
+                                  title: l10n.examOfTheDay,
+                                  subtitle: l10n.rotatingExamPlaceholder,
+                                ),
+                              ]
+                            : [
+                                _WorkspaceTile(
+                                  icon: Icons.assignment_outlined,
+                                  title: dailyPracticeExam.name,
+                                  subtitle:
+                                      dailyPracticeExam.durationMinutes == null
+                                      ? l10n.passPercentage(
+                                          dailyPracticeExam.passingPercentage,
+                                        )
+                                      : l10n.durationAndPass(
+                                          dailyPracticeExam.durationMinutes!,
+                                          dailyPracticeExam.passingPercentage,
+                                        ),
+                                  onTap: () =>
+                                      _startPracticeExam(dailyPracticeExam),
+                                ),
+                              ],
+                      ),
+                      _WorkspaceSection(
+                        title: l10n.yourExams,
+                        children: [
+                          _WorkspaceTile(
+                            icon: Icons.inventory_2_outlined,
+                            title: examSections == null
+                                ? l10n.loadingExamSections
+                                : l10n.examSections(examSections.length),
+                            subtitle: l10n.practiceExamsTipsHistory,
+                            onTap: () =>
+                                _open(context, const ExamSectionsScreen()),
                           ),
                         ],
                       ),
@@ -527,55 +644,65 @@ class _ModeSelector extends StatelessWidget {
       duration: const Duration(milliseconds: 220),
       color: Theme.of(context).scaffoldBackgroundColor,
       padding: const EdgeInsets.fromLTRB(8, 10, 8, 8),
-      child: Row(
-        children: List.generate(modes.length, (index) {
-          final item = modes[index];
-          final selected = index == selectedIndex;
-          final itemBackground = isDarkMode
-              ? item.darkBackground
-              : item.lightBackground;
-          final itemForeground = selected
-              ? isDarkMode
-                    ? item.darkForeground
-                    : item.lightForeground
-              : colorScheme.onSurfaceVariant;
-          return Expanded(
-            child: Tooltip(
-              message: item.title,
-              child: InkWell(
-                borderRadius: BorderRadius.circular(8),
-                onTap: () => onSelected(index),
-                child: AnimatedContainer(
-                  duration: const Duration(milliseconds: 180),
-                  height: 56,
-                  decoration: BoxDecoration(
-                    color: selected ? itemBackground : Colors.transparent,
+      child: Center(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 1000),
+          child: Row(
+            children: List.generate(modes.length, (index) {
+              final item = modes[index];
+              final selected = index == selectedIndex;
+              final itemBackground = isDarkMode
+                  ? item.darkBackground
+                  : item.lightBackground;
+              final itemForeground = selected
+                  ? isDarkMode
+                        ? item.darkForeground
+                        : item.lightForeground
+                  : colorScheme.onSurfaceVariant;
+              return Expanded(
+                child: Tooltip(
+                  message: item.title,
+                  child: InkWell(
                     borderRadius: BorderRadius.circular(8),
-                  ),
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Icon(item.icon, size: 23, color: itemForeground),
-                      const SizedBox(height: 3),
-                      Text(
-                        item.label,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: TextStyle(
-                          color: itemForeground,
-                          fontSize: 12,
-                          fontWeight: selected
-                              ? FontWeight.bold
-                              : FontWeight.normal,
-                        ),
+                    onTap: () => onSelected(index),
+                    child: AnimatedContainer(
+                      duration: const Duration(milliseconds: 180),
+                      height: 56,
+                      decoration: BoxDecoration(
+                        color: selected ? itemBackground : Colors.transparent,
+                        borderRadius: BorderRadius.circular(8),
                       ),
-                    ],
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Icon(item.icon, size: 23, color: itemForeground),
+                          const SizedBox(height: 3),
+                          Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: 6),
+                            child: FittedBox(
+                              fit: BoxFit.scaleDown,
+                              child: Text(
+                                item.label,
+                                maxLines: 1,
+                                style: TextStyle(
+                                  color: itemForeground,
+                                  fontSize: 12,
+                                  fontWeight: selected
+                                      ? FontWeight.bold
+                                      : FontWeight.normal,
+                                ),
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
                   ),
                 ),
-              ),
-            ),
-          );
-        }),
+              );
+            }),
+          ),
+        ),
       ),
     );
   }
@@ -624,34 +751,59 @@ class _WorkspacePage extends StatelessWidget {
 
     return ColoredBox(
       color: pageBackground,
-      child: Column(
-        children: [
-          ColoredBox(
-            color: pageBackground,
-            child: _WorkspaceHeader(
-              mode: mode,
-              actionLabel: actionLabel,
-              onAction: onAction,
-            ),
-          ),
-          Expanded(
-            child: ColoredBox(
-              color: pageBackground,
-              child: Theme(
-                data: sectionTheme,
-                child: ListView(
-                  padding: const EdgeInsets.only(bottom: 32),
-                  children: [
-                    for (final section in sections) ...[
-                      const SizedBox(height: 24),
-                      section,
+      child: Align(
+        alignment: Alignment.topCenter,
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 1000),
+          child: LayoutBuilder(
+            builder: (context, constraints) {
+              final useLandscapeLayout =
+                  constraints.maxWidth >= 700 &&
+                  constraints.maxWidth > constraints.maxHeight;
+              final sectionList = ColoredBox(
+                color: pageBackground,
+                child: Theme(
+                  data: sectionTheme,
+                  child: ListView(
+                    padding: const EdgeInsets.only(bottom: 32),
+                    children: [
+                      for (final section in sections) ...[
+                        const SizedBox(height: 24),
+                        section,
+                      ],
                     ],
-                  ],
+                  ),
                 ),
-              ),
-            ),
+              );
+              final header = ColoredBox(
+                color: pageBackground,
+                child: _WorkspaceHeader(
+                  mode: mode,
+                  actionLabel: actionLabel,
+                  onAction: onAction,
+                  fillHeight: useLandscapeLayout,
+                ),
+              );
+
+              if (useLandscapeLayout) {
+                return Row(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Expanded(flex: 5, child: header),
+                    Expanded(flex: 6, child: sectionList),
+                  ],
+                );
+              }
+
+              return Column(
+                children: [
+                  header,
+                  Expanded(child: sectionList),
+                ],
+              );
+            },
           ),
-        ],
+        ),
       ),
     );
   }
@@ -662,11 +814,13 @@ class _WorkspaceHeader extends StatelessWidget {
     required this.mode,
     required this.actionLabel,
     required this.onAction,
+    this.fillHeight = false,
   });
 
   final _WorkspaceMode mode;
   final String actionLabel;
   final VoidCallback onAction;
+  final bool fillHeight;
 
   @override
   Widget build(BuildContext context) {
@@ -675,10 +829,12 @@ class _WorkspaceHeader extends StatelessWidget {
     final foreground = isDarkMode ? mode.darkForeground : mode.lightForeground;
 
     return Padding(
-      padding: const EdgeInsets.fromLTRB(12, 6, 12, 0),
+      padding: fillHeight
+          ? const EdgeInsets.fromLTRB(12, 24, 6, 12)
+          : const EdgeInsets.fromLTRB(12, 6, 12, 0),
       child: SizedBox(
         width: double.infinity,
-        height: 170,
+        height: fillHeight ? double.infinity : 170,
         child: Tooltip(
           message: actionLabel,
           child: Card(
@@ -693,18 +849,26 @@ class _WorkspaceHeader extends StatelessWidget {
             child: InkWell(
               onTap: onAction,
               child: Padding(
-                padding: const EdgeInsets.all(22),
+                padding: EdgeInsets.all(fillHeight ? 16 : 22),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Icon(mode.icon, size: 40, color: foreground),
+                    Icon(
+                      mode.icon,
+                      size: fillHeight ? 32 : 40,
+                      color: foreground,
+                    ),
                     const Spacer(),
                     Text(
                       mode.title,
-                      style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                        color: foreground,
-                        fontWeight: FontWeight.bold,
-                      ),
+                      style:
+                          (fillHeight
+                                  ? Theme.of(context).textTheme.titleMedium
+                                  : Theme.of(context).textTheme.titleLarge)
+                              ?.copyWith(
+                                color: foreground,
+                                fontWeight: FontWeight.bold,
+                              ),
                     ),
                     const SizedBox(height: 6),
                     Text(

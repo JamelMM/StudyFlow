@@ -349,6 +349,11 @@ class _MemoryPracticeExamQuestionsRepository
       items.where((item) => item.practiceExamId == practiceExamId).toList(),
     );
   }
+
+  @override
+  Stream<List<PracticeExamQuestion>> watchAllQuestions() {
+    return Stream.value(items);
+  }
 }
 
 class _MemoryPracticeExamAnswerOptionsRepository

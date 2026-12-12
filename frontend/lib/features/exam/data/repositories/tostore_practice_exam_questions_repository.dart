@@ -47,6 +47,14 @@ class ToStorePracticeExamQuestionsRepository
   }
 
   @override
+  Stream<List<PracticeExamQuestion>> watchAllQuestions() {
+    return StudyFlowDatabase.db
+        .query(_tableName)
+        .watch()
+        .map((rows) => rows.map(_mapRow).toList());
+  }
+
+  @override
   Future<PracticeExamQuestion> addQuestion({
     required String practiceExamId,
     required String markdownText,

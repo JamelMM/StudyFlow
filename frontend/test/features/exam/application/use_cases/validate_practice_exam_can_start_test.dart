@@ -184,6 +184,11 @@ class _MemoryQuestionsRepository implements PracticeExamQuestionsRepository {
   ) {
     throw UnimplementedError();
   }
+
+  @override
+  Stream<List<PracticeExamQuestion>> watchAllQuestions() {
+    return Stream.value(questions);
+  }
 }
 
 class _MemoryAnswerOptionsRepository

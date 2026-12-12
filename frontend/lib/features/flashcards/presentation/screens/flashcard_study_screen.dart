@@ -143,81 +143,135 @@ class _FlashcardStudyScreenState extends ConsumerState<FlashcardStudyScreen> {
       appBar: AppBar(title: Text(widget.subtopicName)),
       body: SafeArea(
         child: ResponsiveContent(
-          maxWidth: 760,
+          maxWidth: 1100,
           padding: const EdgeInsets.fromLTRB(16, 12, 16, 16),
-          child: Column(
-            children: [
-              Text(
-                'Card ${_currentIndex + 1} of ${widget.flashcards.length}',
-                style: Theme.of(context).textTheme.titleMedium,
-              ),
-              const SizedBox(height: 8),
-              LinearProgressIndicator(
-                value: (_currentIndex + 1) / widget.flashcards.length,
-              ),
-              const SizedBox(height: 16),
-              Expanded(
-                child: Center(
-                  child: ConstrainedBox(
-                    constraints: const BoxConstraints(
-                      minHeight: 220,
-                      maxHeight: 520,
-                    ),
-                    child: AspectRatio(
-                      aspectRatio: 1.35,
-                      child: _FlipCard(
-                        flashcard: flashcard,
-                        showBack: _showBack,
-                        onTap: _toggleSide,
-                      ),
-                    ),
-                  ),
-                ),
-              ),
-              const SizedBox(height: 12),
-              Row(
+          child: LayoutBuilder(
+            builder: (context, constraints) {
+              final useLandscapeLayout =
+                  constraints.maxWidth >= 700 &&
+                  constraints.maxWidth > constraints.maxHeight;
+              final progress = Column(
+                mainAxisSize: MainAxisSize.min,
                 children: [
-                  IconButton.filledTonal(
-                    tooltip: 'Previous card',
-                    onPressed: _currentIndex == 0 ? null : _showPrevious,
-                    icon: const Icon(Icons.arrow_back),
+                  Text(
+                    'Card ${_currentIndex + 1} of ${widget.flashcards.length}',
+                    style: Theme.of(context).textTheme.titleMedium,
                   ),
-                  const SizedBox(width: 12),
-                  Expanded(
-                    child: FilledButton.icon(
-                      onPressed: _toggleSide,
-                      icon: Icon(
-                        _showBack ? Icons.visibility_off : Icons.visibility,
-                      ),
-                      label: Text(_showBack ? 'Show front' : 'Show answer'),
-                    ),
-                  ),
-                  const SizedBox(width: 12),
-                  IconButton.filledTonal(
-                    tooltip: isLastCard ? 'Finish' : 'Next card',
-                    onPressed: isLastCard
-                        ? widget.sessionMode == FlashcardSessionMode.browse
-                              ? () => Navigator.pop(context)
-                              : null
-                        : _showNext,
-                    icon: Icon(
-                      isLastCard &&
-                              widget.sessionMode == FlashcardSessionMode.browse
-                          ? Icons.check
-                          : Icons.arrow_forward,
-                    ),
+                  const SizedBox(height: 8),
+                  LinearProgressIndicator(
+                    value: (_currentIndex + 1) / widget.flashcards.length,
                   ),
                 ],
-              ),
-              if (_showBack &&
-                  widget.sessionMode == FlashcardSessionMode.review) ...[
-                const SizedBox(height: 12),
-                _RatingButtons(
-                  isSaving: _isSavingRating,
-                  onRatingSelected: _rateFlashcard,
+              );
+              final card = Center(
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(
+                    maxWidth: 700,
+                    maxHeight: 520,
+                  ),
+                  child: AspectRatio(
+                    aspectRatio: 1.35,
+                    child: _FlipCard(
+                      flashcard: flashcard,
+                      showBack: _showBack,
+                      onTap: _toggleSide,
+                    ),
+                  ),
                 ),
-              ],
-            ],
+              );
+              final revealButton = FilledButton.icon(
+                onPressed: _toggleSide,
+                icon: Icon(_showBack ? Icons.visibility_off : Icons.visibility),
+                label: Text(_showBack ? 'Show front' : 'Show answer'),
+              );
+              final previousButton = IconButton.filledTonal(
+                tooltip: 'Previous card',
+                onPressed: _currentIndex == 0 ? null : _showPrevious,
+                icon: const Icon(Icons.arrow_back),
+              );
+              final nextButton = IconButton.filledTonal(
+                tooltip: isLastCard ? 'Finish' : 'Next card',
+                onPressed: isLastCard
+                    ? widget.sessionMode == FlashcardSessionMode.browse
+                          ? () => Navigator.pop(context)
+                          : null
+                    : _showNext,
+                icon: Icon(
+                  isLastCard &&
+                          widget.sessionMode == FlashcardSessionMode.browse
+                      ? Icons.check
+                      : Icons.arrow_forward,
+                ),
+              );
+
+              if (useLandscapeLayout) {
+                return Column(
+                  children: [
+                    progress,
+                    const SizedBox(height: 12),
+                    Expanded(
+                      child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          Expanded(flex: 5, child: card),
+                          const SizedBox(width: 20),
+                          Expanded(
+                            flex: 4,
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.stretch,
+                              children: [
+                                revealButton,
+                                if (_showBack &&
+                                    widget.sessionMode ==
+                                        FlashcardSessionMode.review) ...[
+                                  const SizedBox(height: 12),
+                                  _RatingButtons(
+                                    isSaving: _isSavingRating,
+                                    onRatingSelected: _rateFlashcard,
+                                  ),
+                                ],
+                                const Spacer(),
+                                Row(
+                                  mainAxisAlignment:
+                                      MainAxisAlignment.spaceBetween,
+                                  children: [previousButton, nextButton],
+                                ),
+                              ],
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                );
+              }
+
+              return Column(
+                children: [
+                  progress,
+                  const SizedBox(height: 16),
+                  Expanded(child: card),
+                  const SizedBox(height: 12),
+                  Row(
+                    children: [
+                      previousButton,
+                      const SizedBox(width: 12),
+                      Expanded(child: revealButton),
+                      const SizedBox(width: 12),
+                      nextButton,
+                    ],
+                  ),
+                  if (_showBack &&
+                      widget.sessionMode == FlashcardSessionMode.review) ...[
+                    const SizedBox(height: 12),
+                    _RatingButtons(
+                      isSaving: _isSavingRating,
+                      onRatingSelected: _rateFlashcard,
+                    ),
+                  ],
+                ],
+              );
+            },
           ),
         ),
       ),

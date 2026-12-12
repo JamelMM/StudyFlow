@@ -137,8 +137,13 @@ class _QuizzesScreenState extends ConsumerState<QuizzesScreen> {
             final isWide = ResponsiveBreakpoints.isTabletOrWider(
               constraints.maxWidth,
             );
+            final useLandscapeLayout =
+                constraints.maxWidth >= 600 &&
+                constraints.maxWidth > constraints.maxHeight;
             final isCompactHeight = constraints.maxHeight < 360;
-            final cardHeight = isCompactHeight
+            final cardHeight = useLandscapeLayout
+                ? constraints.maxHeight
+                : isCompactHeight
                 ? constraints.maxHeight
                 : isWide
                 ? 320.0
@@ -179,44 +184,63 @@ class _QuizzesScreenState extends ConsumerState<QuizzesScreen> {
                 ),
               ),
             );
+            final startButton = FilledButton(
+              style: FilledButton.styleFrom(
+                backgroundColor:
+                    appBarTheme.backgroundColor ?? colorScheme.primary,
+                foregroundColor:
+                    appBarTheme.foregroundColor ?? colorScheme.onPrimary,
+              ),
+              onPressed: () {
+                _startQuiz(quiz);
+              },
+              child: const Text('Start quiz'),
+            );
+            final manageButton = FilledButton.tonalIcon(
+              style: FilledButton.styleFrom(
+                elevation: 24,
+                backgroundColor:
+                    appBarTheme.backgroundColor ?? colorScheme.primary,
+                foregroundColor:
+                    appBarTheme.foregroundColor ?? colorScheme.onPrimary,
+              ),
+              onPressed: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => QuizQuestionsScreen(quiz: quiz),
+                  ),
+                );
+              },
+              label: const Text('Manage questions'),
+              icon: const Icon(Icons.settings),
+            );
             final actions = Column(
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                FilledButton(
-                  style: FilledButton.styleFrom(
-                    backgroundColor:
-                        appBarTheme.backgroundColor ?? colorScheme.primary,
-                    foregroundColor:
-                        appBarTheme.foregroundColor ?? colorScheme.onPrimary,
-                  ),
-                  onPressed: () {
-                    _startQuiz(quiz);
-                  },
-                  child: const Text('Start quiz'),
-                ),
-                const SizedBox(height: 24),
-                FilledButton.tonalIcon(
-                  style: FilledButton.styleFrom(
-                    elevation: 24,
-                    backgroundColor:
-                        appBarTheme.backgroundColor ?? colorScheme.primary,
-                    foregroundColor:
-                        appBarTheme.foregroundColor ?? colorScheme.onPrimary,
-                  ),
-                  onPressed: () {
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (context) => QuizQuestionsScreen(quiz: quiz),
-                      ),
-                    );
-                  },
-                  label: const Text('Manage questions'),
-                  icon: const Icon(Icons.settings),
-                ),
-              ],
+              children: [startButton, const SizedBox(height: 24), manageButton],
             );
+
+            if (useLandscapeLayout) {
+              return Row(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Expanded(flex: 3, child: card),
+                  const SizedBox(width: 20),
+                  Expanded(
+                    flex: 2,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        Expanded(child: startButton),
+                        const SizedBox(height: 16),
+                        Expanded(child: manageButton),
+                      ],
+                    ),
+                  ),
+                ],
+              );
+            }
 
             if (isWide) {
               return Row(
@@ -249,22 +273,32 @@ class _QuizzesScreenState extends ConsumerState<QuizzesScreen> {
     return ResponsiveContent(
       maxWidth: 1100,
       padding: const EdgeInsets.only(top: 20, left: 16, right: 16),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Center(
-            child: Text(
-              'Quiz',
-              style: GoogleFonts.inter(
-                fontSize: 20,
-                fontWeight: FontWeight.bold,
-                color: Theme.of(context).colorScheme.onPrimaryContainer,
-              ),
-            ),
-          ),
-          const SizedBox(height: 30),
-          Expanded(child: mainContent),
-        ],
+      child: LayoutBuilder(
+        builder: (context, constraints) {
+          final useLandscapeLayout =
+              constraints.maxWidth >= 600 &&
+              constraints.maxWidth > constraints.maxHeight;
+
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              if (!useLandscapeLayout) ...[
+                Center(
+                  child: Text(
+                    'Quiz',
+                    style: GoogleFonts.inter(
+                      fontSize: 20,
+                      fontWeight: FontWeight.bold,
+                      color: Theme.of(context).colorScheme.onPrimaryContainer,
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 30),
+              ],
+              Expanded(child: mainContent),
+            ],
+          );
+        },
       ),
     );
   }

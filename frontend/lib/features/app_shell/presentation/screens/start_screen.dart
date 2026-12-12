@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import 'package:frontend/features/app_shell/presentation/screens/mode_selection_screen.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:frontend/l10n/app_localizations.dart';
 import 'dart:async';
 
 class StartScreen extends StatefulWidget {
@@ -26,6 +27,7 @@ class _StartScreenState extends State<StartScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     final appBarTheme = Theme.of(context).appBarTheme;
     final colorScheme = Theme.of(context).colorScheme;
     final isDarkMode = Theme.of(context).brightness == Brightness.dark;
@@ -60,7 +62,7 @@ class _StartScreenState extends State<StartScreen> {
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     Text(
-                      'StudyFlow',
+                      l10n.appName,
                       style: GoogleFonts.inter(
                         fontSize: isCompact ? 34 : 48,
                         fontWeight: FontWeight.bold,
@@ -83,7 +85,7 @@ class _StartScreenState extends State<StartScreen> {
                     ),
                     SizedBox(height: isCompact ? 24 : 100),
                     Text(
-                      'Learn. Organize. Remember.',
+                      l10n.tagline,
                       textAlign: TextAlign.center,
                       style: GoogleFonts.inter(
                         fontSize: 16,

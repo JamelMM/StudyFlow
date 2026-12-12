@@ -100,7 +100,7 @@ class _FlashcardsScreenState extends ConsumerState<FlashcardsScreen> {
       ..showSnackBar(appDeleteSnackBar('Flashcard deleted'));
   }
 
-  void _startStudy(List<Flashcard> flashcards, {int initialIndex = 0}) {
+  void _startReview(List<Flashcard> flashcards, {int initialIndex = 0}) {
     Navigator.push(
       context,
       MaterialPageRoute(
@@ -148,9 +148,9 @@ class _FlashcardsScreenState extends ConsumerState<FlashcardsScreen> {
                     ),
                   ),
                   FilledButton.icon(
-                    onPressed: () => _startStudy(flashcards),
-                    icon: const Icon(Icons.school_outlined),
-                    label: const Text('Study'),
+                    onPressed: () => _startReview(flashcards),
+                    icon: const Icon(Icons.play_arrow),
+                    label: const Text('Review all'),
                   ),
                 ],
               ),
@@ -178,7 +178,7 @@ class _FlashcardsScreenState extends ConsumerState<FlashcardsScreen> {
                           clipBehavior: Clip.antiAlias,
                           child: InkWell(
                             onTap: () =>
-                                _startStudy(flashcards, initialIndex: index),
+                                _startReview(flashcards, initialIndex: index),
                             child: Padding(
                               padding: const EdgeInsets.fromLTRB(16, 12, 4, 12),
                               child: Row(
