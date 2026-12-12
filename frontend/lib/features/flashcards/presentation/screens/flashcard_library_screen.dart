@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:frontend/core/widgets/responsive_layout.dart';
 import 'package:frontend/features/flashcards/application/providers/topic_flashcards_stream_provider.dart';
 import 'package:frontend/features/study_content/application/providers/subjects_stream_provider.dart';
 import 'package:frontend/features/study_content/application/providers/topics_stream_provider.dart';
@@ -16,27 +17,31 @@ class FlashcardLibraryScreen extends ConsumerWidget {
 
     return Scaffold(
       appBar: AppBar(title: const Text('Flashcard library')),
-      body: subjectsAsync.when(
-        loading: () => const Center(child: CircularProgressIndicator()),
-        error: (error, stackTrace) =>
-            const Center(child: Text('Could not load subjects.')),
-        data: (subjects) {
-          if (subjects.isEmpty) {
-            return const Center(child: Text('No subjects available.'));
-          }
+      body: ResponsiveContent(
+        maxWidth: 1100,
+        padding: EdgeInsets.zero,
+        child: subjectsAsync.when(
+          loading: () => const Center(child: CircularProgressIndicator()),
+          error: (error, stackTrace) =>
+              const Center(child: Text('Could not load subjects.')),
+          data: (subjects) {
+            if (subjects.isEmpty) {
+              return const Center(child: Text('No subjects available.'));
+            }
 
-          final sortedSubjects = [...subjects]
-            ..sort((a, b) => a.name.compareTo(b.name));
+            final sortedSubjects = [...subjects]
+              ..sort((a, b) => a.name.compareTo(b.name));
 
-          return ListView.separated(
-            padding: const EdgeInsets.all(16),
-            itemCount: sortedSubjects.length,
-            separatorBuilder: (context, index) => const SizedBox(height: 12),
-            itemBuilder: (context, index) {
-              return _SubjectFlashcardSection(subject: sortedSubjects[index]);
-            },
-          );
-        },
+            return ListView.separated(
+              padding: const EdgeInsets.all(16),
+              itemCount: sortedSubjects.length,
+              separatorBuilder: (context, index) => const SizedBox(height: 12),
+              itemBuilder: (context, index) {
+                return _SubjectFlashcardSection(subject: sortedSubjects[index]);
+              },
+            );
+          },
+        ),
       ),
     );
   }

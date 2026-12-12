@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:frontend/features/study_content/domain/models/subject.dart';
+import 'package:frontend/l10n/app_localizations.dart';
 
 class SubjectSelectionDialog extends StatefulWidget {
   const SubjectSelectionDialog({
@@ -26,11 +27,12 @@ class _SubjectSelectionDialogState extends State<SubjectSelectionDialog> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     final subjects = [...widget.subjects]
       ..sort((a, b) => a.name.compareTo(b.name));
 
     return AlertDialog(
-      title: const Text('Choose subjects'),
+      title: Text(l10n.chooseSubjects),
       content: SizedBox(
         width: double.maxFinite,
         child: ListView.builder(
@@ -59,18 +61,18 @@ class _SubjectSelectionDialogState extends State<SubjectSelectionDialog> {
       actions: [
         TextButton(
           onPressed: () => setState(_selectedSubjectIds.clear),
-          child: const Text('Use all'),
+          child: Text(l10n.useAll),
         ),
         TextButton(
           onPressed: () => Navigator.pop(context),
-          child: const Text('Cancel'),
+          child: Text(l10n.cancel),
         ),
         FilledButton(
           onPressed: () => Navigator.pop(
             context,
             Set<String>.unmodifiable(_selectedSubjectIds),
           ),
-          child: const Text('Apply'),
+          child: Text(l10n.apply),
         ),
       ],
     );

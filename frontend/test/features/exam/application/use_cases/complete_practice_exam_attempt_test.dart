@@ -33,7 +33,10 @@ void main() {
       expect(attempt.correctAnswersCount, 1);
       expect(attempt.totalQuestions, 2);
       expect(repository.savedAnswers, hasLength(2));
-      expect(repository.savedAnswers.first.practiceExamQuestionId, 'question-1');
+      expect(
+        repository.savedAnswers.first.practiceExamQuestionId,
+        'question-1',
+      );
       expect(repository.savedAnswers.first.isCorrect, isTrue);
       expect(repository.savedAnswers.last.practiceExamQuestionId, 'question-2');
       expect(repository.savedAnswers.last.isCorrect, isFalse);
@@ -130,16 +133,17 @@ class _MemoryExamAttemptsRepository implements ExamAttemptsRepository {
   }
 
   @override
-  Future<List<ExamAttemptAnswer>> getAnswersByAttemptId(
-    String examAttemptId,
-  ) {
+  Future<List<ExamAttemptAnswer>> getAnswersByAttemptId(String examAttemptId) {
     throw UnimplementedError();
   }
 
   @override
-  Future<List<ExamAttempt>> getAttemptsByPracticeExamId(
-    String practiceExamId,
-  ) {
+  Stream<List<ExamAttemptAnswer>> watchAllAnswers() {
+    return const Stream.empty();
+  }
+
+  @override
+  Future<List<ExamAttempt>> getAttemptsByPracticeExamId(String practiceExamId) {
     throw UnimplementedError();
   }
 

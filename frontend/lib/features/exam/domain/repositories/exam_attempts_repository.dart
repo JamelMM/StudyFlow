@@ -18,6 +18,8 @@ abstract class ExamAttemptsRepository {
 
   Future<List<ExamAttemptAnswer>> getAnswersByAttemptId(String examAttemptId);
 
+  Stream<List<ExamAttemptAnswer>> watchAllAnswers();
+
   Future<void> removeAttempt(String id);
 
   Future<void> removeAttemptsByPracticeExamId(String practiceExamId);

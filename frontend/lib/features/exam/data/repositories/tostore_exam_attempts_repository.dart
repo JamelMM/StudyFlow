@@ -77,6 +77,14 @@ class ToStoreExamAttemptsRepository implements ExamAttemptsRepository {
   }
 
   @override
+  Stream<List<ExamAttemptAnswer>> watchAllAnswers() {
+    return _db
+        .query(_answersTable)
+        .watch()
+        .map((rows) => rows.map(_mapAnswerRow).toList());
+  }
+
+  @override
   Future<void> removeAttempt(String id) async {
     final result = await _db.delete(_attemptsTable).where('id', '=', id);
 

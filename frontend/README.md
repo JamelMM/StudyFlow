@@ -67,6 +67,27 @@ Core backend during V1 development.
 - Custom Android, iOS, and Windows launcher icon
 - Shared buttons, empty states, SnackBars, and responsive layout widgets
 
+### Screenshots
+
+| Study | Quizzes |
+| --- | --- |
+| ![Study dashboard](docs/screenshots/dashboard-study.png) | ![Quizzes dashboard](docs/screenshots/dashboard-quizzes.png) |
+
+| Flashcards | Exams |
+| --- | --- |
+| ![Flashcards dashboard](docs/screenshots/dashboard-cards.png) | ![Exams dashboard](docs/screenshots/dashboard-exams.png) |
+
+| Landscape dashboard | Flashcard study |
+| --- | --- |
+| ![Landscape dashboard](docs/screenshots/dashboard-study-landscape.png) | ![Landscape flashcard study](docs/screenshots/flashcard-study-landscape.png) |
+
+| Quiz play | Language settings |
+| --- | --- |
+| ![Landscape quiz](docs/screenshots/quiz-play-landscape.png) | ![Language settings](docs/screenshots/settings-spanish.png) |
+
+The complete visual QA set, including dark mode, Spanish localization, and
+landscape dialogs, is available in [`docs/screenshots`](docs/screenshots).
+
 ### App Flow
 
 ```text

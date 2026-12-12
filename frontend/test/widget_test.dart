@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:frontend/core/theme/app_theme.dart';
 import 'package:frontend/features/study_content/domain/models/subtopic.dart';
 import 'package:frontend/features/quiz/presentation/screens/quiz_subtopic_selection_sheet.dart';
 
@@ -43,5 +44,22 @@ void main() {
       tester.widget<FilledButton>(find.byType(FilledButton)).onPressed,
       isNull,
     );
+  });
+
+  testWidgets('subtopic selection title is readable in dark mode', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: lightTheme,
+        darkTheme: darkTheme,
+        themeMode: ThemeMode.dark,
+        home: const Scaffold(body: QuizSubtopicSelectionSheet(subtopics: [])),
+      ),
+    );
+
+    final title = tester.widget<Text>(find.text('Choose subtopics'));
+
+    expect(title.style?.color, darkColorScheme.onSurface);
   });
 }

@@ -9,6 +9,8 @@ abstract class PracticeExamQuestionsRepository {
     String practiceExamId,
   );
 
+  Stream<List<PracticeExamQuestion>> watchAllQuestions();
+
   Future<PracticeExamQuestion> addQuestion({
     required String practiceExamId,
     required String markdownText,

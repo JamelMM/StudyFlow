@@ -82,7 +82,7 @@ final darkTheme = ThemeData.dark().copyWith(
   textTheme: ThemeData.dark().textTheme.copyWith(
     titleLarge: const TextStyle(
       fontWeight: FontWeight.bold,
-      color: Color.fromARGB(255, 6, 6, 6),
+      color: Color(0xFFE5E7EB),
       fontSize: 24,
     ),
     titleMedium: const TextStyle(
