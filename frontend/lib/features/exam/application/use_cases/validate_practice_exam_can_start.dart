@@ -1,7 +1,6 @@
+import 'package:frontend/core/assessment/assessment_issue.dart';
 import 'package:frontend/features/exam/domain/repositories/practice_exam_answer_options_repository.dart';
 import 'package:frontend/features/exam/domain/repositories/practice_exam_questions_repository.dart';
-
-const minimumPracticeExamAnswerOptions = 3;
 
 class ValidatePracticeExamCanStart {
   const ValidatePracticeExamCanStart({
@@ -12,13 +11,13 @@ class ValidatePracticeExamCanStart {
   final PracticeExamQuestionsRepository questionsRepository;
   final PracticeExamAnswerOptionsRepository answerOptionsRepository;
 
-  Future<String?> call(String practiceExamId) async {
+  Future<AssessmentIssue?> call(String practiceExamId) async {
     final questions = await questionsRepository.getQuestionsByPracticeExamId(
       practiceExamId,
     );
 
     if (questions.isEmpty) {
-      return 'Add at least one question before starting the practice exam.';
+      return AssessmentIssue.examNeedsQuestion;
     }
 
     for (final question in questions) {
@@ -26,8 +25,7 @@ class ValidatePracticeExamCanStart {
           .getAnswerOptionsByQuestionId(question.id);
 
       if (answerOptions.length < minimumPracticeExamAnswerOptions) {
-        return 'Every question needs at least '
-            '$minimumPracticeExamAnswerOptions answer options.';
+        return AssessmentIssue.examNeedsAnswerOptions;
       }
 
       final correctAnswersCount = answerOptions
@@ -35,7 +33,7 @@ class ValidatePracticeExamCanStart {
           .length;
 
       if (correctAnswersCount != 1) {
-        return 'Every question needs exactly one correct answer.';
+        return AssessmentIssue.examNeedsOneCorrect;
       }
     }
 

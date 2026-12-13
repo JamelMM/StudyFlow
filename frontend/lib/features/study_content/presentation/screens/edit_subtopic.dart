@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:frontend/features/study_content/domain/models/subtopic.dart';
 import 'package:frontend/core/widgets/app_button_styles.dart';
+import 'package:frontend/l10n/app_localizations.dart';
 
 class EditSubtopic extends StatefulWidget {
   const EditSubtopic({
@@ -74,7 +75,9 @@ class _EditSubtopicState extends State<EditSubtopic> {
             maxLength: 80,
             textInputAction: TextInputAction.done,
             onSubmitted: _isSaving ? null : (_) => _submit(),
-            decoration: const InputDecoration(labelText: 'Subtopic name'),
+            decoration: InputDecoration(
+              labelText: AppLocalizations.of(context).subtopicName,
+            ),
           ),
           const SizedBox(height: 16),
           Row(
@@ -82,7 +85,7 @@ class _EditSubtopicState extends State<EditSubtopic> {
             children: [
               TextButton(
                 onPressed: _isSaving ? null : () => Navigator.pop(context),
-                child: const Text('Cancel'),
+                child: Text(AppLocalizations.of(context).cancel),
               ),
               const SizedBox(width: 8),
               FilledButton(
@@ -93,7 +96,7 @@ class _EditSubtopicState extends State<EditSubtopic> {
                         dimension: 18,
                         child: CircularProgressIndicator(strokeWidth: 2),
                       )
-                    : const Text('Save'),
+                    : Text(AppLocalizations.of(context).save),
               ),
             ],
           ),

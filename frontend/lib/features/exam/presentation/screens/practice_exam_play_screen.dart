@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_markdown/flutter_markdown.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -8,9 +10,12 @@ import 'package:frontend/features/exam/domain/models/practice_exam.dart';
 import 'package:frontend/features/exam/domain/models/practice_exam_answer_option.dart';
 import 'package:frontend/features/exam/application/providers/load_practice_exam_play_data_provider.dart';
 import 'package:frontend/features/exam/presentation/screens/practice_exam_result_screen.dart';
+import 'package:frontend/features/study_content/application/providers/pending_study_review_provider.dart';
 import 'package:frontend/core/widgets/question_explanation_card.dart';
+import 'package:frontend/core/widgets/answer_option_markdown.dart';
 import 'package:frontend/core/widgets/responsive_layout.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:frontend/l10n/app_localizations.dart';
 
 class PracticeExamPlayScreen extends ConsumerStatefulWidget {
   const PracticeExamPlayScreen({super.key, required this.practiceExam});
@@ -91,12 +96,22 @@ class _PracticeExamPlayScreenState
             _selectedAnswerOptionIdsByQuestionId,
       );
 
+      if (!mounted) {
+        return;
+      }
+
       ref.invalidate(
         examSectionAttemptsProvider(widget.practiceExam.examSectionId),
       );
-
-      if (!mounted) {
-        return;
+      final missedSubtopicIds = playData.missedSubtopicIds(
+        _selectedAnswerOptionIdsByQuestionId,
+      );
+      if (missedSubtopicIds.isNotEmpty) {
+        unawaited(
+          ref
+              .read(pendingStudyReviewProvider.notifier)
+              .addMissedSubtopics(missedSubtopicIds),
+        );
       }
 
       Navigator.pushReplacement(
@@ -106,6 +121,7 @@ class _PracticeExamPlayScreenState
             practiceExam: widget.practiceExam,
             correctAnswersCount: attempt.correctAnswersCount,
             totalQuestions: attempt.totalQuestions,
+            missedSubtopicIds: missedSubtopicIds,
           ),
         ),
       );
@@ -124,7 +140,11 @@ class _PracticeExamPlayScreenState
       ScaffoldMessenger.of(context)
         ..clearSnackBars()
         ..showSnackBar(
-          const SnackBar(content: Text('Could not save the exam result.')),
+          SnackBar(
+            content: Text(
+              AppLocalizations.of(context).couldNotSaveTheExamResult,
+            ),
+          ),
         );
     }
   }
@@ -139,8 +159,9 @@ class _PracticeExamPlayScreenState
       appBar: AppBar(title: Text(widget.practiceExam.name)),
       body: playDataAsync.when(
         loading: () => const Center(child: CircularProgressIndicator()),
-        error: (error, stackTrace) =>
-            const Center(child: Text('Could not load the practice exam.')),
+        error: (error, stackTrace) => Center(
+          child: Text(AppLocalizations.of(context).couldNotLoadThePracticeExam),
+        ),
         data: _buildPlayContent,
       ),
     );
@@ -148,7 +169,7 @@ class _PracticeExamPlayScreenState
 
   Widget _buildPlayContent(PracticeExamPlayData playData) {
     if (playData.questions.isEmpty) {
-      return const Center(child: Text('No questions found.'));
+      return Center(child: Text(AppLocalizations.of(context).noQuestionsFound));
     }
 
     final currentQuestion = playData.questions[_currentQuestionIndex];
@@ -209,8 +230,10 @@ class _PracticeExamPlayScreenState
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Text(
-                'Question ${_currentQuestionIndex + 1} of '
-                '${playData.questions.length}',
+                AppLocalizations.of(context).questionPosition(
+                  _currentQuestionIndex + 1,
+                  playData.questions.length,
+                ),
                 textAlign: TextAlign.center,
                 style: Theme.of(context).textTheme.labelLarge,
               ),
@@ -247,7 +270,7 @@ class _PracticeExamPlayScreenState
                             ? null
                             : _goToPreviousQuestion,
                         icon: const Icon(Icons.arrow_back),
-                        label: const Text('Previous'),
+                        label: Text(AppLocalizations.of(context).previous),
                       ),
                     ),
                     const SizedBox(width: 12),
@@ -284,11 +307,11 @@ class _PracticeExamPlayScreenState
                           _isSaving &&
                                   _currentQuestionIndex ==
                                       playData.questions.length - 1
-                              ? 'Saving'
+                              ? AppLocalizations.of(context).savingMessage
                               : _currentQuestionIndex ==
                                     playData.questions.length - 1
-                              ? 'Finish'
-                              : 'Next',
+                              ? AppLocalizations.of(context).finish
+                              : AppLocalizations.of(context).next,
                         ),
                       ),
                     ),
@@ -420,15 +443,10 @@ class _AnswerOptionCard extends StatelessWidget {
               ),
               const SizedBox(width: 12),
               Expanded(
-                child: MarkdownBody(
-                  data: answerOption.markdownText,
-                  styleSheet: MarkdownStyleSheet(
-                    p: TextStyle(
-                      color: textColor,
-                      fontSize: 16,
-                      fontWeight: FontWeight.w500,
-                    ),
-                  ),
+                child: AnswerOptionMarkdown(
+                  text: answerOption.markdownText,
+                  textColor: textColor,
+                  hasFeedback: hasFeedbackColor,
                 ),
               ),
             ],

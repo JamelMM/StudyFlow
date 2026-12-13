@@ -7,6 +7,7 @@ import 'package:frontend/core/widgets/responsive_layout.dart';
 import 'package:frontend/features/flashcards/application/providers/flashcard_progress_controller_provider.dart';
 import 'package:frontend/features/flashcards/domain/models/flashcard.dart';
 import 'package:frontend/features/flashcards/domain/models/flashcard_rating.dart';
+import 'package:frontend/l10n/app_localizations.dart';
 
 enum FlashcardSessionMode { review, browse }
 
@@ -102,12 +103,16 @@ class _FlashcardStudyScreenState extends ConsumerState<FlashcardStudyScreen> {
         context: context,
         barrierDismissible: false,
         builder: (context) => AlertDialog(
-          title: const Text('Review complete'),
-          content: Text('You reviewed ${widget.flashcards.length} flashcards.'),
+          title: Text(AppLocalizations.of(context).reviewComplete),
+          content: Text(
+            AppLocalizations.of(
+              context,
+            ).reviewedFlashcards(widget.flashcards.length),
+          ),
           actions: [
             FilledButton(
               onPressed: () => Navigator.pop(context),
-              child: const Text('Finish'),
+              child: Text(AppLocalizations.of(context).finish),
             ),
           ],
         ),
@@ -125,7 +130,11 @@ class _FlashcardStudyScreenState extends ConsumerState<FlashcardStudyScreen> {
       }
 
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Could not save flashcard progress.')),
+        SnackBar(
+          content: Text(
+            AppLocalizations.of(context).couldNotSaveFlashcardProgress,
+          ),
+        ),
       );
     } finally {
       if (mounted) {
@@ -154,7 +163,9 @@ class _FlashcardStudyScreenState extends ConsumerState<FlashcardStudyScreen> {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   Text(
-                    'Card ${_currentIndex + 1} of ${widget.flashcards.length}',
+                    AppLocalizations.of(
+                      context,
+                    ).cardPosition(_currentIndex + 1, widget.flashcards.length),
                     style: Theme.of(context).textTheme.titleMedium,
                   ),
                   const SizedBox(height: 8),
@@ -182,15 +193,21 @@ class _FlashcardStudyScreenState extends ConsumerState<FlashcardStudyScreen> {
               final revealButton = FilledButton.icon(
                 onPressed: _toggleSide,
                 icon: Icon(_showBack ? Icons.visibility_off : Icons.visibility),
-                label: Text(_showBack ? 'Show front' : 'Show answer'),
+                label: Text(
+                  _showBack
+                      ? AppLocalizations.of(context).showFront
+                      : AppLocalizations.of(context).showAnswer,
+                ),
               );
               final previousButton = IconButton.filledTonal(
-                tooltip: 'Previous card',
+                tooltip: AppLocalizations.of(context).previousCard,
                 onPressed: _currentIndex == 0 ? null : _showPrevious,
                 icon: const Icon(Icons.arrow_back),
               );
               final nextButton = IconButton.filledTonal(
-                tooltip: isLastCard ? 'Finish' : 'Next card',
+                tooltip: isLastCard
+                    ? AppLocalizations.of(context).finish
+                    : AppLocalizations.of(context).nextCard,
                 onPressed: isLastCard
                     ? widget.sessionMode == FlashcardSessionMode.browse
                           ? () => Navigator.pop(context)
@@ -303,7 +320,7 @@ class _RatingButtons extends StatelessWidget {
           children: [
             _RatingButton(
               width: buttonWidth,
-              label: 'Again',
+              label: AppLocalizations.of(context).again,
               icon: Icons.replay,
               onPressed: isSaving
                   ? null
@@ -311,7 +328,7 @@ class _RatingButtons extends StatelessWidget {
             ),
             _RatingButton(
               width: buttonWidth,
-              label: 'Hard',
+              label: AppLocalizations.of(context).hard,
               icon: Icons.sentiment_dissatisfied_outlined,
               onPressed: isSaving
                   ? null
@@ -319,7 +336,7 @@ class _RatingButtons extends StatelessWidget {
             ),
             _RatingButton(
               width: buttonWidth,
-              label: 'Good',
+              label: AppLocalizations.of(context).good,
               icon: Icons.sentiment_satisfied_outlined,
               onPressed: isSaving
                   ? null
@@ -327,7 +344,7 @@ class _RatingButtons extends StatelessWidget {
             ),
             _RatingButton(
               width: buttonWidth,
-              label: 'Easy',
+              label: AppLocalizations.of(context).easy,
               icon: Icons.sentiment_very_satisfied_outlined,
               onPressed: isSaving
                   ? null
@@ -410,7 +427,9 @@ class _FlipCard extends StatelessWidget {
                         ),
                         const SizedBox(width: 8),
                         Text(
-                          showingBack ? 'Answer' : 'Question',
+                          showingBack
+                              ? AppLocalizations.of(context).answer
+                              : AppLocalizations.of(context).question,
                           style: Theme.of(context).textTheme.titleMedium,
                         ),
                       ],

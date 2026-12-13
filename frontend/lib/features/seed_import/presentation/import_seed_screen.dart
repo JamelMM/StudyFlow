@@ -1,3 +1,5 @@
+import 'package:frontend/features/seed_import/application/seed_input_issue.dart';
+import 'package:frontend/features/seed_import/presentation/seed_input_issue_message.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:frontend/features/seed_import/application/import_study_seed_provider.dart';
@@ -6,6 +8,7 @@ import 'package:frontend/core/widgets/responsive_layout.dart';
 import 'package:frontend/core/widgets/app_snack_bar.dart';
 import 'dart:convert';
 import 'package:file_selector/file_selector.dart';
+import 'package:frontend/l10n/app_localizations.dart';
 
 class ImportSeedScreen extends ConsumerStatefulWidget {
   const ImportSeedScreen({super.key});
@@ -33,9 +36,11 @@ class _ImportSeedScreenState extends ConsumerState<ImportSeedScreen> {
 
     if (jsonText.isEmpty) {
       ScaffoldMessenger.of(context).clearSnackBars();
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(appInfoSnackBar('Paste a JSON seed before importing.'));
+      ScaffoldMessenger.of(context).showSnackBar(
+        appInfoSnackBar(
+          AppLocalizations.of(context).pasteAJsonSeedBeforeImporting,
+        ),
+      );
 
       return;
     }
@@ -46,10 +51,10 @@ class _ImportSeedScreenState extends ConsumerState<ImportSeedScreen> {
   Future<void> _importJsonText(String jsonText) async {
     setState(() {
       _isImporting = true;
-      _progress = const SeedImportProgress(
+      _progress = SeedImportProgress(
         processedItems: 0,
         totalItems: 0,
-        currentStep: 'Validating seed',
+        step: SeedImportStep.validating,
       );
     });
 
@@ -76,19 +81,33 @@ class _ImportSeedScreenState extends ConsumerState<ImportSeedScreen> {
       ScaffoldMessenger.of(context).clearSnackBars();
       ScaffoldMessenger.of(context).showSnackBar(
         appSuccessSnackBar(
-          'Import complete: ${result.createdItems} created, '
-          '${result.skippedItems} already present.',
+          AppLocalizations.of(
+            context,
+          ).importComplete(result.createdItems, result.skippedItems),
         ),
       );
-    } on FormatException catch (error) {
-      if (!mounted) {
-        return;
-      }
-
-      ScaffoldMessenger.of(context).clearSnackBars();
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(appErrorSnackBar(error.message));
+    } on SeedInputIssue catch (issue) {
+      if (!mounted) return;
+      final l10n = AppLocalizations.of(context);
+      ScaffoldMessenger.of(context)
+        ..clearSnackBars()
+        ..showSnackBar(appErrorSnackBar(seedInputIssueMessage(l10n, issue)));
+    } on FormatException {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context)
+        ..clearSnackBars()
+        ..showSnackBar(
+          appErrorSnackBar(AppLocalizations.of(context).seedMalformedJson),
+        );
+    } on TypeError catch (error, stackTrace) {
+      debugPrint('Invalid JSON field: $error');
+      debugPrintStack(stackTrace: stackTrace);
+      if (!mounted) return;
+      ScaffoldMessenger.of(context)
+        ..clearSnackBars()
+        ..showSnackBar(
+          appErrorSnackBar(AppLocalizations.of(context).seedInvalidField),
+        );
     } catch (error, stackTrace) {
       debugPrint('Seed import failed: $error');
       debugPrintStack(stackTrace: stackTrace);
@@ -98,10 +117,12 @@ class _ImportSeedScreenState extends ConsumerState<ImportSeedScreen> {
       }
 
       ScaffoldMessenger.of(context).clearSnackBars();
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(
-        appErrorSnackBar('Could not import seed: ${_errorMessage(error)}'),
+      ScaffoldMessenger.of(context).showSnackBar(
+        appErrorSnackBar(
+          AppLocalizations.of(
+            context,
+          ).couldNotImportSeedDetails(_errorMessage(error)),
+        ),
       );
     } finally {
       if (mounted) {
@@ -150,9 +171,9 @@ class _ImportSeedScreenState extends ConsumerState<ImportSeedScreen> {
       }
 
       ScaffoldMessenger.of(context).clearSnackBars();
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(appErrorSnackBar('Could not read selected file.'));
+      ScaffoldMessenger.of(context).showSnackBar(
+        appErrorSnackBar(AppLocalizations.of(context).couldNotReadSelectedFile),
+      );
 
       return;
     }
@@ -163,9 +184,9 @@ class _ImportSeedScreenState extends ConsumerState<ImportSeedScreen> {
 
     if (jsonText.isEmpty) {
       ScaffoldMessenger.of(context).clearSnackBars();
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(appInfoSnackBar('Selected JSON file is empty.'));
+      ScaffoldMessenger.of(context).showSnackBar(
+        appInfoSnackBar(AppLocalizations.of(context).selectedJsonFileIsEmpty),
+      );
 
       return;
     }
@@ -173,10 +194,36 @@ class _ImportSeedScreenState extends ConsumerState<ImportSeedScreen> {
     await _importJsonText(jsonText);
   }
 
+  String _progressMessage(BuildContext context, SeedImportProgress progress) {
+    final l10n = AppLocalizations.of(context);
+    final label = switch (progress.step) {
+      SeedImportStep.validating => l10n.validatingSeed,
+      SeedImportStep.subject => l10n.subject,
+      SeedImportStep.topic => l10n.topic,
+      SeedImportStep.subtopic => l10n.subtopic,
+      SeedImportStep.studyNote => l10n.studyNote,
+      SeedImportStep.flashcard => l10n.flashcard,
+      SeedImportStep.quiz => l10n.quiz,
+      SeedImportStep.quizQuestion => l10n.quizQuestion,
+      SeedImportStep.quizAnswer => l10n.quizAnswer,
+      SeedImportStep.examSection => l10n.examSection,
+      SeedImportStep.examTip => l10n.examTip,
+      SeedImportStep.practiceExam => l10n.practiceExam,
+      SeedImportStep.practiceExamQuestion => l10n.practiceExamQuestion,
+      SeedImportStep.practiceExamAnswer => l10n.practiceExamAnswer,
+    };
+    final name = progress.itemName;
+    return l10n.importProgress(
+      name == null ? label : l10n.importingNamedItem(label, name),
+      progress.processedItems,
+      progress.totalItems,
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Import JSON Seed')),
+      appBar: AppBar(title: Text(AppLocalizations.of(context).importJsonSeed)),
       body: SafeArea(
         child: LayoutBuilder(
           builder: (context, constraints) {
@@ -189,9 +236,9 @@ class _ImportSeedScreenState extends ConsumerState<ImportSeedScreen> {
               maxLines: null,
               minLines: null,
               textAlignVertical: TextAlignVertical.top,
-              decoration: const InputDecoration(
+              decoration: InputDecoration(
                 border: OutlineInputBorder(),
-                labelText: 'JSON seed',
+                labelText: AppLocalizations.of(context).jsonSeed,
                 alignLabelWithHint: true,
               ),
             );
@@ -208,10 +255,8 @@ class _ImportSeedScreenState extends ConsumerState<ImportSeedScreen> {
                   const SizedBox(height: 8),
                   Text(
                     _progress == null
-                        ? 'Preparing import'
-                        : '${_progress!.currentStep} '
-                              '(${_progress!.processedItems}/'
-                              '${_progress!.totalItems})',
+                        ? AppLocalizations.of(context).preparingImport
+                        : _progressMessage(context, _progress!),
                     textAlign: TextAlign.center,
                   ),
                   const SizedBox(height: 16),
@@ -224,13 +269,13 @@ class _ImportSeedScreenState extends ConsumerState<ImportSeedScreen> {
                           height: 18,
                           child: CircularProgressIndicator(strokeWidth: 2),
                         )
-                      : const Text('Import seed'),
+                      : Text(AppLocalizations.of(context).importSeed),
                 ),
                 const SizedBox(height: 16),
                 OutlinedButton.icon(
                   onPressed: _isImporting ? null : _importSeedFromFile,
                   icon: const Icon(Icons.file_open),
-                  label: const Text('Import JSON file'),
+                  label: Text(AppLocalizations.of(context).importJsonFile),
                 ),
               ],
             );

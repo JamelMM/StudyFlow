@@ -1,3 +1,4 @@
+import 'package:frontend/core/assessment/assessment_issue.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:frontend/features/exam/application/controllers/practice_exam_answer_options_controller.dart';
 import 'package:frontend/features/exam/application/controllers/practice_exam_questions_controller.dart';
@@ -148,7 +149,7 @@ void main() {
         isCorrect: true,
       );
 
-      expect(error, 'A question can only have one correct answer.');
+      expect(error, AssessmentIssue.onlyOneCorrectAnswer);
       expect(repository.items, hasLength(1));
     });
 
@@ -184,7 +185,7 @@ void main() {
         isCorrect: true,
       );
 
-      expect(error, 'A question can only have one correct answer.');
+      expect(error, AssessmentIssue.onlyOneCorrectAnswer);
       expect(repository.items.last.isCorrect, isFalse);
     });
 

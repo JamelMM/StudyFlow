@@ -1,6 +1,6 @@
-
 import 'package:flutter/material.dart';
 import 'package:flutter_markdown/flutter_markdown.dart';
+import 'package:frontend/l10n/app_localizations.dart';
 
 class QuestionExplanationCard extends StatelessWidget {
   const QuestionExplanationCard({
@@ -34,7 +34,7 @@ class QuestionExplanationCard extends StatelessWidget {
                   ),
                   const SizedBox(width: 8),
                   Text(
-                    'Explanation',
+                    AppLocalizations.of(context).explanation,
                     style: Theme.of(context).textTheme.titleMedium?.copyWith(
                       color: colorScheme.onSecondaryContainer,
                     ),

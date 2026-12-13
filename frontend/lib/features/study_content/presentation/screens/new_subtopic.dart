@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:frontend/core/widgets/app_button_styles.dart';
+import 'package:frontend/l10n/app_localizations.dart';
 
 class NewSubtopic extends StatefulWidget {
   const NewSubtopic({super.key, required this.onAddSubtopic});
@@ -21,12 +22,14 @@ class _NewSubtopicState extends State<NewSubtopic> {
       await showDialog<void>(
         context: context,
         builder: (context) => AlertDialog(
-          title: const Text('Invalid input'),
-          content: const Text('Please enter a valid subtopic name.'),
+          title: Text(AppLocalizations.of(context).invalidInput),
+          content: Text(
+            AppLocalizations.of(context).pleaseEnterAValidSubtopicName,
+          ),
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(context),
-              child: const Text('Okay'),
+              child: Text(AppLocalizations.of(context).okay),
             ),
           ],
         ),
@@ -54,7 +57,9 @@ class _NewSubtopicState extends State<NewSubtopic> {
       });
 
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Could not create subtopic.')),
+        SnackBar(
+          content: Text(AppLocalizations.of(context).couldNotCreateSubtopic),
+        ),
       );
     }
   }
@@ -80,7 +85,9 @@ class _NewSubtopicState extends State<NewSubtopic> {
             autofocus: true,
             textInputAction: TextInputAction.done,
             onSubmitted: _isSaving ? null : (_) => _submitSubtopicData(),
-            decoration: const InputDecoration(labelText: 'Subtopic name'),
+            decoration: InputDecoration(
+              labelText: AppLocalizations.of(context).subtopicName,
+            ),
           ),
           const SizedBox(height: 16),
           Row(
@@ -88,7 +95,7 @@ class _NewSubtopicState extends State<NewSubtopic> {
             children: [
               TextButton(
                 onPressed: _isSaving ? null : () => Navigator.pop(context),
-                child: const Text('Cancel'),
+                child: Text(AppLocalizations.of(context).cancel),
               ),
               const SizedBox(width: 8),
               FilledButton(
@@ -100,7 +107,7 @@ class _NewSubtopicState extends State<NewSubtopic> {
                         height: 18,
                         child: CircularProgressIndicator(strokeWidth: 2),
                       )
-                    : const Text('Save subtopic'),
+                    : Text(AppLocalizations.of(context).saveSubtopic),
               ),
             ],
           ),

@@ -4,6 +4,7 @@ import 'package:frontend/core/widgets/responsive_layout.dart';
 import 'package:frontend/features/exam/application/providers/exam_section_attempts_provider.dart';
 import 'package:frontend/features/exam/application/use_cases/practice_exam_attempt_summary.dart';
 import 'package:frontend/features/exam/domain/models/exam_section.dart';
+import 'package:frontend/l10n/app_localizations.dart';
 
 class ExamAttemptsScreen extends ConsumerWidget {
   const ExamAttemptsScreen({super.key, required this.examSection});
@@ -21,8 +22,9 @@ class ExamAttemptsScreen extends ConsumerWidget {
       padding: const EdgeInsets.fromLTRB(16, 20, 16, 0),
       child: attemptsAsync.when(
         loading: () => const Center(child: CircularProgressIndicator()),
-        error: (error, stackTrace) =>
-            const Center(child: Text('Could not load the exam history.')),
+        error: (error, stackTrace) => Center(
+          child: Text(AppLocalizations.of(context).couldNotLoadTheExamHistory),
+        ),
         data: (summaries) {
           if (summaries.isEmpty) {
             return const _EmptyHistory();
@@ -59,12 +61,12 @@ class _EmptyHistory extends StatelessWidget {
             ),
             const SizedBox(height: 24),
             Text(
-              'No attempts yet.',
+              AppLocalizations.of(context).noAttemptsYet,
               style: Theme.of(context).textTheme.titleMedium,
             ),
             const SizedBox(height: 12),
-            const Text(
-              'Completed exam attempts will appear here.',
+            Text(
+              AppLocalizations.of(context).completedExamAttemptsWillAppearHere,
               textAlign: TextAlign.center,
             ),
           ],
@@ -110,7 +112,7 @@ class _AttemptCard extends StatelessWidget {
                     style: Theme.of(context).textTheme.titleMedium,
                   ),
                   const SizedBox(height: 4),
-                  Text(_formatDateTime(attempt.completedAt)),
+                  Text(_formatDateTime(context, attempt.completedAt)),
                 ],
               ),
             ),
@@ -137,13 +139,14 @@ class _AttemptCard extends StatelessWidget {
     );
   }
 
-  String _formatDateTime(DateTime value) {
-    final localValue = value.toLocal();
-    final day = localValue.day.toString().padLeft(2, '0');
-    final month = localValue.month.toString().padLeft(2, '0');
-    final hour = localValue.hour.toString().padLeft(2, '0');
-    final minute = localValue.minute.toString().padLeft(2, '0');
-
-    return '$day.$month.${localValue.year} - $hour:$minute';
+  String _formatDateTime(BuildContext context, DateTime value) {
+    final local = value.toLocal();
+    final formatting = MaterialLocalizations.of(context);
+    final date = formatting.formatShortDate(local);
+    final time = formatting.formatTimeOfDay(
+      TimeOfDay.fromDateTime(local),
+      alwaysUse24HourFormat: MediaQuery.alwaysUse24HourFormatOf(context),
+    );
+    return '$date · $time';
   }
 }

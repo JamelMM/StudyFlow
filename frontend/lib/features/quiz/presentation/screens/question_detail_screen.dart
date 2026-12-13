@@ -1,3 +1,4 @@
+import 'package:frontend/core/widgets/assessment_issue_message.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:frontend/features/quiz/domain/models/answer_option.dart';
@@ -11,6 +12,7 @@ import 'package:flutter_markdown/flutter_markdown.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:frontend/features/quiz/application/providers/answer_options_stream_provider.dart';
 import 'package:frontend/core/widgets/question_explanation_card.dart';
+import 'package:frontend/l10n/app_localizations.dart';
 
 class QuestionDetailScreen extends ConsumerStatefulWidget {
   const QuestionDetailScreen({super.key, required this.question});
@@ -54,16 +56,20 @@ class _QuestionDetailScreenState extends ConsumerState<QuestionDetailScreen> {
 
     if (errorMessage != null) {
       ScaffoldMessenger.of(context).clearSnackBars();
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(appErrorSnackBar(errorMessage));
+      ScaffoldMessenger.of(context).showSnackBar(
+        appErrorSnackBar(
+          assessmentIssueMessage(AppLocalizations.of(context), errorMessage),
+        ),
+      );
       return;
     }
 
     ScaffoldMessenger.of(context).clearSnackBars();
-    ScaffoldMessenger.of(
-      context,
-    ).showSnackBar(appSuccessSnackBar('Answer successfully created'));
+    ScaffoldMessenger.of(context).showSnackBar(
+      appSuccessSnackBar(
+        AppLocalizations.of(context).answerSuccessfullyCreated,
+      ),
+    );
   }
 
   Future<void> _removeAnswerOption(String id) async {
@@ -78,9 +84,9 @@ class _QuestionDetailScreenState extends ConsumerState<QuestionDetailScreen> {
     }
 
     ScaffoldMessenger.of(context).clearSnackBars();
-    ScaffoldMessenger.of(
-      context,
-    ).showSnackBar(appDeleteSnackBar('Answer deleted'));
+    ScaffoldMessenger.of(context).showSnackBar(
+      appDeleteSnackBar(AppLocalizations.of(context).answerDeleted),
+    );
   }
 
   Future<bool> _confirmRemoveAnswerOption(AnswerOption answerOption) async {
@@ -88,20 +94,22 @@ class _QuestionDetailScreenState extends ConsumerState<QuestionDetailScreen> {
       context: context,
       builder: (ctx) {
         return AlertDialog(
-          title: const Text('Delete answer?'),
-          content: const Text('This answer option will be deleted.'),
+          title: Text(AppLocalizations.of(context).deleteAnswer),
+          content: Text(
+            AppLocalizations.of(context).thisAnswerOptionWillBeDeleted,
+          ),
           actions: [
             TextButton(
               onPressed: () {
                 Navigator.pop(ctx, false);
               },
-              child: const Text('Cancel'),
+              child: Text(AppLocalizations.of(context).cancel),
             ),
             TextButton(
               onPressed: () {
                 Navigator.pop(ctx, true);
               },
-              child: const Text('Delete'),
+              child: Text(AppLocalizations.of(context).delete),
             ),
           ],
         );
@@ -151,16 +159,20 @@ class _QuestionDetailScreenState extends ConsumerState<QuestionDetailScreen> {
 
     if (errorMessage != null) {
       ScaffoldMessenger.of(context).clearSnackBars();
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(appErrorSnackBar(errorMessage));
+      ScaffoldMessenger.of(context).showSnackBar(
+        appErrorSnackBar(
+          assessmentIssueMessage(AppLocalizations.of(context), errorMessage),
+        ),
+      );
       return;
     }
 
     ScaffoldMessenger.of(context).clearSnackBars();
-    ScaffoldMessenger.of(
-      context,
-    ).showSnackBar(appSuccessSnackBar('Answer successfully updated'));
+    ScaffoldMessenger.of(context).showSnackBar(
+      appSuccessSnackBar(
+        AppLocalizations.of(context).answerSuccessfullyUpdated,
+      ),
+    );
   }
 
   @override
@@ -175,14 +187,16 @@ class _QuestionDetailScreenState extends ConsumerState<QuestionDetailScreen> {
     final mainContent = answerOptionsAsync.when(
       loading: () => const Center(child: CircularProgressIndicator()),
       error: (error, stackTrace) =>
-          const Center(child: Text('Could not load answers.')),
+          Center(child: Text(AppLocalizations.of(context).couldNotLoadAnswers)),
       data: (answerOptions) {
         if (answerOptions.isEmpty) {
           return EmptyStateMessage(
             icon: Icons.checklist_outlined,
-            title: 'No answers yet.',
-            message: 'Create answer options for this question.',
-            buttonText: 'Add answer',
+            title: AppLocalizations.of(context).noAnswersYet,
+            message: AppLocalizations.of(
+              context,
+            ).createAnswerOptionsForThisQuestion,
+            buttonText: AppLocalizations.of(context).addAnswer,
             onPressed: _openAddAnswerOptionOverlay,
           );
         }
@@ -225,9 +239,15 @@ class _QuestionDetailScreenState extends ConsumerState<QuestionDetailScreen> {
                           }
                         }
                       },
-                      itemBuilder: (context) => const [
-                        PopupMenuItem(value: 'edit', child: Text('Edit')),
-                        PopupMenuItem(value: 'delete', child: Text('Delete')),
+                      itemBuilder: (context) => [
+                        PopupMenuItem(
+                          value: 'edit',
+                          child: Text(AppLocalizations.of(context).edit),
+                        ),
+                        PopupMenuItem(
+                          value: 'delete',
+                          child: Text(AppLocalizations.of(context).delete),
+                        ),
                       ],
                     ),
                   ],
@@ -242,7 +262,7 @@ class _QuestionDetailScreenState extends ConsumerState<QuestionDetailScreen> {
     return Scaffold(
       appBar: AppBar(
         title: Text(
-          'Question',
+          AppLocalizations.of(context).question,
           style: GoogleFonts.inter(
             fontSize: 20,
             fontWeight: FontWeight.bold,
@@ -291,7 +311,7 @@ class _QuestionDetailScreenState extends ConsumerState<QuestionDetailScreen> {
             const SizedBox(height: 30),
             Center(
               child: Text(
-                'Answers',
+                AppLocalizations.of(context).answers,
                 style: TextStyle(
                   fontSize: 20,
                   fontWeight: FontWeight.bold,

@@ -8,6 +8,7 @@ import 'package:frontend/features/flashcards/application/providers/topic_flashca
 import 'package:frontend/features/flashcards/domain/models/flashcard.dart';
 import 'package:frontend/features/flashcards/presentation/screens/flashcard_form.dart';
 import 'package:frontend/features/flashcards/presentation/screens/flashcard_study_screen.dart';
+import 'package:frontend/l10n/app_localizations.dart';
 
 class FlashcardsScreen extends ConsumerStatefulWidget {
   const FlashcardsScreen({
@@ -45,7 +46,11 @@ class _FlashcardsScreenState extends ConsumerState<FlashcardsScreen> {
 
     ScaffoldMessenger.of(context)
       ..clearSnackBars()
-      ..showSnackBar(appSuccessSnackBar('Flashcard successfully updated'));
+      ..showSnackBar(
+        appSuccessSnackBar(
+          AppLocalizations.of(context).flashcardSuccessfullyUpdated,
+        ),
+      );
   }
 
   void _openEditOverlay(Flashcard flashcard) {
@@ -66,18 +71,20 @@ class _FlashcardsScreenState extends ConsumerState<FlashcardsScreen> {
     final shouldDelete = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Delete flashcard?'),
-        content: const Text(
-          'The card and its review progress will be deleted permanently.',
+        title: Text(AppLocalizations.of(context).deleteFlashcard),
+        content: Text(
+          AppLocalizations.of(
+            context,
+          ).theCardAndItsReviewProgressWillBeDeletedPermanently,
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context, false),
-            child: const Text('Cancel'),
+            child: Text(AppLocalizations.of(context).cancel),
           ),
           FilledButton(
             onPressed: () => Navigator.pop(context, true),
-            child: const Text('Delete'),
+            child: Text(AppLocalizations.of(context).delete),
           ),
         ],
       ),
@@ -97,7 +104,9 @@ class _FlashcardsScreenState extends ConsumerState<FlashcardsScreen> {
 
     ScaffoldMessenger.of(context)
       ..clearSnackBars()
-      ..showSnackBar(appDeleteSnackBar('Flashcard deleted'));
+      ..showSnackBar(
+        appDeleteSnackBar(AppLocalizations.of(context).flashcardDeleted),
+      );
   }
 
   void _startReview(List<Flashcard> flashcards, {int initialIndex = 0}) {
@@ -121,15 +130,18 @@ class _FlashcardsScreenState extends ConsumerState<FlashcardsScreen> {
 
     return flashcardsAsync.when(
       loading: () => const Center(child: CircularProgressIndicator()),
-      error: (error, stackTrace) =>
-          const Center(child: Text('Could not load flashcards.')),
+      error: (error, stackTrace) => Center(
+        child: Text(AppLocalizations.of(context).couldNotLoadFlashcards),
+      ),
       data: (flashcards) {
         if (flashcards.isEmpty) {
           return EmptyStateMessage(
             icon: Icons.style_outlined,
-            title: 'No flashcards yet.',
-            message: 'Create a card for one of this topic\'s subtopics.',
-            buttonText: 'Add flashcard',
+            title: AppLocalizations.of(context).noFlashcardsYet,
+            message: AppLocalizations.of(
+              context,
+            ).createACardForOneOfThisTopicSSubtopics,
+            buttonText: AppLocalizations.of(context).addFlashcard,
             onPressed: widget.onAddFlashcardPressed,
           );
         }
@@ -143,14 +155,14 @@ class _FlashcardsScreenState extends ConsumerState<FlashcardsScreen> {
                 children: [
                   Expanded(
                     child: Text(
-                      '${flashcards.length} ${flashcards.length == 1 ? 'card' : 'cards'}',
+                      AppLocalizations.of(context).cardCount(flashcards.length),
                       style: Theme.of(context).textTheme.titleMedium,
                     ),
                   ),
                   FilledButton.icon(
                     onPressed: () => _startReview(flashcards),
                     icon: const Icon(Icons.play_arrow),
-                    label: const Text('Review all'),
+                    label: Text(AppLocalizations.of(context).reviewAll),
                   ),
                 ],
               ),
@@ -196,7 +208,9 @@ class _FlashcardsScreenState extends ConsumerState<FlashcardsScreen> {
                                     ),
                                   ),
                                   PopupMenuButton<_FlashcardAction>(
-                                    tooltip: 'Flashcard actions',
+                                    tooltip: AppLocalizations.of(
+                                      context,
+                                    ).flashcardActions,
                                     onSelected: (action) {
                                       switch (action) {
                                         case _FlashcardAction.edit:
@@ -205,12 +219,14 @@ class _FlashcardsScreenState extends ConsumerState<FlashcardsScreen> {
                                           _confirmRemove(flashcard);
                                       }
                                     },
-                                    itemBuilder: (context) => const [
+                                    itemBuilder: (context) => [
                                       PopupMenuItem(
                                         value: _FlashcardAction.edit,
                                         child: ListTile(
                                           leading: Icon(Icons.edit_outlined),
-                                          title: Text('Edit'),
+                                          title: Text(
+                                            AppLocalizations.of(context).edit,
+                                          ),
                                           contentPadding: EdgeInsets.zero,
                                         ),
                                       ),
@@ -218,7 +234,9 @@ class _FlashcardsScreenState extends ConsumerState<FlashcardsScreen> {
                                         value: _FlashcardAction.delete,
                                         child: ListTile(
                                           leading: Icon(Icons.delete_outline),
-                                          title: Text('Delete'),
+                                          title: Text(
+                                            AppLocalizations.of(context).delete,
+                                          ),
                                           contentPadding: EdgeInsets.zero,
                                         ),
                                       ),

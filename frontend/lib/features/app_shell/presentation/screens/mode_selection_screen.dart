@@ -1,3 +1,4 @@
+import 'package:frontend/core/widgets/assessment_issue_message.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:frontend/features/app_shell/presentation/widgets/subject_selection_dialog.dart';
@@ -33,6 +34,8 @@ import 'package:frontend/features/study_content/application/providers/subjects_s
 import 'package:frontend/core/widgets/app_snack_bar.dart';
 import 'package:frontend/features/settings/presentation/screens/settings_screen.dart';
 import 'package:frontend/l10n/app_localizations.dart';
+import 'package:frontend/core/widgets/responsive_layout.dart';
+import 'package:frontend/features/study_content/presentation/widgets/recommended_study_notes.dart';
 
 class ModeSelectionScreen extends ConsumerStatefulWidget {
   const ModeSelectionScreen({super.key});
@@ -184,7 +187,14 @@ class _ModeSelectionScreenState extends ConsumerState<ModeSelectionScreen> {
       if (errorMessage != null) {
         ScaffoldMessenger.of(context)
           ..clearSnackBars()
-          ..showSnackBar(appErrorSnackBar(errorMessage));
+          ..showSnackBar(
+            appErrorSnackBar(
+              assessmentIssueMessage(
+                AppLocalizations.of(context),
+                errorMessage,
+              ),
+            ),
+          );
         return;
       }
 
@@ -220,7 +230,6 @@ class _ModeSelectionScreenState extends ConsumerState<ModeSelectionScreen> {
     final quizzesAsync = ref.watch(allQuizzesStreamProvider);
     final examSectionsAsync = ref.watch(examSectionsStreamProvider);
     final reviewCount = _countItems(ref.watch(flashcardReviewQueueProvider));
-    final currentMode = modes[_currentPage];
     final dailyNotesAsync = ref.watch(dailyStudyNotesProvider);
 
     final subjects = subjectsAsync.asData?.value;
@@ -301,320 +310,400 @@ class _ModeSelectionScreenState extends ConsumerState<ModeSelectionScreen> {
         ],
       ),
       body: SafeArea(
-        child: Column(
-          children: [
-            _ModeSelector(
-              modes: modes,
-              selectedIndex: _currentPage,
-              mode: currentMode,
-              onSelected: _selectPage,
-            ),
-            Expanded(
-              child: PageView(
-                controller: _pageController,
-                onPageChanged: (page) => setState(() => _currentPage = page),
-                children: [
-                  _WorkspacePage(
-                    mode: modes[0],
-                    actionLabel: l10n.openStudyLibrary,
-                    onAction: () => _open(context, const SubjectScreen()),
-                    sections: [
-                      _WorkspaceSection(
-                        title: l10n.notesOfTheDay,
-                        groupChildren: false,
-                        children: [
-                          dailyNotesAsync.when(
-                            data: (notes) {
-                              if (notes.isEmpty) {
-                                return Padding(
-                                  padding: const EdgeInsets.all(16),
-                                  child: Text(l10n.noStudyNotesYet),
-                                );
-                              }
-
-                              return Column(
-                                children: [
-                                  ...notes.map((note) {
-                                    final subtopicAsync = ref.watch(
-                                      subtopicByIdProvider(note.subtopicId),
-                                    );
-
-                                    return Card(
-                                      margin: const EdgeInsets.only(bottom: 12),
-                                      elevation: 3,
-                                      shadowColor: Colors.black26,
-                                      clipBehavior: Clip.antiAlias,
-                                      shape: RoundedRectangleBorder(
-                                        borderRadius: BorderRadius.circular(8),
-                                      ),
-                                      child: _WorkspaceTile(
-                                        icon: Icons.description_outlined,
-                                        title: note.name,
-                                        subtitle: subtopicAsync.when(
-                                          data: (subtopic) =>
-                                              subtopic?.name ??
-                                              l10n.unknownSubtopic,
-                                          loading: () => l10n.loadingSubtopic,
-                                          error: (error, stackTrace) =>
-                                              l10n.couldNotLoadNotes,
-                                        ),
-                                        onTap: () {
-                                          Navigator.push(
-                                            context,
-                                            MaterialPageRoute(
-                                              builder: (context) =>
-                                                  NoteScreen(note: note),
-                                            ),
-                                          );
-                                        },
-                                      ),
-                                    );
-                                  }),
-                                ],
-                              );
-                            },
-                            loading: () => const Padding(
-                              padding: EdgeInsets.all(16),
-                              child: Center(child: CircularProgressIndicator()),
-                            ),
-                            error: (error, stackTrace) => Padding(
+        child: _WorkspaceFrame(
+          modes: modes,
+          selectedIndex: _currentPage,
+          onSelected: _selectPage,
+          page: PageView(
+            controller: _pageController,
+            onPageChanged: (page) => setState(() => _currentPage = page),
+            children: [
+              _WorkspacePage(
+                mode: modes[0],
+                actionLabel: l10n.openStudyLibrary,
+                onAction: () => _open(context, const SubjectScreen()),
+                sections: [
+                  _WorkspaceSection(
+                    title: l10n.notesOfTheDay,
+                    groupChildren: false,
+                    children: [
+                      dailyNotesAsync.when(
+                        data: (notes) {
+                          if (notes.isEmpty) {
+                            return Padding(
                               padding: const EdgeInsets.all(16),
-                              child: Text(l10n.couldNotLoadNotes),
-                            ),
-                          ),
-                        ],
-                      ),
-                    ],
-                  ),
-                  _WorkspacePage(
-                    mode: modes[1],
-                    actionLabel: l10n.openQuizLibrary,
-                    onAction: () => _open(context, const QuizLibraryScreen()),
-                    sections: [
-                      _WorkspaceSection(
-                        title: l10n.quizzesOfTheDay,
-                        groupChildren: false,
-                        separateChildren: true,
-                        children: dailyQuizzes == null
-                            ? [
-                                _WorkspaceTile(
-                                  icon: Icons.hourglass_top,
-                                  title: l10n.loadingQuizzes,
-                                  subtitle: l10n.preparingTodaySelection,
-                                ),
-                              ]
-                            : dailyQuizzes.isEmpty
-                            ? [
-                                _WorkspaceTile(
-                                  icon: Icons.quiz_outlined,
-                                  title: l10n.noQuizzesAvailable,
-                                  subtitle: l10n.tryAnotherSubjectSelection,
-                                ),
-                              ]
-                            : [
-                                for (final quiz in dailyQuizzes)
-                                  _WorkspaceTile(
-                                    icon: Icons.quiz_outlined,
-                                    title: quiz.name,
-                                    subtitle:
-                                        _findTopic(
-                                          topics!,
-                                          quiz.topicId,
-                                        )?.name ??
-                                        l10n.unknownTopic,
+                              child: Text(l10n.noStudyNotesYet),
+                            );
+                          }
+
+                          return Column(
+                            children: [
+                              ...notes.map((note) {
+                                final subtopicAsync = ref.watch(
+                                  subtopicByIdProvider(note.subtopicId),
+                                );
+
+                                return Card(
+                                  margin: const EdgeInsets.only(bottom: 12),
+                                  elevation: 3,
+                                  shadowColor: Colors.black26,
+                                  clipBehavior: Clip.antiAlias,
+                                  shape: RoundedRectangleBorder(
+                                    borderRadius: BorderRadius.circular(8),
+                                  ),
+                                  child: _WorkspaceTile(
+                                    icon: Icons.description_outlined,
+                                    title: note.name,
+                                    subtitle: subtopicAsync.when(
+                                      data: (subtopic) =>
+                                          subtopic?.name ??
+                                          l10n.unknownSubtopic,
+                                      loading: () => l10n.loadingSubtopic,
+                                      error: (error, stackTrace) =>
+                                          l10n.couldNotLoadNotes,
+                                    ),
                                     onTap: () {
-                                      final topic = _findTopic(
-                                        topics,
-                                        quiz.topicId,
+                                      Navigator.push(
+                                        context,
+                                        MaterialPageRoute(
+                                          builder: (context) =>
+                                              NoteScreen(note: note),
+                                        ),
                                       );
-                                      if (topic != null) {
-                                        _open(
-                                          context,
-                                          TopicDetailScreen(
-                                            topic: topic,
-                                            initialPageIndex: 1,
-                                          ),
-                                        );
-                                      }
                                     },
                                   ),
-                              ],
-                      ),
-                      _WorkspaceSection(
-                        title: l10n.quizSubjects,
-                        children: [
-                          _WorkspaceTile(
-                            icon: Icons.tune,
-                            title: _selectedQuizSubjectIds.isEmpty
-                                ? l10n.allSubjects
-                                : l10n.selectedSubjects(
-                                    _selectedQuizSubjectIds.length,
-                                  ),
-                            subtitle: l10n.chooseTodayQuizzes,
-                            onTap: subjects == null
-                                ? null
-                                : () => _chooseQuizSubjects(subjects),
-                          ),
-                        ],
+                                );
+                              }),
+                            ],
+                          );
+                        },
+                        loading: () => const Padding(
+                          padding: EdgeInsets.all(16),
+                          child: Center(child: CircularProgressIndicator()),
+                        ),
+                        error: (error, stackTrace) => Padding(
+                          padding: const EdgeInsets.all(16),
+                          child: Text(l10n.couldNotLoadNotes),
+                        ),
                       ),
                     ],
                   ),
-                  _WorkspacePage(
-                    mode: modes[2],
-                    actionLabel: l10n.openFlashcardLibrary,
-                    onAction: () =>
-                        _open(context, const FlashcardLibraryScreen()),
-                    sections: [
-                      _WorkspaceSection(
-                        title: l10n.cardsOfTheDay,
-                        groupChildren: false,
-                        separateChildren: true,
-                        children: dailyCards == null
-                            ? [
-                                _WorkspaceTile(
-                                  icon: Icons.hourglass_top,
-                                  title: l10n.loadingFlashcards,
-                                  subtitle: l10n.preparingTodaySelection,
-                                ),
-                              ]
-                            : dailyCards.isEmpty
-                            ? [
-                                _WorkspaceTile(
-                                  icon: Icons.style_outlined,
-                                  title: l10n.noFlashcardsAvailable,
-                                  subtitle: l10n.tryAnotherSubjectSelection,
-                                ),
-                              ]
-                            : [
-                                for (
-                                  var index = 0;
-                                  index < dailyCards.length && index < 3;
-                                  index++
-                                )
-                                  _WorkspaceTile(
-                                    icon: Icons.style_outlined,
-                                    title: dailyCards[index].frontMarkdown,
-                                    subtitle: l10n.cardOfToday(
-                                      index + 1,
-                                      dailyCards.length,
-                                    ),
-                                    onTap: () => _openDailyFlashcards(
-                                      dailyCards,
-                                      initialIndex: index,
-                                    ),
-                                  ),
-                              ],
-                      ),
-                      _WorkspaceSection(
-                        title: l10n.readyToReview,
-                        children: [
-                          _WorkspaceTile(
-                            icon: Icons.schedule,
-                            title: reviewCount == null
-                                ? l10n.loadingReviewQueue
-                                : l10n.cardsReady(reviewCount),
-                            subtitle: l10n.scheduledAndNewCards,
-                            onTap: () =>
-                                _open(context, const FlashcardReviewScreen()),
-                          ),
-                        ],
-                      ),
-                      _WorkspaceSection(
-                        title: l10n.cardSubjects,
-                        children: [
-                          _WorkspaceTile(
-                            icon: Icons.tune,
-                            title: _selectedFlashcardSubjectIds.isEmpty
-                                ? l10n.allSubjects
-                                : l10n.selectedSubjects(
-                                    _selectedFlashcardSubjectIds.length,
-                                  ),
-                            subtitle: l10n.chooseTodayCards,
-                            onTap: subjects == null
-                                ? null
-                                : () => _chooseFlashcardSubjects(subjects),
-                          ),
-                        ],
-                      ),
-                    ],
+                  const PendingStudyReviewSection(),
+                ],
+              ),
+              _WorkspacePage(
+                mode: modes[1],
+                actionLabel: l10n.openQuizLibrary,
+                onAction: () => _open(context, const QuizLibraryScreen()),
+                sections: [
+                  _WorkspaceSection(
+                    title: l10n.quizzesOfTheDay,
+                    groupChildren: false,
+                    separateChildren: true,
+                    children: dailyQuizzes == null
+                        ? [
+                            _WorkspaceTile(
+                              icon: Icons.hourglass_top,
+                              title: l10n.loadingQuizzes,
+                              subtitle: l10n.preparingTodaySelection,
+                            ),
+                          ]
+                        : dailyQuizzes.isEmpty
+                        ? [
+                            _WorkspaceTile(
+                              icon: Icons.quiz_outlined,
+                              title: l10n.noQuizzesAvailable,
+                              subtitle: l10n.tryAnotherSubjectSelection,
+                            ),
+                          ]
+                        : [
+                            for (final quiz in dailyQuizzes)
+                              _WorkspaceTile(
+                                icon: Icons.quiz_outlined,
+                                title: quiz.name,
+                                subtitle:
+                                    _findTopic(topics!, quiz.topicId)?.name ??
+                                    l10n.unknownTopic,
+                                onTap: () {
+                                  final topic = _findTopic(
+                                    topics,
+                                    quiz.topicId,
+                                  );
+                                  if (topic != null) {
+                                    _open(
+                                      context,
+                                      TopicDetailScreen(
+                                        topic: topic,
+                                        initialPageIndex: 1,
+                                      ),
+                                    );
+                                  }
+                                },
+                              ),
+                          ],
                   ),
-                  _WorkspacePage(
-                    mode: modes[3],
-                    actionLabel: l10n.openExamLibrary,
-                    onAction: () => _open(context, const ExamSectionsScreen()),
-                    sections: [
-                      _WorkspaceSection(
-                        title: l10n.recentActivity,
-                        children: [
-                          _WorkspaceTile(
-                            icon: Icons.history,
-                            title: l10n.examHistory,
-                            subtitle: l10n.latestAttemptsHere,
-                          ),
-                          _WorkspaceTile(
-                            icon: Icons.trending_up,
-                            title: l10n.weakTopics,
-                            subtitle: l10n.areasNeedPractice,
-                            onTap: () =>
-                                _open(context, const WeakTopicsScreen()),
-                          ),
-                        ],
-                      ),
-                      _WorkspaceSection(
-                        title: l10n.examOfTheDay,
-                        children: practiceExams == null
-                            ? [
-                                _WorkspaceTile(
-                                  icon: Icons.hourglass_top,
-                                  title: l10n.loadingPracticeExams,
-                                  subtitle: l10n.preparingTodayExam,
-                                ),
-                              ]
-                            : dailyPracticeExam == null
-                            ? [
-                                _WorkspaceTile(
-                                  icon: Icons.assignment_outlined,
-                                  title: l10n.examOfTheDay,
-                                  subtitle: l10n.rotatingExamPlaceholder,
-                                ),
-                              ]
-                            : [
-                                _WorkspaceTile(
-                                  icon: Icons.assignment_outlined,
-                                  title: dailyPracticeExam.name,
-                                  subtitle:
-                                      dailyPracticeExam.durationMinutes == null
-                                      ? l10n.passPercentage(
-                                          dailyPracticeExam.passingPercentage,
-                                        )
-                                      : l10n.durationAndPass(
-                                          dailyPracticeExam.durationMinutes!,
-                                          dailyPracticeExam.passingPercentage,
-                                        ),
-                                  onTap: () =>
-                                      _startPracticeExam(dailyPracticeExam),
-                                ),
-                              ],
-                      ),
-                      _WorkspaceSection(
-                        title: l10n.yourExams,
-                        children: [
-                          _WorkspaceTile(
-                            icon: Icons.inventory_2_outlined,
-                            title: examSections == null
-                                ? l10n.loadingExamSections
-                                : l10n.examSections(examSections.length),
-                            subtitle: l10n.practiceExamsTipsHistory,
-                            onTap: () =>
-                                _open(context, const ExamSectionsScreen()),
-                          ),
-                        ],
+                  _WorkspaceSection(
+                    title: l10n.quizSubjects,
+                    children: [
+                      _WorkspaceTile(
+                        icon: Icons.tune,
+                        title: _selectedQuizSubjectIds.isEmpty
+                            ? l10n.allSubjects
+                            : l10n.selectedSubjects(
+                                _selectedQuizSubjectIds.length,
+                              ),
+                        subtitle: l10n.chooseTodayQuizzes,
+                        onTap: subjects == null
+                            ? null
+                            : () => _chooseQuizSubjects(subjects),
                       ),
                     ],
                   ),
                 ],
               ),
-            ),
+              _WorkspacePage(
+                mode: modes[2],
+                actionLabel: l10n.openFlashcardLibrary,
+                onAction: () => _open(context, const FlashcardLibraryScreen()),
+                sections: [
+                  _WorkspaceSection(
+                    title: l10n.cardsOfTheDay,
+                    groupChildren: false,
+                    separateChildren: true,
+                    children: dailyCards == null
+                        ? [
+                            _WorkspaceTile(
+                              icon: Icons.hourglass_top,
+                              title: l10n.loadingFlashcards,
+                              subtitle: l10n.preparingTodaySelection,
+                            ),
+                          ]
+                        : dailyCards.isEmpty
+                        ? [
+                            _WorkspaceTile(
+                              icon: Icons.style_outlined,
+                              title: l10n.noFlashcardsAvailable,
+                              subtitle: l10n.tryAnotherSubjectSelection,
+                            ),
+                          ]
+                        : [
+                            for (
+                              var index = 0;
+                              index < dailyCards.length && index < 3;
+                              index++
+                            )
+                              _WorkspaceTile(
+                                icon: Icons.style_outlined,
+                                title: dailyCards[index].frontMarkdown,
+                                subtitle: l10n.cardOfToday(
+                                  index + 1,
+                                  dailyCards.length,
+                                ),
+                                onTap: () => _openDailyFlashcards(
+                                  dailyCards,
+                                  initialIndex: index,
+                                ),
+                              ),
+                          ],
+                  ),
+                  _WorkspaceSection(
+                    title: l10n.readyToReview,
+                    children: [
+                      _WorkspaceTile(
+                        icon: Icons.schedule,
+                        title: reviewCount == null
+                            ? l10n.loadingReviewQueue
+                            : l10n.cardsReady(reviewCount),
+                        subtitle: l10n.scheduledAndNewCards,
+                        onTap: () =>
+                            _open(context, const FlashcardReviewScreen()),
+                      ),
+                    ],
+                  ),
+                  _WorkspaceSection(
+                    title: l10n.cardSubjects,
+                    children: [
+                      _WorkspaceTile(
+                        icon: Icons.tune,
+                        title: _selectedFlashcardSubjectIds.isEmpty
+                            ? l10n.allSubjects
+                            : l10n.selectedSubjects(
+                                _selectedFlashcardSubjectIds.length,
+                              ),
+                        subtitle: l10n.chooseTodayCards,
+                        onTap: subjects == null
+                            ? null
+                            : () => _chooseFlashcardSubjects(subjects),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+              _WorkspacePage(
+                mode: modes[3],
+                actionLabel: l10n.openExamLibrary,
+                onAction: () => _open(context, const ExamSectionsScreen()),
+                sections: [
+                  _WorkspaceSection(
+                    title: l10n.recentActivity,
+                    children: [
+                      _WorkspaceTile(
+                        icon: Icons.history,
+                        title: l10n.examHistory,
+                        subtitle: l10n.latestAttemptsHere,
+                      ),
+                      _WorkspaceTile(
+                        icon: Icons.trending_up,
+                        title: l10n.weakTopics,
+                        subtitle: l10n.areasNeedPractice,
+                        onTap: () => _open(context, const WeakTopicsScreen()),
+                      ),
+                    ],
+                  ),
+                  _WorkspaceSection(
+                    title: l10n.examOfTheDay,
+                    children: practiceExams == null
+                        ? [
+                            _WorkspaceTile(
+                              icon: Icons.hourglass_top,
+                              title: l10n.loadingPracticeExams,
+                              subtitle: l10n.preparingTodayExam,
+                            ),
+                          ]
+                        : dailyPracticeExam == null
+                        ? [
+                            _WorkspaceTile(
+                              icon: Icons.assignment_outlined,
+                              title: l10n.examOfTheDay,
+                              subtitle: l10n.rotatingExamPlaceholder,
+                            ),
+                          ]
+                        : [
+                            _WorkspaceTile(
+                              icon: Icons.assignment_outlined,
+                              title: dailyPracticeExam.name,
+                              subtitle:
+                                  dailyPracticeExam.durationMinutes == null
+                                  ? l10n.passPercentage(
+                                      dailyPracticeExam.passingPercentage,
+                                    )
+                                  : l10n.durationAndPass(
+                                      dailyPracticeExam.durationMinutes!,
+                                      dailyPracticeExam.passingPercentage,
+                                    ),
+                              onTap: () =>
+                                  _startPracticeExam(dailyPracticeExam),
+                            ),
+                          ],
+                  ),
+                  _WorkspaceSection(
+                    title: l10n.yourExams,
+                    children: [
+                      _WorkspaceTile(
+                        icon: Icons.inventory_2_outlined,
+                        title: examSections == null
+                            ? l10n.loadingExamSections
+                            : l10n.examSections(examSections.length),
+                        subtitle: l10n.practiceExamsTipsHistory,
+                        onTap: () => _open(context, const ExamSectionsScreen()),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _WorkspaceFrame extends StatelessWidget {
+  const _WorkspaceFrame({
+    required this.modes,
+    required this.selectedIndex,
+    required this.onSelected,
+    required this.page,
+  });
+
+  final List<_WorkspaceMode> modes;
+  final int selectedIndex;
+  final ValueChanged<int> onSelected;
+  final Widget page;
+
+  @override
+  Widget build(BuildContext context) {
+    final isDesktop = ResponsiveBreakpoints.isDesktopOrWider(
+      MediaQuery.sizeOf(context).width,
+    );
+    return Flex(
+      direction: isDesktop ? Axis.horizontal : Axis.vertical,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        if (isDesktop)
+          _DesktopModeSelector(
+            modes: modes,
+            selectedIndex: selectedIndex,
+            onSelected: onSelected,
+          )
+        else
+          _ModeSelector(
+            modes: modes,
+            selectedIndex: selectedIndex,
+            onSelected: onSelected,
+          ),
+        Expanded(child: page),
+      ],
+    );
+  }
+}
+
+class _DesktopModeSelector extends StatelessWidget {
+  const _DesktopModeSelector({
+    required this.modes,
+    required this.selectedIndex,
+    required this.onSelected,
+  });
+
+  final List<_WorkspaceMode> modes;
+  final int selectedIndex;
+  final ValueChanged<int> onSelected;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final isDark = theme.brightness == Brightness.dark;
+    return SizedBox(
+      width: 224,
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          border: Border(
+            right: BorderSide(color: theme.colorScheme.outlineVariant),
+          ),
+        ),
+        child: ListView(
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 16),
+          children: [
+            for (final (index, mode) in modes.indexed)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 4),
+                child: ListTile(
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(8),
+                  ),
+                  leading: Icon(mode.icon, size: 22),
+                  title: Text(mode.label),
+                  selected: index == selectedIndex,
+                  selectedColor: isDark
+                      ? mode.darkForeground
+                      : mode.lightForeground,
+                  selectedTileColor: isDark
+                      ? mode.darkBackground
+                      : mode.lightBackground,
+                  onTap: () => onSelected(index),
+                ),
+              ),
           ],
         ),
       ),
@@ -626,13 +715,11 @@ class _ModeSelector extends StatelessWidget {
   const _ModeSelector({
     required this.modes,
     required this.selectedIndex,
-    required this.mode,
     required this.onSelected,
   });
 
   final List<_WorkspaceMode> modes;
   final int selectedIndex;
-  final _WorkspaceMode mode;
   final ValueChanged<int> onSelected;
 
   @override
@@ -749,6 +836,68 @@ class _WorkspacePage extends StatelessWidget {
       ),
     );
 
+    if (ResponsiveBreakpoints.isDesktopOrWider(
+      MediaQuery.sizeOf(context).width,
+    )) {
+      return Theme(
+        data: sectionTheme,
+        child: LayoutBuilder(
+          builder: (context, constraints) {
+            const maxPanelWidth = 1520.0;
+            const minGutter = 44.0;
+            final gutter = ((constraints.maxWidth - maxPanelWidth) / 2)
+                .clamp(minGutter, double.infinity);
+            final padding = EdgeInsets.fromLTRB(gutter, 20, gutter, 32);
+            const gap = 16.0;
+            final availableWidth = constraints.maxWidth - padding.horizontal;
+            final columns = availableWidth >= 1480 && sections.length >= 3
+                ? 3
+                : availableWidth >= 720
+                ? 2
+                : 1;
+            final sectionWidth =
+                (availableWidth - gap * (columns - 1)) / columns;
+            return ListView(
+              padding: padding,
+              children: [
+                Card(
+                  margin: const EdgeInsets.symmetric(horizontal: 12),
+                  color: modeBackground,
+                  elevation: 0,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(8),
+                  ),
+                  child: ListTile(
+                    contentPadding: const EdgeInsets.symmetric(
+                      horizontal: 20,
+                      vertical: 12,
+                    ),
+                    leading: Icon(mode.icon, size: 28),
+                    title: Text(
+                      mode.title,
+                      style: sectionTheme.textTheme.titleMedium,
+                    ),
+                    subtitle: Text(mode.subtitle),
+                    trailing: const Icon(Icons.arrow_forward, size: 20),
+                    onTap: onAction,
+                  ),
+                ),
+                const SizedBox(height: 24),
+                Wrap(
+                  spacing: gap,
+                  runSpacing: 24,
+                  children: [
+                    for (final section in sections)
+                      SizedBox(width: sectionWidth, child: section),
+                  ],
+                ),
+              ],
+            );
+          },
+        ),
+      );
+    }
+
     return ColoredBox(
       color: pageBackground,
       child: Align(
@@ -759,7 +908,7 @@ class _WorkspacePage extends StatelessWidget {
             builder: (context, constraints) {
               final useLandscapeLayout =
                   constraints.maxWidth >= 700 &&
-                  constraints.maxWidth > constraints.maxHeight;
+                  MediaQuery.orientationOf(context) == Orientation.landscape;
               final sectionList = ColoredBox(
                 color: pageBackground,
                 child: Theme(
@@ -789,7 +938,16 @@ class _WorkspacePage extends StatelessWidget {
                 return Row(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    Expanded(flex: 5, child: header),
+                    Expanded(
+                      flex: 5,
+                      child: Align(
+                        alignment: Alignment.topCenter,
+                        child: ConstrainedBox(
+                          constraints: const BoxConstraints(maxHeight: 360),
+                          child: header,
+                        ),
+                      ),
+                    ),
                     Expanded(flex: 6, child: sectionList),
                   ],
                 );

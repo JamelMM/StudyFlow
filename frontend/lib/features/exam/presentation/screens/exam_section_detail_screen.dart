@@ -9,6 +9,7 @@ import 'package:frontend/core/widgets/app_snack_bar.dart';
 import 'package:frontend/features/exam/application/controllers/practice_exams_controller.dart';
 import 'package:frontend/features/exam/presentation/screens/practice_exam_form.dart';
 import 'package:frontend/features/exam/presentation/screens/practice_exams_screen.dart';
+import 'package:frontend/l10n/app_localizations.dart';
 
 class ExamSectionDetailScreen extends ConsumerStatefulWidget {
   const ExamSectionDetailScreen({super.key, required this.examSection});
@@ -44,11 +45,15 @@ class _ExamSectionDetailScreenState
         return false;
       }
 
-      _showSnackBar(appSuccessSnackBar('Tip successfully created'));
+      _showSnackBar(
+        appSuccessSnackBar(AppLocalizations.of(context).tipSuccessfullyCreated),
+      );
       return true;
     } catch (_) {
       if (mounted) {
-        _showSnackBar(appErrorSnackBar('Could not create tip.'));
+        _showSnackBar(
+          appErrorSnackBar(AppLocalizations.of(context).couldNotCreateTip),
+        );
       }
       return false;
     }
@@ -88,12 +93,20 @@ class _ExamSectionDetailScreenState
         return false;
       }
 
-      _showSnackBar(appSuccessSnackBar('Practice exam successfully created'));
+      _showSnackBar(
+        appSuccessSnackBar(
+          AppLocalizations.of(context).practiceExamSuccessfullyCreated,
+        ),
+      );
 
       return true;
     } catch (_) {
       if (mounted) {
-        _showSnackBar(appErrorSnackBar('Could not create practice exam.'));
+        _showSnackBar(
+          appErrorSnackBar(
+            AppLocalizations.of(context).couldNotCreatePracticeExam,
+          ),
+        );
       }
 
       return false;
@@ -120,13 +133,13 @@ class _ExamSectionDetailScreenState
         actions: [
           if (_selectedPageIndex == 0)
             IconButton(
-              tooltip: 'Add tip',
+              tooltip: AppLocalizations.of(context).addTip,
               onPressed: _openAddExamTipOverlay,
               icon: const Icon(Icons.add),
             ),
           if (_selectedPageIndex == 1)
             IconButton(
-              tooltip: 'Add practice exam',
+              tooltip: AppLocalizations.of(context).addPracticeExam,
               onPressed: _openAddPracticeExamOverlay,
               icon: const Icon(Icons.add),
             ),
@@ -140,16 +153,19 @@ class _ExamSectionDetailScreenState
             _selectedPageIndex = index;
           });
         },
-        items: const [
+        items: [
           BottomNavigationBarItem(
             icon: Icon(Icons.lightbulb_outline),
-            label: 'Tips',
+            label: AppLocalizations.of(context).tips,
           ),
           BottomNavigationBarItem(
             icon: Icon(Icons.assignment_outlined),
-            label: 'Exams',
+            label: AppLocalizations.of(context).exams,
           ),
-          BottomNavigationBarItem(icon: Icon(Icons.history), label: 'History'),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.history),
+            label: AppLocalizations.of(context).history,
+          ),
         ],
       ),
     );

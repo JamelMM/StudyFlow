@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 import 'package:tostore/tostore.dart';
@@ -19,9 +20,11 @@ class StudyFlowDatabase {
   }
 
   static Future<void> initialize() async {
-    final documentDirectory = await getApplicationDocumentsDirectory();
-
-    final dbPath = p.join(documentDirectory.path, _databaseName);
+    String? dbPath;
+    if (!kIsWeb) {
+      final documentDirectory = await getApplicationDocumentsDirectory();
+      dbPath = p.join(documentDirectory.path, _databaseName);
+    }
 
     _db = await ToStore.open(
       dbPath: dbPath,

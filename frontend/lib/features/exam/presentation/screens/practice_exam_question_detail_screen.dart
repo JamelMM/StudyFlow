@@ -1,3 +1,4 @@
+import 'package:frontend/core/widgets/assessment_issue_message.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_markdown/flutter_markdown.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -11,6 +12,7 @@ import 'package:frontend/core/widgets/empty_state_message.dart';
 import 'package:frontend/core/widgets/question_explanation_card.dart';
 import 'package:frontend/core/widgets/responsive_layout.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:frontend/l10n/app_localizations.dart';
 
 class PracticeExamQuestionDetailScreen extends ConsumerStatefulWidget {
   const PracticeExamQuestionDetailScreen({super.key, required this.question});
@@ -68,23 +70,28 @@ class _PracticeExamQuestionDetailScreenState
     required String markdownText,
     required bool isCorrect,
   }) async {
+    final l10n = AppLocalizations.of(context);
     try {
       final errorMessage = await ref
           .read(practiceExamAnswerOptionsControllerProvider(widget.question.id))
           .addAnswerOption(markdownText: markdownText, isCorrect: isCorrect);
 
       if (!mounted) {
-        return 'Could not create answer.';
+        return l10n.couldNotCreateAnswer;
       }
 
       if (errorMessage != null) {
-        return errorMessage;
+        return assessmentIssueMessage(l10n, errorMessage);
       }
 
-      _showSnackBar(appSuccessSnackBar('Answer successfully created'));
+      _showSnackBar(
+        appSuccessSnackBar(
+          AppLocalizations.of(context).answerSuccessfullyCreated,
+        ),
+      );
       return null;
     } catch (_) {
-      return 'Could not create answer.';
+      return l10n.couldNotCreateAnswer;
     }
   }
 
@@ -93,6 +100,7 @@ class _PracticeExamQuestionDetailScreenState
     required String markdownText,
     required bool isCorrect,
   }) async {
+    final l10n = AppLocalizations.of(context);
     try {
       final errorMessage = await ref
           .read(practiceExamAnswerOptionsControllerProvider(widget.question.id))
@@ -103,17 +111,21 @@ class _PracticeExamQuestionDetailScreenState
           );
 
       if (!mounted) {
-        return 'Could not update answer.';
+        return l10n.couldNotUpdateAnswer;
       }
 
       if (errorMessage != null) {
-        return errorMessage;
+        return assessmentIssueMessage(l10n, errorMessage);
       }
 
-      _showSnackBar(appSuccessSnackBar('Answer successfully updated'));
+      _showSnackBar(
+        appSuccessSnackBar(
+          AppLocalizations.of(context).answerSuccessfullyUpdated,
+        ),
+      );
       return null;
     } catch (_) {
-      return 'Could not update answer.';
+      return l10n.couldNotUpdateAnswer;
     }
   }
 
@@ -123,16 +135,18 @@ class _PracticeExamQuestionDetailScreenState
     final shouldDelete = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Delete answer?'),
-        content: const Text('This answer option will be deleted.'),
+        title: Text(AppLocalizations.of(context).deleteAnswer),
+        content: Text(
+          AppLocalizations.of(context).thisAnswerOptionWillBeDeleted,
+        ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context, false),
-            child: const Text('Cancel'),
+            child: Text(AppLocalizations.of(context).cancel),
           ),
           TextButton(
             onPressed: () => Navigator.pop(context, true),
-            child: const Text('Delete'),
+            child: Text(AppLocalizations.of(context).delete),
           ),
         ],
       ),
@@ -148,11 +162,15 @@ class _PracticeExamQuestionDetailScreenState
           .removeAnswerOption(answerOption.id);
 
       if (mounted) {
-        _showSnackBar(appDeleteSnackBar('Answer deleted'));
+        _showSnackBar(
+          appDeleteSnackBar(AppLocalizations.of(context).answerDeleted),
+        );
       }
     } catch (_) {
       if (mounted) {
-        _showSnackBar(appErrorSnackBar('Could not delete answer.'));
+        _showSnackBar(
+          appErrorSnackBar(AppLocalizations.of(context).couldNotDeleteAnswer),
+        );
       }
     }
   }
@@ -168,14 +186,16 @@ class _PracticeExamQuestionDetailScreenState
     final answersContent = answerOptionsAsync.when(
       loading: () => const Center(child: CircularProgressIndicator()),
       error: (error, stackTrace) =>
-          const Center(child: Text('Could not load answers.')),
+          Center(child: Text(AppLocalizations.of(context).couldNotLoadAnswers)),
       data: (answerOptions) {
         if (answerOptions.isEmpty) {
           return EmptyStateMessage(
             icon: Icons.checklist_outlined,
-            title: 'No answers yet.',
-            message: 'Create answer options for this question.',
-            buttonText: 'Add answer',
+            title: AppLocalizations.of(context).noAnswersYet,
+            message: AppLocalizations.of(
+              context,
+            ).createAnswerOptionsForThisQuestion,
+            buttonText: AppLocalizations.of(context).addAnswer,
             onPressed: _openAddAnswerOverlay,
           );
         }
@@ -213,9 +233,15 @@ class _PracticeExamQuestionDetailScreenState
                           _confirmRemoveAnswerOption(answerOption);
                         }
                       },
-                      itemBuilder: (context) => const [
-                        PopupMenuItem(value: 'edit', child: Text('Edit')),
-                        PopupMenuItem(value: 'delete', child: Text('Delete')),
+                      itemBuilder: (context) => [
+                        PopupMenuItem(
+                          value: 'edit',
+                          child: Text(AppLocalizations.of(context).edit),
+                        ),
+                        PopupMenuItem(
+                          value: 'delete',
+                          child: Text(AppLocalizations.of(context).delete),
+                        ),
                       ],
                     ),
                   ],
@@ -229,10 +255,10 @@ class _PracticeExamQuestionDetailScreenState
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Question'),
+        title: Text(AppLocalizations.of(context).question),
         actions: [
           IconButton(
-            tooltip: 'Add answer',
+            tooltip: AppLocalizations.of(context).addAnswer,
             onPressed: _openAddAnswerOverlay,
             icon: const Icon(Icons.add),
           ),
@@ -269,7 +295,7 @@ class _PracticeExamQuestionDetailScreenState
             const SizedBox(height: 24),
             Center(
               child: Text(
-                'Answers',
+                AppLocalizations.of(context).answers,
                 style: GoogleFonts.inter(
                   fontSize: 20,
                   fontWeight: FontWeight.bold,

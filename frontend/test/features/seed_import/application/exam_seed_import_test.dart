@@ -187,7 +187,7 @@ void main() {
     expect(progressUpdates.last.totalItems, 7);
     expect(progressUpdates.last.processedItems, 7);
     expect(progressUpdates.last.fraction, 1);
-    expect(progressUpdates.every((progress) => progress.currentStep.isNotEmpty), isTrue);
+    expect(progressUpdates.last.step, SeedImportStep.practiceExamAnswer);
     expect(result.createdItems, 0);
     expect(result.skippedItems, 7);
   });

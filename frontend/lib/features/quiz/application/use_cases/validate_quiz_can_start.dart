@@ -1,3 +1,4 @@
+import 'package:frontend/core/assessment/assessment_issue.dart';
 import 'package:frontend/features/quiz/domain/repositories/answer_options_repository.dart';
 import 'package:frontend/features/quiz/domain/repositories/questions_repository.dart';
 
@@ -10,7 +11,7 @@ class ValidateQuizCanStart {
   final QuestionsRepository questionsRepository;
   final AnswerOptionsRepository answerOptionsRepository;
 
-  Future<String?> call(
+  Future<AssessmentIssue?> call(
     String quizId, {
     Set<String>? selectedSubtopicIds,
   }) async {
@@ -25,8 +26,8 @@ class ValidateQuizCanStart {
 
     if (questions.isEmpty) {
       return selectedSubtopicIds == null
-          ? 'Add at least one question before starting the quiz.'
-          : 'The selected subtopics do not contain any questions.';
+          ? AssessmentIssue.quizNeedsQuestion
+          : AssessmentIssue.selectedSubtopicsNeedQuestions;
     }
 
     for (final question in questions) {
@@ -34,7 +35,7 @@ class ValidateQuizCanStart {
           .getAnswerOptionsByQuestionId(question.id);
 
       if (answers.isEmpty) {
-        return 'Every question needs at least one answer.';
+        return AssessmentIssue.questionNeedsAnswer;
       }
 
       final correctAnswersCount = answers
@@ -42,11 +43,11 @@ class ValidateQuizCanStart {
           .length;
 
       if (correctAnswersCount == 0) {
-        return 'Every question needs one correct answer.';
+        return AssessmentIssue.questionNeedsCorrectAnswer;
       }
 
       if (correctAnswersCount > 1) {
-        return 'Every question can only have one correct answer.';
+        return AssessmentIssue.onlyOneCorrectAnswer;
       }
     }
 

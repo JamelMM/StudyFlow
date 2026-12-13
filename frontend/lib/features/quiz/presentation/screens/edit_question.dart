@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:frontend/features/quiz/domain/models/question.dart';
 import 'package:frontend/features/study_content/domain/models/subtopic.dart';
 import 'package:frontend/core/widgets/app_button_styles.dart';
+import 'package:frontend/l10n/app_localizations.dart';
 
 class EditQuestion extends StatefulWidget {
   const EditQuestion({
@@ -95,13 +96,17 @@ class _EditQuestionState extends State<EditQuestion> {
             controller: _markdownTextController,
             maxLength: 300,
             maxLines: 4,
-            decoration: const InputDecoration(label: Text('Question')),
+            decoration: InputDecoration(
+              label: Text(AppLocalizations.of(context).question),
+            ),
           ),
           const SizedBox(height: 16),
           DropdownButtonFormField<String>(
             initialValue: _selectedSubtopicId,
             isExpanded: true,
-            decoration: const InputDecoration(labelText: 'Subtopic'),
+            decoration: InputDecoration(
+              labelText: AppLocalizations.of(context).subtopic,
+            ),
             items: widget.subtopics
                 .map(
                   (subtopic) => DropdownMenuItem(
@@ -125,8 +130,8 @@ class _EditQuestionState extends State<EditQuestion> {
             controller: _explanationMarkdownController,
             maxLength: 2000,
             maxLines: 6,
-            decoration: const InputDecoration(
-              labelText: 'Explanation (optional)',
+            decoration: InputDecoration(
+              labelText: AppLocalizations.of(context).explanationOptional,
               alignLabelWithHint: true,
               border: OutlineInputBorder(),
             ),
@@ -142,7 +147,7 @@ class _EditQuestionState extends State<EditQuestion> {
                         dimension: 18,
                         child: CircularProgressIndicator(strokeWidth: 2),
                       )
-                    : const Text('Save'),
+                    : Text(AppLocalizations.of(context).save),
               ),
               TextButton(
                 onPressed: _isSaving
@@ -150,7 +155,7 @@ class _EditQuestionState extends State<EditQuestion> {
                     : () {
                         Navigator.pop(context);
                       },
-                child: const Text('Cancel'),
+                child: Text(AppLocalizations.of(context).cancel),
               ),
             ],
           ),

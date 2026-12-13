@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:frontend/features/study_content/domain/models/topic.dart';
 import 'package:frontend/core/widgets/app_button_styles.dart';
+import 'package:frontend/l10n/app_localizations.dart';
 
 class EditTopic extends StatefulWidget {
   const EditTopic({
@@ -54,7 +55,9 @@ class _EditTopicState extends State<EditTopic> {
           TextField(
             controller: _nameController,
             maxLength: 50,
-            decoration: const InputDecoration(label: Text('Topic name')),
+            decoration: InputDecoration(
+              label: Text(AppLocalizations.of(context).topicName),
+            ),
           ),
           const SizedBox(height: 16),
           Row(
@@ -62,13 +65,13 @@ class _EditTopicState extends State<EditTopic> {
               FilledButton(
                 style: appPrimaryButtonStyle(context),
                 onPressed: _submitTopicData,
-                child: const Text('Save'),
+                child: Text(AppLocalizations.of(context).save),
               ),
               TextButton(
                 onPressed: () {
                   Navigator.pop(context);
                 },
-                child: const Text('Cancel'),
+                child: Text(AppLocalizations.of(context).cancel),
               ),
             ],
           ),

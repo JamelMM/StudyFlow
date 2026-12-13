@@ -7,6 +7,7 @@ import 'package:frontend/features/study_content/application/providers/topics_str
 import 'package:frontend/features/study_content/domain/models/subject.dart';
 import 'package:frontend/features/study_content/domain/models/topic.dart';
 import 'package:frontend/features/study_content/presentation/screens/topic_detail_screen.dart';
+import 'package:frontend/l10n/app_localizations.dart';
 
 class FlashcardLibraryScreen extends ConsumerWidget {
   const FlashcardLibraryScreen({super.key});
@@ -16,17 +17,22 @@ class FlashcardLibraryScreen extends ConsumerWidget {
     final subjectsAsync = ref.watch(subjectsStreamProvider);
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Flashcard library')),
+      appBar: AppBar(
+        title: Text(AppLocalizations.of(context).flashcardLibrary),
+      ),
       body: ResponsiveContent(
         maxWidth: 1100,
         padding: EdgeInsets.zero,
         child: subjectsAsync.when(
           loading: () => const Center(child: CircularProgressIndicator()),
-          error: (error, stackTrace) =>
-              const Center(child: Text('Could not load subjects.')),
+          error: (error, stackTrace) => Center(
+            child: Text(AppLocalizations.of(context).couldNotLoadSubjects),
+          ),
           data: (subjects) {
             if (subjects.isEmpty) {
-              return const Center(child: Text('No subjects available.'));
+              return Center(
+                child: Text(AppLocalizations.of(context).noSubjectsAvailable),
+              );
             }
 
             final sortedSubjects = [...subjects]
@@ -65,12 +71,12 @@ class _SubjectFlashcardSection extends ConsumerWidget {
         loading: () => ListTile(
           leading: const Icon(Icons.folder_outlined),
           title: Text(subject.name),
-          subtitle: const Text('Loading topics...'),
+          subtitle: Text(AppLocalizations.of(context).loadingTopics),
         ),
         error: (error, stackTrace) => ListTile(
           leading: const Icon(Icons.error_outline),
           title: Text(subject.name),
-          subtitle: const Text('Could not load topics.'),
+          subtitle: Text(AppLocalizations.of(context).couldNotLoadTopics),
         ),
         data: (topics) {
           final sortedTopics = [...topics]
@@ -80,7 +86,7 @@ class _SubjectFlashcardSection extends ConsumerWidget {
             leading: const Icon(Icons.folder_outlined),
             title: Text(subject.name),
             subtitle: Text(
-              '${topics.length} ${topics.length == 1 ? 'topic' : 'topics'}',
+              AppLocalizations.of(context).topicCount(topics.length),
             ),
             children: [
               for (final topic in sortedTopics)
@@ -133,7 +139,7 @@ class _TopicFlashcardTile extends ConsumerWidget {
           textColor: foreground,
           leading: const Icon(Icons.style_outlined),
           title: Text(topic.name),
-          subtitle: const Text('Loading flashcards...'),
+          subtitle: Text(AppLocalizations.of(context).loadingFlashcardsMessage),
         ),
       ),
       error: (error, stackTrace) => flashcardCollectionCard(
@@ -142,7 +148,7 @@ class _TopicFlashcardTile extends ConsumerWidget {
           textColor: foreground,
           leading: const Icon(Icons.error_outline),
           title: Text(topic.name),
-          subtitle: const Text('Could not load flashcards.'),
+          subtitle: Text(AppLocalizations.of(context).couldNotLoadFlashcards),
         ),
       ),
       data: (flashcards) {
@@ -162,7 +168,7 @@ class _TopicFlashcardTile extends ConsumerWidget {
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
             ),
-            subtitle: Text('$count ${count == 1 ? 'flashcard' : 'flashcards'}'),
+            subtitle: Text(AppLocalizations.of(context).flashcardCount(count)),
             onTap: () {
               Navigator.push(
                 context,

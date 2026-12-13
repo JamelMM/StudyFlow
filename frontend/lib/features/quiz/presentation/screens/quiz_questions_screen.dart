@@ -12,6 +12,7 @@ import 'package:frontend/core/widgets/app_snack_bar.dart';
 import 'package:frontend/features/quiz/presentation/screens/edit_question.dart';
 import 'package:flutter_markdown/flutter_markdown.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:frontend/l10n/app_localizations.dart';
 
 class QuizQuestionsScreen extends ConsumerStatefulWidget {
   const QuizQuestionsScreen({super.key, required this.quiz});
@@ -43,9 +44,11 @@ class _QuizQuestionsScreenState extends ConsumerState<QuizQuestionsScreen> {
     }
 
     ScaffoldMessenger.of(context).clearSnackBars();
-    ScaffoldMessenger.of(
-      context,
-    ).showSnackBar(appSuccessSnackBar('Question successfully created'));
+    ScaffoldMessenger.of(context).showSnackBar(
+      appSuccessSnackBar(
+        AppLocalizations.of(context).questionSuccessfullyCreated,
+      ),
+    );
   }
 
   Future<void> _openAddQuestionOverlay() async {
@@ -60,7 +63,9 @@ class _QuizQuestionsScreenState extends ConsumerState<QuizQuestionsScreen> {
     if (subtopics.isEmpty) {
       ScaffoldMessenger.of(context)
         ..clearSnackBars()
-        ..showSnackBar(appErrorSnackBar('Create a subtopic first.'));
+        ..showSnackBar(
+          appErrorSnackBar(AppLocalizations.of(context).createASubtopicFirst),
+        );
       return;
     }
 
@@ -85,9 +90,9 @@ class _QuizQuestionsScreenState extends ConsumerState<QuizQuestionsScreen> {
     }
 
     ScaffoldMessenger.of(context).clearSnackBars();
-    ScaffoldMessenger.of(
-      context,
-    ).showSnackBar(appDeleteSnackBar('Question deleted'));
+    ScaffoldMessenger.of(context).showSnackBar(
+      appDeleteSnackBar(AppLocalizations.of(context).questionDeleted),
+    );
   }
 
   Future<bool> _confirmRemoveQuestion(Question question) async {
@@ -95,20 +100,22 @@ class _QuizQuestionsScreenState extends ConsumerState<QuizQuestionsScreen> {
       context: context,
       builder: (ctx) {
         return AlertDialog(
-          title: const Text('Delete question?'),
-          content: const Text('This will also delete its answer options.'),
+          title: Text(AppLocalizations.of(context).deleteQuestion),
+          content: Text(
+            AppLocalizations.of(context).thisWillAlsoDeleteItsAnswerOptions,
+          ),
           actions: [
             TextButton(
               onPressed: () {
                 Navigator.pop(ctx, false);
               },
-              child: const Text('Cancel'),
+              child: Text(AppLocalizations.of(context).cancel),
             ),
             TextButton(
               onPressed: () {
                 Navigator.pop(ctx, true);
               },
-              child: const Text('Delete'),
+              child: Text(AppLocalizations.of(context).delete),
             ),
           ],
         );
@@ -169,9 +176,11 @@ class _QuizQuestionsScreenState extends ConsumerState<QuizQuestionsScreen> {
     }
 
     ScaffoldMessenger.of(context).clearSnackBars();
-    ScaffoldMessenger.of(
-      context,
-    ).showSnackBar(appSuccessSnackBar('Question successfully updated'));
+    ScaffoldMessenger.of(context).showSnackBar(
+      appSuccessSnackBar(
+        AppLocalizations.of(context).questionSuccessfullyUpdated,
+      ),
+    );
   }
 
   @override
@@ -190,15 +199,18 @@ class _QuizQuestionsScreenState extends ConsumerState<QuizQuestionsScreen> {
 
     Widget mainContent = questionsAsync.when(
       loading: () => const Center(child: CircularProgressIndicator()),
-      error: ((error, stackTrace) =>
-          const Center(child: Text('Could not load questions.'))),
+      error: ((error, stackTrace) => Center(
+        child: Text(AppLocalizations.of(context).couldNotLoadQuestions),
+      )),
       data: (questions) {
         if (questions.isEmpty) {
           return EmptyStateMessage(
             icon: Icons.quiz_outlined,
-            title: 'No questions yet.',
-            message: 'Create your first question for this quiz.',
-            buttonText: 'Add question',
+            title: AppLocalizations.of(context).noQuestionsYet,
+            message: AppLocalizations.of(
+              context,
+            ).createYourFirstQuestionForThisQuiz,
+            buttonText: AppLocalizations.of(context).addQuestion,
             onPressed: _openAddQuestionOverlay,
           );
         } else {
@@ -242,14 +254,18 @@ class _QuizQuestionsScreenState extends ConsumerState<QuizQuestionsScreen> {
                                   }
                                 }
                               },
-                              itemBuilder: (context) => const [
+                              itemBuilder: (context) => [
                                 PopupMenuItem(
                                   value: 'edit',
-                                  child: Text('Edit'),
+                                  child: Text(
+                                    AppLocalizations.of(context).edit,
+                                  ),
                                 ),
                                 PopupMenuItem(
                                   value: 'delete',
-                                  child: Text('Delete'),
+                                  child: Text(
+                                    AppLocalizations.of(context).delete,
+                                  ),
                                 ),
                               ],
                             ),
@@ -289,7 +305,7 @@ class _QuizQuestionsScreenState extends ConsumerState<QuizQuestionsScreen> {
         child: Column(
           children: [
             Text(
-              'Questions',
+              AppLocalizations.of(context).questions,
               style: GoogleFonts.inter(
                 fontSize: 20,
                 fontWeight: FontWeight.bold,

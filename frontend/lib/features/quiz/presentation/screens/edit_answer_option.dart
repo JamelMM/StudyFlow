@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:frontend/features/quiz/domain/models/answer_option.dart';
 import 'package:frontend/core/widgets/app_button_styles.dart';
+import 'package:frontend/l10n/app_localizations.dart';
 
 class EditAnswerOption extends StatefulWidget {
   const EditAnswerOption({
@@ -61,7 +62,9 @@ class _EditAnswerOptionState extends State<EditAnswerOption> {
             controller: _markdownTextController,
             maxLength: 300,
             maxLines: 3,
-            decoration: const InputDecoration(label: Text('Answer')),
+            decoration: InputDecoration(
+              label: Text(AppLocalizations.of(context).answer),
+            ),
           ),
           const SizedBox(height: 8),
           CheckboxListTile(
@@ -71,7 +74,7 @@ class _EditAnswerOptionState extends State<EditAnswerOption> {
                 _isCorrect = value ?? false;
               });
             },
-            title: const Text('Correct answer'),
+            title: Text(AppLocalizations.of(context).correctAnswer),
             controlAffinity: ListTileControlAffinity.leading,
           ),
           const SizedBox(height: 16),
@@ -81,13 +84,13 @@ class _EditAnswerOptionState extends State<EditAnswerOption> {
                 onPressed: () {
                   Navigator.pop(context);
                 },
-                child: const Text('Cancel'),
+                child: Text(AppLocalizations.of(context).cancel),
               ),
               const Spacer(),
               FilledButton(
                 style: appPrimaryButtonStyle(context),
                 onPressed: _submitAnswerOptionData,
-                child: const Text('Save'),
+                child: Text(AppLocalizations.of(context).save),
               ),
             ],
           ),

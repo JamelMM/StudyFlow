@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:frontend/core/widgets/app_button_styles.dart';
+import 'package:frontend/l10n/app_localizations.dart';
 
 class NewExamSection extends StatefulWidget {
   const NewExamSection({super.key, required this.onAddExamSection});
@@ -62,7 +63,9 @@ class _NewExamSectionState extends State<NewExamSection> {
             maxLength: 50,
             textInputAction: TextInputAction.done,
             onSubmitted: (_) => _submitExamSectionData(),
-            decoration: const InputDecoration(labelText: 'Section name'),
+            decoration: InputDecoration(
+              labelText: AppLocalizations.of(context).sectionName,
+            ),
           ),
           const SizedBox(height: 16),
           Row(
@@ -75,11 +78,11 @@ class _NewExamSectionState extends State<NewExamSection> {
                         dimension: 18,
                         child: CircularProgressIndicator(strokeWidth: 2),
                       )
-                    : const Text('Save section'),
+                    : Text(AppLocalizations.of(context).saveSection),
               ),
               TextButton(
                 onPressed: _isSaving ? null : () => Navigator.pop(context),
-                child: const Text('Cancel'),
+                child: Text(AppLocalizations.of(context).cancel),
               ),
             ],
           ),

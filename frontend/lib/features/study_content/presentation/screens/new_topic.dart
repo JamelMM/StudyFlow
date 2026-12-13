@@ -1,5 +1,6 @@
 import 'package:flutter/Material.dart';
 import 'package:frontend/core/widgets/app_button_styles.dart';
+import 'package:frontend/l10n/app_localizations.dart';
 
 class NewTopic extends StatefulWidget {
   const NewTopic({super.key, required this.onAddTopic});
@@ -18,14 +19,16 @@ class _NewTopicState extends State<NewTopic> {
       showDialog(
         context: context,
         builder: (ctx) => AlertDialog(
-          title: const Text('Invalid input'),
-          content: const Text('Please make sure a valid name was entered.'),
+          title: Text(AppLocalizations.of(context).invalidInput),
+          content: Text(
+            AppLocalizations.of(context).pleaseMakeSureAValidNameWasEntered,
+          ),
           actions: [
             TextButton(
               onPressed: () {
                 Navigator.pop(ctx);
               },
-              child: const Text('Okay'),
+              child: Text(AppLocalizations.of(context).okay),
             ),
           ],
         ),
@@ -51,7 +54,9 @@ class _NewTopicState extends State<NewTopic> {
           TextField(
             controller: _titleController,
             maxLength: 80,
-            decoration: InputDecoration(label: Text('Title')),
+            decoration: InputDecoration(
+              label: Text(AppLocalizations.of(context).title),
+            ),
           ),
           SizedBox(height: 16),
           Row(
@@ -59,10 +64,10 @@ class _NewTopicState extends State<NewTopic> {
               FilledButton(
                 style: appPrimaryButtonStyle(context),
                 onPressed: _submitTopicData,
-                child: Text('Save Topic'),
+                child: Text(AppLocalizations.of(context).saveTopic),
               ),
               TextButton(
-                child: Text('Cancel'),
+                child: Text(AppLocalizations.of(context).cancel),
                 onPressed: () {
                   Navigator.pop(context);
                 },

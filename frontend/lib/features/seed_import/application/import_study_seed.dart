@@ -1,3 +1,4 @@
+import 'package:frontend/features/seed_import/application/seed_input_issue.dart';
 import 'package:frontend/features/seed_import/application/study_seed_parser.dart';
 import 'package:frontend/features/seed_import/application/study_seed.dart';
 import 'package:frontend/features/seed_import/application/study_seed_validation.dart';
@@ -118,7 +119,7 @@ class ImportStudySeed {
     final validationError = validation.validate(seed);
 
     if (validationError != null) {
-      throw FormatException(validationError);
+      throw validationError;
     }
 
     final totalItems = _countItems(seed);
@@ -126,7 +127,11 @@ class ImportStudySeed {
     var createdItems = 0;
     var skippedItems = 0;
 
-    void report(String step, {required bool created}) {
+    void report(
+      SeedImportStep step, {
+      String? itemName,
+      required bool created,
+    }) {
       processedItems++;
       if (created) {
         createdItems++;
@@ -137,7 +142,8 @@ class ImportStudySeed {
         SeedImportProgress(
           processedItems: processedItems,
           totalItems: totalItems,
-          currentStep: step,
+          step: step,
+          itemName: itemName,
         ),
       );
     }
@@ -165,7 +171,12 @@ class ImportStudySeed {
 
   Future<void> _importSubjects(
     StudySeed seed,
-    void Function(String step, {required bool created}) report,
+    void Function(
+      SeedImportStep step, {
+      String? itemName,
+      required bool created,
+    })
+    report,
     List<Future<void> Function()> rollbackActions,
   ) async {
     for (final seedSubject in seed.subjects) {
@@ -177,7 +188,11 @@ class ImportStudySeed {
         remove: (item) => subjectsRepository.removeSubject(item.id),
         rollbackActions: rollbackActions,
       );
-      report('Subject: ${seedSubject.name}', created: existingSubject == null);
+      report(
+        SeedImportStep.subject,
+        itemName: seedSubject.name,
+        created: existingSubject == null,
+      );
 
       for (final seedTopic in seedSubject.topics) {
         final existingTopics = await topicsRepository.getTopicsBySubjectId(
@@ -193,7 +208,11 @@ class ImportStudySeed {
           remove: (item) => topicsRepository.removeTopic(item.id),
           rollbackActions: rollbackActions,
         );
-        report('Topic: ${seedTopic.name}', created: existingTopic == null);
+        report(
+          SeedImportStep.topic,
+          itemName: seedTopic.name,
+          created: existingTopic == null,
+        );
 
         final existingSubtopics = await subtopicsRepository
             .getSubtopicsByTopicId(topic.id);
@@ -223,7 +242,8 @@ class ImportStudySeed {
           final subtopic = subtopicsByName[normalizedName]!;
 
           report(
-            'Subtopic: ${seedSubtopic.name}',
+            SeedImportStep.subtopic,
+            itemName: seedSubtopic.name,
             created: createdSubtopicNames.contains(normalizedName),
           );
 
@@ -238,7 +258,8 @@ class ImportStudySeed {
 
           for (final seedNote in seedSubtopic.studyNotes) {
             report(
-              'Study note: ${seedNote.name}',
+              SeedImportStep.studyNote,
+              itemName: seedNote.name,
               created: missingNotes.contains(seedNote),
             );
           }
@@ -281,7 +302,7 @@ class ImportStudySeed {
           await _addFlashcards(subtopic.id, missingFlashcards, rollbackActions);
           for (final seedFlashcard in seedSubtopic.flashcards) {
             report(
-              'Flashcard',
+              SeedImportStep.flashcard,
               created: missingFlashcards.contains(seedFlashcard),
             );
           }
@@ -296,8 +317,9 @@ class ImportStudySeed {
         final existingQuiz = await quizzesRepository.getQuizByTopicId(topic.id);
         if (existingQuiz != null &&
             _normalize(existingQuiz.name) != _normalize(seedQuiz.name)) {
-          throw FormatException(
-            'Topic "${seedTopic.name}" already has a different quiz.',
+          throw SeedInputIssue(
+            SeedInputProblem.differentQuizAlreadyExists,
+            name: seedTopic.name,
           );
         }
         final quiz = await _existingOrCreate(
@@ -307,7 +329,11 @@ class ImportStudySeed {
           remove: (item) => quizzesRepository.removeQuiz(item.id),
           rollbackActions: rollbackActions,
         );
-        report('Quiz: ${seedQuiz.name}', created: existingQuiz == null);
+        report(
+          SeedImportStep.quiz,
+          itemName: seedQuiz.name,
+          created: existingQuiz == null,
+        );
 
         final existingQuestions = await questionsRepository
             .getQuestionsByQuizId(quiz.id);
@@ -351,7 +377,7 @@ class ImportStudySeed {
           final normalizedText = _normalize(seedQuestion.markdownText);
           final question = questionsByMarkdown[normalizedText]!;
           report(
-            'Quiz question',
+            SeedImportStep.quizQuestion,
             created: createdQuestionTexts.contains(normalizedText),
           );
 
@@ -371,9 +397,9 @@ class ImportStudySeed {
             } else if (matchingAnswers.any(
               (answer) => answer.isCorrect != seedAnswerOption.isCorrect,
             )) {
-              throw FormatException(
-                'Answer "${seedAnswerOption.markdownText}" already exists '
-                'with a different correctness value.',
+              throw SeedInputIssue(
+                SeedInputProblem.conflictingQuizAnswer,
+                name: seedAnswerOption.markdownText,
               );
             } else {
               for (final duplicate in matchingAnswers.skip(1)) {
@@ -391,7 +417,7 @@ class ImportStudySeed {
           await _addQuizAnswers(question.id, missingAnswers, rollbackActions);
           for (final seedAnswerOption in seedQuestion.answerOptions) {
             report(
-              'Quiz answer',
+              SeedImportStep.quizAnswer,
               created: missingAnswers.contains(seedAnswerOption),
             );
           }
@@ -402,7 +428,12 @@ class ImportStudySeed {
 
   Future<void> _importExamSections(
     StudySeed seed,
-    void Function(String step, {required bool created}) report,
+    void Function(
+      SeedImportStep step, {
+      String? itemName,
+      required bool created,
+    })
+    report,
     List<Future<void> Function()> rollbackActions,
   ) async {
     for (final seedExamSection in seed.examSections) {
@@ -419,7 +450,8 @@ class ImportStudySeed {
         rollbackActions: rollbackActions,
       );
       report(
-        'Exam section: ${seedExamSection.name}',
+        SeedImportStep.examSection,
+        itemName: seedExamSection.name,
         created: existingSection == null,
       );
 
@@ -432,7 +464,11 @@ class ImportStudySeed {
       await _addExamTips(examSection.id, missingTips, rollbackActions);
       for (final seedTip in seedExamSection.tips) {
         final existingTip = _findByName(existingTips, seedTip.name);
-        report('Exam tip: ${seedTip.name}', created: existingTip == null);
+        report(
+          SeedImportStep.examTip,
+          itemName: seedTip.name,
+          created: existingTip == null,
+        );
       }
 
       for (final seedPracticeExam in seedExamSection.practiceExams) {
@@ -451,7 +487,8 @@ class ImportStudySeed {
           rollbackActions: rollbackActions,
         );
         report(
-          'Practice exam: ${seedPracticeExam.name}',
+          SeedImportStep.practiceExam,
+          itemName: seedPracticeExam.name,
           created: existingExam == null,
         );
 
@@ -494,7 +531,7 @@ class ImportStudySeed {
           final normalizedText = _normalize(seedQuestion.markdownText);
           final question = questionsByMarkdown[normalizedText]!;
           report(
-            'Practice exam question',
+            SeedImportStep.practiceExamQuestion,
             created: createdQuestionTexts.contains(normalizedText),
           );
 
@@ -514,9 +551,9 @@ class ImportStudySeed {
             } else if (matchingAnswers.any(
               (answer) => answer.isCorrect != seedAnswer.isCorrect,
             )) {
-              throw FormatException(
-                'Practice exam answer "${seedAnswer.markdownText}" already '
-                'exists with a different correctness value.',
+              throw SeedInputIssue(
+                SeedInputProblem.conflictingExamAnswer,
+                name: seedAnswer.markdownText,
               );
             } else {
               for (final duplicate in matchingAnswers.skip(1)) {
@@ -540,7 +577,7 @@ class ImportStudySeed {
           );
           for (final seedAnswer in seedQuestion.answerOptions) {
             report(
-              'Practice exam answer',
+              SeedImportStep.practiceExamAnswer,
               created: missingAnswers.contains(seedAnswer),
             );
           }
@@ -559,8 +596,9 @@ class ImportStudySeed {
       reference.subjectName,
     );
     if (subject == null) {
-      throw FormatException(
-        'Unknown subject "${reference.subjectName}" in practice exam question.',
+      throw SeedInputIssue(
+        SeedInputProblem.unknownExamSubject,
+        name: reference.subjectName,
       );
     }
 
@@ -569,8 +607,9 @@ class ImportStudySeed {
       reference.topicName,
     );
     if (topic == null) {
-      throw FormatException(
-        'Unknown topic "${reference.topicName}" in practice exam question.',
+      throw SeedInputIssue(
+        SeedInputProblem.unknownExamTopic,
+        name: reference.topicName,
       );
     }
 
@@ -579,8 +618,9 @@ class ImportStudySeed {
       reference.subtopicName,
     );
     if (subtopic == null) {
-      throw FormatException(
-        'Unknown subtopic "${reference.subtopicName}" in practice exam question.',
+      throw SeedInputIssue(
+        SeedInputProblem.unknownExamSubtopic,
+        name: reference.subtopicName,
       );
     }
 

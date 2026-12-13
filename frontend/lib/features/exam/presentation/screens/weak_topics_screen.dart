@@ -8,6 +8,7 @@ import 'package:frontend/features/study_content/domain/models/subtopic.dart';
 import 'package:frontend/features/study_content/domain/models/topic.dart';
 import 'package:frontend/features/study_content/presentation/screens/subtopic_detail_screen.dart';
 import 'package:frontend/features/study_content/presentation/screens/topic_detail_screen.dart';
+import 'package:frontend/l10n/app_localizations.dart';
 
 class WeakTopicsScreen extends ConsumerWidget {
   const WeakTopicsScreen({super.key});
@@ -17,7 +18,7 @@ class WeakTopicsScreen extends ConsumerWidget {
     final overviewAsync = ref.watch(weaknessOverviewProvider);
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Weak topics')),
+      appBar: AppBar(title: Text(AppLocalizations.of(context).weakTopics)),
       body: ResponsiveContent(
         maxWidth: 1000,
         padding: const EdgeInsets.fromLTRB(16, 20, 16, 24),
@@ -47,10 +48,11 @@ class _WeaknessContent extends StatelessWidget {
         .length;
 
     if (report.topics.isEmpty) {
-      return const _EmptyState(
-        title: 'No exam results yet',
-        message:
-            'Complete a practice exam to start identifying topics that need more work.',
+      return _EmptyState(
+        title: AppLocalizations.of(context).noExamResultsYet,
+        message: AppLocalizations.of(
+          context,
+        ).completeAPracticeExamToStartIdentifyingTopicsThatNeedMoreWork,
       );
     }
 
@@ -58,12 +60,14 @@ class _WeaknessContent extends StatelessWidget {
       padding: EdgeInsets.zero,
       children: [
         Text(
-          'Performance overview',
+          AppLocalizations.of(context).performanceOverview,
           style: Theme.of(context).textTheme.headlineSmall,
         ),
         const SizedBox(height: 8),
-        const Text(
-          'Results are grouped by the subtopic assigned to each exam question.',
+        Text(
+          AppLocalizations.of(
+            context,
+          ).resultsAreGroupedByTheSubtopicAssignedToEachExamQuestion,
         ),
         const SizedBox(height: 20),
         _SummaryGrid(
@@ -73,17 +77,18 @@ class _WeaknessContent extends StatelessWidget {
         ),
         if (weak.isEmpty && progressing.isEmpty) ...[
           const SizedBox(height: 28),
-          const _EmptyState(
-            title: 'No weak topics detected',
-            message:
-                'There is not enough evidence of a weak area yet. Complete more exams to keep the report useful.',
+          _EmptyState(
+            title: AppLocalizations.of(context).noWeakTopicsDetected,
+            message: AppLocalizations.of(
+              context,
+            ).thereIsNotEnoughEvidenceOfAWeakAreaYetCompleteMoreExamsToKeepTheReportUseful,
           ),
         ],
         if (weak.isNotEmpty) ...[
           const SizedBox(height: 28),
           _PerformanceSection(
-            title: 'Needs attention',
-            description: '50% accuracy or lower',
+            title: AppLocalizations.of(context).needsAttention,
+            description: AppLocalizations.of(context).lowAccuracy,
             performances: weak,
             overview: overview,
           ),
@@ -91,8 +96,8 @@ class _WeaknessContent extends StatelessWidget {
         if (progressing.isNotEmpty) ...[
           const SizedBox(height: 28),
           _PerformanceSection(
-            title: 'Still learning',
-            description: 'Between 50% and 80% accuracy',
+            title: AppLocalizations.of(context).stillLearning,
+            description: AppLocalizations.of(context).between50And80Accuracy,
             performances: progressing,
             overview: overview,
           ),
@@ -100,8 +105,10 @@ class _WeaknessContent extends StatelessWidget {
         if (insufficient.isNotEmpty) ...[
           const SizedBox(height: 28),
           _PerformanceSection(
-            title: 'Needs more data',
-            description: 'Fewer than 3 classified answers',
+            title: AppLocalizations.of(context).needsMoreData,
+            description: AppLocalizations.of(
+              context,
+            ).fewerThan3ClassifiedAnswers,
             performances: insufficient,
             overview: overview,
           ),
@@ -109,7 +116,9 @@ class _WeaknessContent extends StatelessWidget {
         if (report.unclassifiedAnswersCount > 0) ...[
           const SizedBox(height: 24),
           Text(
-            '${report.unclassifiedAnswersCount} ${report.unclassifiedAnswersCount == 1 ? 'answer was' : 'answers were'} not included because the question has no valid subtopic.',
+            AppLocalizations.of(
+              context,
+            ).unclassifiedAnswers(report.unclassifiedAnswersCount),
             style: Theme.of(context).textTheme.bodySmall,
           ),
         ],
@@ -153,7 +162,7 @@ class _SummaryGrid extends StatelessWidget {
               width: width,
               child: _SummaryCard(
                 icon: Icons.priority_high,
-                label: 'Need attention',
+                label: AppLocalizations.of(context).needAttention,
                 value: weakCount,
                 color: Theme.of(context).colorScheme.error,
               ),
@@ -162,7 +171,7 @@ class _SummaryGrid extends StatelessWidget {
               width: width,
               child: _SummaryCard(
                 icon: Icons.trending_up,
-                label: 'Still learning',
+                label: AppLocalizations.of(context).stillLearning,
                 value: progressingCount,
                 color: const Color(0xFF9A6700),
               ),
@@ -171,7 +180,7 @@ class _SummaryGrid extends StatelessWidget {
               width: width,
               child: _SummaryCard(
                 icon: Icons.check_circle_outline,
-                label: 'Mastered',
+                label: AppLocalizations.of(context).mastered,
                 value: masteredCount,
                 color: const Color(0xFF2F855A),
               ),
@@ -296,12 +305,15 @@ class _TopicPerformanceCard extends StatelessWidget {
             onTap: topic == null ? null : () => _openTopic(context, topic),
             leading: const Icon(Icons.account_tree_outlined),
             title: Text(
-              topic?.name ?? 'Unknown topic',
+              topic?.name ?? AppLocalizations.of(context).unknownTopic,
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
             ),
             subtitle: Text(
-              '${performance.correctAnswersCount}/${performance.totalAnswers} correct',
+              AppLocalizations.of(context).correctOutOfTotal(
+                performance.correctAnswersCount,
+                performance.totalAnswers,
+              ),
             ),
             trailing: _AccuracyBadge(performance: performance),
           ),
@@ -336,12 +348,15 @@ class _SubtopicRow extends StatelessWidget {
       dense: true,
       onTap: subtopic == null ? null : () => _openSubtopic(context, subtopic!),
       title: Text(
-        subtopic?.name ?? 'Unknown subtopic',
+        subtopic?.name ?? AppLocalizations.of(context).unknownSubtopic,
         maxLines: 1,
         overflow: TextOverflow.ellipsis,
       ),
       subtitle: Text(
-        '${performance.accuracyPercentage.round()}% - ${performance.totalAnswers} answers',
+        AppLocalizations.of(context).accuracyAndAnswers(
+          performance.accuracyPercentage.round(),
+          performance.totalAnswers,
+        ),
       ),
       trailing: const Icon(Icons.chevron_right),
     );
@@ -418,9 +433,11 @@ class _ErrorState extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const _EmptyState(
-      title: 'Could not load weak topics',
-      message: 'The saved exam results could not be evaluated.',
+    return _EmptyState(
+      title: AppLocalizations.of(context).couldNotLoadWeakTopics,
+      message: AppLocalizations.of(
+        context,
+      ).theSavedExamResultsCouldNotBeEvaluated,
     );
   }
 }

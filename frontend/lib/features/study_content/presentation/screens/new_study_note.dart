@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:frontend/core/widgets/app_button_styles.dart';
+import 'package:frontend/l10n/app_localizations.dart';
 
 class NewStudyNote extends StatefulWidget {
   const NewStudyNote({super.key, required this.onAddNote});
@@ -20,16 +21,18 @@ class _NewStudyNoteState extends State<NewStudyNote> {
       showDialog(
         context: context,
         builder: (ctx) => AlertDialog(
-          title: const Text('Invalid input'),
-          content: const Text(
-            'Please make sure a valid name and content were entered.',
+          title: Text(AppLocalizations.of(context).invalidInput),
+          content: Text(
+            AppLocalizations.of(
+              context,
+            ).pleaseMakeSureAValidNameAndContentWereEntered,
           ),
           actions: [
             TextButton(
               onPressed: () {
                 Navigator.pop(ctx);
               },
-              child: const Text('Okay'),
+              child: Text(AppLocalizations.of(context).okay),
             ),
           ],
         ),
@@ -64,13 +67,17 @@ class _NewStudyNoteState extends State<NewStudyNote> {
           TextField(
             controller: _nameController,
             maxLength: 80,
-            decoration: InputDecoration(label: Text('Title')),
+            decoration: InputDecoration(
+              label: Text(AppLocalizations.of(context).title),
+            ),
           ),
           TextField(
             controller: _markdownTextController,
             maxLength: 2000,
             maxLines: 8,
-            decoration: InputDecoration(label: Text('Content')),
+            decoration: InputDecoration(
+              label: Text(AppLocalizations.of(context).content),
+            ),
           ),
 
           SizedBox(height: 16),
@@ -79,10 +86,10 @@ class _NewStudyNoteState extends State<NewStudyNote> {
               FilledButton(
                 style: appPrimaryButtonStyle(context),
                 onPressed: _submitNewStudyNoteData,
-                child: Text('Save Note'),
+                child: Text(AppLocalizations.of(context).saveNote),
               ),
               TextButton(
-                child: Text('Cancel'),
+                child: Text(AppLocalizations.of(context).cancel),
                 onPressed: () {
                   Navigator.pop(context);
                 },

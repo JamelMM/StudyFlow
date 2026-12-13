@@ -7,6 +7,7 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:frontend/features/study_content/application/controllers/study_notes_controller.dart';
 import 'package:flutter_markdown/flutter_markdown.dart';
 import 'package:frontend/core/widgets/responsive_layout.dart';
+import 'package:frontend/l10n/app_localizations.dart';
 
 class NoteScreen extends ConsumerStatefulWidget {
   const NoteScreen({super.key, required this.note});
@@ -59,9 +60,9 @@ class _NoteScreenState extends ConsumerState<NoteScreen> {
     });
 
     ScaffoldMessenger.of(context).clearSnackBars();
-    ScaffoldMessenger.of(
-      context,
-    ).showSnackBar(appSuccessSnackBar('Note successfully updated'));
+    ScaffoldMessenger.of(context).showSnackBar(
+      appSuccessSnackBar(AppLocalizations.of(context).noteSuccessfullyUpdated),
+    );
   }
 
   @override
@@ -84,7 +85,7 @@ class _NoteScreenState extends ConsumerState<NoteScreen> {
           children: [
             Center(
               child: Text(
-                'Study Note',
+                AppLocalizations.of(context).studyNote,
                 style: GoogleFonts.inter(
                   fontSize: 20,
                   fontWeight: FontWeight.bold,

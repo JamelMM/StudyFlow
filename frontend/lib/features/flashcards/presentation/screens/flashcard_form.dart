@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:frontend/core/widgets/app_button_styles.dart';
 import 'package:frontend/features/flashcards/domain/models/flashcard.dart';
+import 'package:frontend/l10n/app_localizations.dart';
 
 class FlashcardForm extends StatefulWidget {
   const FlashcardForm({super.key, required this.onSubmit, this.flashcard});
@@ -37,12 +38,14 @@ class _FlashcardFormState extends State<FlashcardForm> {
       await showDialog<void>(
         context: context,
         builder: (context) => AlertDialog(
-          title: const Text('Invalid input'),
-          content: const Text('Enter both the front and back of the card.'),
+          title: Text(AppLocalizations.of(context).invalidInput),
+          content: Text(
+            AppLocalizations.of(context).enterBothTheFrontAndBackOfTheCard,
+          ),
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(context),
-              child: const Text('Okay'),
+              child: Text(AppLocalizations.of(context).okay),
             ),
           ],
         ),
@@ -87,7 +90,9 @@ class _FlashcardFormState extends State<FlashcardForm> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Text(
-            widget.flashcard == null ? 'New flashcard' : 'Edit flashcard',
+            widget.flashcard == null
+                ? AppLocalizations.of(context).newFlashcard
+                : AppLocalizations.of(context).editFlashcard,
             style: Theme.of(context).textTheme.titleLarge,
           ),
           const SizedBox(height: 20),
@@ -98,8 +103,8 @@ class _FlashcardFormState extends State<FlashcardForm> {
             maxLines: 6,
             maxLength: 1000,
             textInputAction: TextInputAction.next,
-            decoration: const InputDecoration(
-              labelText: 'Front',
+            decoration: InputDecoration(
+              labelText: AppLocalizations.of(context).front,
               alignLabelWithHint: true,
             ),
           ),
@@ -110,8 +115,8 @@ class _FlashcardFormState extends State<FlashcardForm> {
             minLines: 4,
             maxLines: 8,
             maxLength: 2000,
-            decoration: const InputDecoration(
-              labelText: 'Back',
+            decoration: InputDecoration(
+              labelText: AppLocalizations.of(context).back,
               alignLabelWithHint: true,
             ),
           ),
@@ -121,13 +126,17 @@ class _FlashcardFormState extends State<FlashcardForm> {
             children: [
               TextButton(
                 onPressed: _isSaving ? null : () => Navigator.pop(context),
-                child: const Text('Cancel'),
+                child: Text(AppLocalizations.of(context).cancel),
               ),
               const SizedBox(width: 8),
               FilledButton(
                 style: appPrimaryButtonStyle(context),
                 onPressed: _isSaving ? null : _submit,
-                child: Text(_isSaving ? 'Saving...' : 'Save'),
+                child: Text(
+                  _isSaving
+                      ? AppLocalizations.of(context).saving
+                      : AppLocalizations.of(context).save,
+                ),
               ),
             ],
           ),

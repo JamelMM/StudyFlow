@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:frontend/features/seed_import/application/seed_input_issue.dart';
 import 'package:frontend/features/seed_import/application/study_seed.dart';
 
 class StudySeedParser {
@@ -9,7 +10,7 @@ class StudySeedParser {
     final decodedJson = jsonDecode(jsonText);
 
     if (decodedJson is! Map<String, dynamic>) {
-      throw const FormatException('Seed JSON must be an object.');
+      throw const SeedInputIssue(SeedInputProblem.notJsonObject);
     }
 
     return _parseStudySeed(decodedJson);
@@ -29,12 +30,12 @@ class StudySeedParser {
     }
 
     if (value is! List) {
-      throw const FormatException('subjects must be a list.');
+      throw const SeedInputIssue(SeedInputProblem.subjectsNotList);
     }
 
     return value.map((item) {
       if (item is! Map<String, dynamic>) {
-        throw const FormatException('Each subject must be an object.');
+        throw const SeedInputIssue(SeedInputProblem.subjectNotObject);
       }
 
       return SeedSubject(
@@ -50,12 +51,12 @@ class StudySeedParser {
     }
 
     if (value is! List) {
-      throw const FormatException('examSections must be a list.');
+      throw const SeedInputIssue(SeedInputProblem.sectionsNotList);
     }
 
     return value.map((item) {
       if (item is! Map<String, dynamic>) {
-        throw const FormatException('Each exam section must be an object.');
+        throw const SeedInputIssue(SeedInputProblem.sectionNotObject);
       }
 
       return SeedExamSection(
@@ -72,12 +73,12 @@ class StudySeedParser {
     }
 
     if (value is! List) {
-      throw const FormatException('practiceExams must be a list.');
+      throw const SeedInputIssue(SeedInputProblem.examsNotList);
     }
 
     return value.map((item) {
       if (item is! Map<String, dynamic>) {
-        throw const FormatException('Each practice exam must be an object.');
+        throw const SeedInputIssue(SeedInputProblem.examNotObject);
       }
 
       return SeedPracticeExam(
@@ -91,14 +92,12 @@ class StudySeedParser {
 
   List<SeedPracticeExamQuestion> _parsePracticeExamQuestions(Object? value) {
     if (value is! List) {
-      throw const FormatException('Practice exam questions must be a list.');
+      throw const SeedInputIssue(SeedInputProblem.examQuestionsNotList);
     }
 
     return value.map((item) {
       if (item is! Map<String, dynamic>) {
-        throw const FormatException(
-          'Each practice exam question must be an object.',
-        );
+        throw const SeedInputIssue(SeedInputProblem.examQuestionNotObject);
       }
 
       return SeedPracticeExamQuestion(
@@ -116,7 +115,7 @@ class StudySeedParser {
     }
 
     if (value is! Map<String, dynamic>) {
-      throw const FormatException('Practice exam subtopic must be an object.');
+      throw const SeedInputIssue(SeedInputProblem.examSubtopicNotObject);
     }
 
     return SeedSubtopicReference(
@@ -132,12 +131,12 @@ class StudySeedParser {
     }
 
     if (value is! List) {
-      throw const FormatException('tips must be a list.');
+      throw const SeedInputIssue(SeedInputProblem.tipsNotList);
     }
 
     return value.map((item) {
       if (item is! Map<String, dynamic>) {
-        throw const FormatException('Each exam tip must be an object.');
+        throw const SeedInputIssue(SeedInputProblem.tipNotObject);
       }
 
       return SeedExamTip(
@@ -149,12 +148,12 @@ class StudySeedParser {
 
   List<SeedTopic> _parseTopics(Object? value) {
     if (value is! List) {
-      throw const FormatException('topics must be a list.');
+      throw const SeedInputIssue(SeedInputProblem.topicsNotList);
     }
 
     return value.map((item) {
       if (item is! Map<String, dynamic>) {
-        throw const FormatException('Each topic must be an object.');
+        throw const SeedInputIssue(SeedInputProblem.topicNotObject);
       }
 
       return SeedTopic(
@@ -179,12 +178,12 @@ class StudySeedParser {
     }
 
     if (value is! List) {
-      throw const FormatException('subtopics must be a list.');
+      throw const SeedInputIssue(SeedInputProblem.subtopicsNotList);
     }
 
     return value.map((item) {
       if (item is! Map<String, dynamic>) {
-        throw const FormatException('Each subtopic must be an object.');
+        throw const SeedInputIssue(SeedInputProblem.subtopicNotObject);
       }
 
       return SeedSubtopic(
@@ -201,12 +200,12 @@ class StudySeedParser {
     }
 
     if (value is! List) {
-      throw const FormatException('flashcards must be a list.');
+      throw const SeedInputIssue(SeedInputProblem.flashcardsNotList);
     }
 
     return value.map((item) {
       if (item is! Map<String, dynamic>) {
-        throw const FormatException('Each flashcard must be an object.');
+        throw const SeedInputIssue(SeedInputProblem.flashcardNotObject);
       }
 
       return SeedFlashcard(
@@ -222,12 +221,12 @@ class StudySeedParser {
     }
 
     if (value is! List) {
-      throw const FormatException('studyNotes must be a list.');
+      throw const SeedInputIssue(SeedInputProblem.notesNotList);
     }
 
     return value.map((item) {
       if (item is! Map<String, dynamic>) {
-        throw const FormatException('Each study note must be an object.');
+        throw const SeedInputIssue(SeedInputProblem.noteNotObject);
       }
 
       return SeedStudyNote(
@@ -243,7 +242,7 @@ class StudySeedParser {
     }
 
     if (value is! Map<String, dynamic>) {
-      throw const FormatException('quiz must be an object.');
+      throw const SeedInputIssue(SeedInputProblem.quizNotObject);
     }
 
     return SeedQuiz(
@@ -254,12 +253,12 @@ class StudySeedParser {
 
   List<SeedQuestion> _parseQuestions(Object? value) {
     if (value is! List) {
-      throw const FormatException('questions must be a list.');
+      throw const SeedInputIssue(SeedInputProblem.questionsNotList);
     }
 
     return value.map((item) {
       if (item is! Map<String, dynamic>) {
-        throw const FormatException('Each question must be an object.');
+        throw const SeedInputIssue(SeedInputProblem.questionNotObject);
       }
 
       return SeedQuestion(
@@ -273,12 +272,12 @@ class StudySeedParser {
 
   List<SeedAnswerOption> _parseAnswerOptions(Object? value) {
     if (value is! List) {
-      throw const FormatException('answerOptions must be a list.');
+      throw const SeedInputIssue(SeedInputProblem.answersNotList);
     }
 
     return value.map((item) {
       if (item is! Map<String, dynamic>) {
-        throw const FormatException('Each answer option must be an object.');
+        throw const SeedInputIssue(SeedInputProblem.answerNotObject);
       }
 
       return SeedAnswerOption(

@@ -10,6 +10,7 @@ import 'package:frontend/core/widgets/app_snack_bar.dart';
 import 'package:frontend/core/widgets/empty_state_message.dart';
 import 'package:frontend/core/widgets/responsive_layout.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:frontend/l10n/app_localizations.dart';
 
 class ExamTipsScreen extends ConsumerStatefulWidget {
   const ExamTipsScreen({
@@ -63,11 +64,15 @@ class _ExamTipsScreenState extends ConsumerState<ExamTipsScreen> {
         return false;
       }
 
-      _showSnackBar(appSuccessSnackBar('Tip successfully updated'));
+      _showSnackBar(
+        appSuccessSnackBar(AppLocalizations.of(context).tipSuccessfullyUpdated),
+      );
       return true;
     } catch (_) {
       if (mounted) {
-        _showSnackBar(appErrorSnackBar('Could not update tip.'));
+        _showSnackBar(
+          appErrorSnackBar(AppLocalizations.of(context).couldNotUpdateTip),
+        );
       }
       return false;
     }
@@ -77,16 +82,18 @@ class _ExamTipsScreenState extends ConsumerState<ExamTipsScreen> {
     final shouldDelete = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Delete tip?'),
-        content: Text('Do you want to delete "${examTip.name}"?'),
+        title: Text(AppLocalizations.of(context).deleteTip),
+        content: Text(
+          AppLocalizations.of(context).deleteNamedItem(examTip.name),
+        ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context, false),
-            child: const Text('Cancel'),
+            child: Text(AppLocalizations.of(context).cancel),
           ),
           TextButton(
             onPressed: () => Navigator.pop(context, true),
-            child: const Text('Delete'),
+            child: Text(AppLocalizations.of(context).delete),
           ),
         ],
       ),
@@ -102,11 +109,15 @@ class _ExamTipsScreenState extends ConsumerState<ExamTipsScreen> {
           .removeExamTip(examTip.id);
 
       if (mounted) {
-        _showSnackBar(appDeleteSnackBar('Tip deleted'));
+        _showSnackBar(
+          appDeleteSnackBar(AppLocalizations.of(context).tipDeleted),
+        );
       }
     } catch (_) {
       if (mounted) {
-        _showSnackBar(appErrorSnackBar('Could not delete tip.'));
+        _showSnackBar(
+          appErrorSnackBar(AppLocalizations.of(context).couldNotDeleteTip),
+        );
       }
     }
   }
@@ -126,14 +137,16 @@ class _ExamTipsScreenState extends ConsumerState<ExamTipsScreen> {
     final mainContent = examTipsAsync.when(
       loading: () => const Center(child: CircularProgressIndicator()),
       error: (error, stackTrace) =>
-          const Center(child: Text('Could not load tips.')),
+          Center(child: Text(AppLocalizations.of(context).couldNotLoadTips)),
       data: (examTips) {
         if (examTips.isEmpty) {
           return EmptyStateMessage(
             icon: Icons.lightbulb_outline,
-            title: 'No tips yet.',
-            message: 'Add advice and recommendations for this exam.',
-            buttonText: 'Add tip',
+            title: AppLocalizations.of(context).noTipsYet,
+            message: AppLocalizations.of(
+              context,
+            ).addAdviceAndRecommendationsForThisExam,
+            buttonText: AppLocalizations.of(context).addTip,
             onPressed: widget.onAddTipPressed,
           );
         }
@@ -182,11 +195,16 @@ class _ExamTipsScreenState extends ConsumerState<ExamTipsScreen> {
                                 _confirmRemoveExamTip(examTip);
                               }
                             },
-                            itemBuilder: (context) => const [
-                              PopupMenuItem(value: 'edit', child: Text('Edit')),
+                            itemBuilder: (context) => [
+                              PopupMenuItem(
+                                value: 'edit',
+                                child: Text(AppLocalizations.of(context).edit),
+                              ),
                               PopupMenuItem(
                                 value: 'delete',
-                                child: Text('Delete'),
+                                child: Text(
+                                  AppLocalizations.of(context).delete,
+                                ),
                               ),
                             ],
                           ),
@@ -209,7 +227,7 @@ class _ExamTipsScreenState extends ConsumerState<ExamTipsScreen> {
         children: [
           Center(
             child: Text(
-              'Tips & recommendations',
+              AppLocalizations.of(context).tipsRecommendations,
               style: GoogleFonts.inter(
                 fontSize: 20,
                 fontWeight: FontWeight.bold,

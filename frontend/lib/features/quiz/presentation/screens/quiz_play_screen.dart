@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:frontend/features/quiz/application/use_cases/quiz_play_data.dart';
@@ -9,6 +11,10 @@ import 'package:flutter_markdown/flutter_markdown.dart';
 import 'package:frontend/core/widgets/responsive_layout.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:frontend/core/widgets/question_explanation_card.dart';
+import 'package:frontend/core/widgets/answer_option_markdown.dart';
+import 'package:frontend/features/study_content/presentation/widgets/recommended_study_notes.dart';
+import 'package:frontend/features/study_content/application/providers/pending_study_review_provider.dart';
+import 'package:frontend/l10n/app_localizations.dart';
 
 class QuizPlayScreen extends ConsumerStatefulWidget {
   const QuizPlayScreen({
@@ -33,6 +39,7 @@ class _QuizPlayScreenState extends ConsumerState<QuizPlayScreen> {
 
   void _selectAnswer({
     required String questionId,
+    required String subtopicId,
     required AnswerOption answerOption,
   }) {
     if (_selectedAnswerOptionIdsByQuestionId.containsKey(questionId)) {
@@ -46,6 +53,14 @@ class _QuizPlayScreenState extends ConsumerState<QuizPlayScreen> {
         _correctAnswersCount++;
       }
     });
+
+    if (!answerOption.isCorrect) {
+      unawaited(
+        ref.read(pendingStudyReviewProvider.notifier).addMissedSubtopics([
+          subtopicId,
+        ]),
+      );
+    }
   }
 
   void _goToPreviousQuestion() {
@@ -89,8 +104,9 @@ class _QuizPlayScreenState extends ConsumerState<QuizPlayScreen> {
 
     final mainContent = quizPlayDataAsync.when(
       loading: () => const Center(child: CircularProgressIndicator()),
-      error: (error, stackTrace) =>
-          const Center(child: Text('Could not load quiz data.')),
+      error: (error, stackTrace) => Center(
+        child: Text(AppLocalizations.of(context).couldNotLoadQuizData),
+      ),
       data: (quizPlayData) {
         final filteredQuizPlayData = QuizPlayData(
           questions: quizPlayData.questions
@@ -103,7 +119,11 @@ class _QuizPlayScreenState extends ConsumerState<QuizPlayScreen> {
         );
 
         if (filteredQuizPlayData.questions.isEmpty) {
-          return const Center(child: Text('No questions found for this quiz.'));
+          return Center(
+            child: Text(
+              AppLocalizations.of(context).noQuestionsFoundForThisQuiz,
+            ),
+          );
         }
 
         final currentQuestion =
@@ -117,6 +137,9 @@ class _QuizPlayScreenState extends ConsumerState<QuizPlayScreen> {
             filteredQuizPlayData.answerOptionsByQuestionId[currentQuestion
                 .id] ??
             [];
+        final hasMissedQuestion = currentAnswerOptions.any(
+          (answer) => answer.id == selectedAnswerOptionId && !answer.isCorrect,
+        );
 
         return LayoutBuilder(
           builder: (context, constraints) {
@@ -184,19 +207,15 @@ class _QuizPlayScreenState extends ConsumerState<QuizPlayScreen> {
                           : Icons.radio_button_unchecked,
                       color: answerIconColor,
                     ),
-                    title: MarkdownBody(
-                      data: answerOption.markdownText,
-                      styleSheet: MarkdownStyleSheet(
-                        p: TextStyle(
-                          color: answerTextColor,
-                          fontSize: 16,
-                          fontWeight: FontWeight.w500,
-                        ),
-                      ),
+                    title: AnswerOptionMarkdown(
+                      text: answerOption.markdownText,
+                      textColor: answerTextColor,
+                      hasFeedback: hasFeedbackColor,
                     ),
                     onTap: () {
                       _selectAnswer(
                         questionId: currentQuestion.id,
+                        subtopicId: currentQuestion.subtopicId,
                         answerOption: answerOption,
                       );
                     },
@@ -217,8 +236,8 @@ class _QuizPlayScreenState extends ConsumerState<QuizPlayScreen> {
               child: Text(
                 _currentQuestionIndex ==
                         filteredQuizPlayData.questions.length - 1
-                    ? 'Finish quiz'
-                    : 'Next question',
+                    ? AppLocalizations.of(context).finishQuiz
+                    : AppLocalizations.of(context).nextQuestion,
               ),
             );
             final hasExplanation =
@@ -232,6 +251,10 @@ class _QuizPlayScreenState extends ConsumerState<QuizPlayScreen> {
                   ),
                   const SizedBox(height: 12),
                 ],
+                if (hasMissedQuestion)
+                  ReviewStudyNotesButton(
+                    subtopicId: currentQuestion.subtopicId,
+                  ),
               ],
             );
             final navigationButtons = SafeArea(
@@ -239,7 +262,7 @@ class _QuizPlayScreenState extends ConsumerState<QuizPlayScreen> {
               left: false,
               right: false,
               child: Padding(
-                padding: const EdgeInsets.only(bottom: 16),
+                padding: const EdgeInsets.only(top: 24, bottom: 16),
                 child: Row(
                   children: [
                     Expanded(
@@ -248,7 +271,7 @@ class _QuizPlayScreenState extends ConsumerState<QuizPlayScreen> {
                             ? null
                             : _goToPreviousQuestion,
                         icon: const Icon(Icons.arrow_back),
-                        label: const Text('Previous'),
+                        label: Text(AppLocalizations.of(context).previous),
                       ),
                     ),
                     const SizedBox(width: 12),
@@ -268,7 +291,10 @@ class _QuizPlayScreenState extends ConsumerState<QuizPlayScreen> {
                         crossAxisAlignment: CrossAxisAlignment.stretch,
                         children: [
                           Text(
-                            'Question ${_currentQuestionIndex + 1} of ${filteredQuizPlayData.questions.length}',
+                            AppLocalizations.of(context).questionPosition(
+                              _currentQuestionIndex + 1,
+                              filteredQuizPlayData.questions.length,
+                            ),
                             textAlign: TextAlign.center,
                           ),
                           const SizedBox(height: 16),
@@ -284,8 +310,10 @@ class _QuizPlayScreenState extends ConsumerState<QuizPlayScreen> {
                         mainAxisAlignment: MainAxisAlignment.end,
                         crossAxisAlignment: CrossAxisAlignment.stretch,
                         children: [
-                          const SizedBox(height: 12),
-                          explanationSection,
+                          if (hasAnswered) ...[
+                            const SizedBox(height: 12),
+                            explanationSection,
+                          ],
                           navigationButtons,
                         ],
                       ),
@@ -302,7 +330,10 @@ class _QuizPlayScreenState extends ConsumerState<QuizPlayScreen> {
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
                     Text(
-                      'Question ${_currentQuestionIndex + 1} of ${filteredQuizPlayData.questions.length}',
+                      AppLocalizations.of(context).questionPosition(
+                        _currentQuestionIndex + 1,
+                        filteredQuizPlayData.questions.length,
+                      ),
                       textAlign: TextAlign.center,
                     ),
                     const SizedBox(height: 16),

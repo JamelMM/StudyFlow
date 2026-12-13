@@ -1,3 +1,4 @@
+import 'package:frontend/features/seed_import/application/seed_input_issue.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:frontend/features/seed_import/application/study_seed_parser.dart';
 import 'package:frontend/features/seed_import/application/study_seed_validation.dart';
@@ -34,10 +35,9 @@ void main() {
       _seedJson(explanationProperty: '"explanationMarkdown": "   ",'),
     );
 
-    expect(
-      validation.validate(seed),
-      'Question explanation cannot be empty in quiz "Basics Quiz".',
-    );
+    final issue = validation.validate(seed)!;
+    expect(issue.problem, SeedInputProblem.emptyQuizExplanation);
+    expect(issue.name, 'Basics Quiz');
   });
 }
 

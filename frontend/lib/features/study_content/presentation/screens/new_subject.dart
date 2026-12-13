@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:frontend/core/widgets/app_button_styles.dart';
+import 'package:frontend/l10n/app_localizations.dart';
 
 class NewSubject extends StatefulWidget {
   const NewSubject({super.key, required this.onAddSubject});
@@ -18,14 +19,16 @@ class _NewSubjectState extends State<NewSubject> {
       showDialog(
         context: context,
         builder: (ctx) => AlertDialog(
-          title: const Text('Invalid input'),
-          content: const Text('Please make sure a valid name was entered.'),
+          title: Text(AppLocalizations.of(context).invalidInput),
+          content: Text(
+            AppLocalizations.of(context).pleaseMakeSureAValidNameWasEntered,
+          ),
           actions: [
             TextButton(
               onPressed: () {
                 Navigator.pop(ctx);
               },
-              child: const Text('Okay'),
+              child: Text(AppLocalizations.of(context).okay),
             ),
           ],
         ),
@@ -52,7 +55,9 @@ class _NewSubjectState extends State<NewSubject> {
           TextField(
             controller: _nameController,
             maxLength: 50,
-            decoration: InputDecoration(label: Text('Title')),
+            decoration: InputDecoration(
+              labelText: AppLocalizations.of(context).subjectName,
+            ),
           ),
           SizedBox(height: 16),
           Row(
@@ -60,10 +65,10 @@ class _NewSubjectState extends State<NewSubject> {
               FilledButton(
                 style: appPrimaryButtonStyle(context),
                 onPressed: _submitSubjectData,
-                child: Text('Save Subject'),
+                child: Text(AppLocalizations.of(context).saveSubject),
               ),
               TextButton(
-                child: Text('Cancel'),
+                child: Text(AppLocalizations.of(context).cancel),
                 onPressed: () {
                   Navigator.pop(context);
                 },

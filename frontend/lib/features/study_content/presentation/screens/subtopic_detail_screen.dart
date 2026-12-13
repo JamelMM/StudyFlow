@@ -5,6 +5,7 @@ import 'package:frontend/features/study_content/domain/models/subtopic.dart';
 import 'package:frontend/features/study_content/presentation/screens/new_study_note.dart';
 import 'package:frontend/features/study_content/presentation/screens/study_notes_screen.dart';
 import 'package:frontend/core/widgets/app_snack_bar.dart';
+import 'package:frontend/l10n/app_localizations.dart';
 
 class SubtopicDetailScreen extends ConsumerStatefulWidget {
   const SubtopicDetailScreen({super.key, required this.subtopic});
@@ -28,7 +29,11 @@ class _SubtopicDetailScreenState extends ConsumerState<SubtopicDetailScreen> {
 
     ScaffoldMessenger.of(context)
       ..clearSnackBars()
-      ..showSnackBar(appSuccessSnackBar('Note successfully created'));
+      ..showSnackBar(
+        appSuccessSnackBar(
+          AppLocalizations.of(context).noteSuccessfullyCreated,
+        ),
+      );
   }
 
   void _openAddStudyNoteOverlay() {
@@ -48,7 +53,7 @@ class _SubtopicDetailScreenState extends ConsumerState<SubtopicDetailScreen> {
         title: Text(widget.subtopic.name),
         actions: [
           IconButton(
-            tooltip: 'Add note',
+            tooltip: AppLocalizations.of(context).addNote,
             onPressed: _openAddStudyNoteOverlay,
             icon: const Icon(Icons.add),
           ),

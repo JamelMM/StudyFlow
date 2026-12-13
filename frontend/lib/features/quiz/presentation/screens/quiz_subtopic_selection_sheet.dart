@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:frontend/features/study_content/domain/models/subtopic.dart';
 import 'package:frontend/core/widgets/app_button_styles.dart';
+import 'package:frontend/l10n/app_localizations.dart';
 
 class QuizSubtopicSelectionSheet extends StatefulWidget {
   const QuizSubtopicSelectionSheet({super.key, required this.subtopics});
@@ -32,12 +33,14 @@ class _QuizSubtopicSelectionSheetState
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Text(
-              'Choose subtopics',
+              AppLocalizations.of(context).chooseSubtopics,
               style: Theme.of(context).textTheme.titleLarge,
             ),
             const SizedBox(height: 4),
             Text(
-              'Select one for focused practice or several for a mixed quiz.',
+              AppLocalizations.of(
+                context,
+              ).selectOneForFocusedPracticeOrSeveralForAMixedQuiz,
               style: Theme.of(context).textTheme.bodyMedium,
             ),
             const SizedBox(height: 12),
@@ -65,13 +68,15 @@ class _QuizSubtopicSelectionSheetState
               ),
             ),
             const SizedBox(height: 12),
-            Row(
+            Wrap(
+              alignment: WrapAlignment.end,
+              spacing: 8,
+              runSpacing: 4,
               children: [
                 TextButton(
                   onPressed: () => Navigator.pop(context),
-                  child: const Text('Cancel'),
+                  child: Text(AppLocalizations.of(context).cancel),
                 ),
-                const Spacer(),
                 TextButton(
                   onPressed: () {
                     setState(() {
@@ -88,17 +93,16 @@ class _QuizSubtopicSelectionSheetState
                   },
                   child: Text(
                     _selectedIds.length == widget.subtopics.length
-                        ? 'Clear all'
-                        : 'Select all',
+                        ? AppLocalizations.of(context).clearAll
+                        : AppLocalizations.of(context).selectAll,
                   ),
                 ),
-                const SizedBox(width: 8),
                 FilledButton(
                   style: appPrimaryButtonStyle(context),
                   onPressed: _selectedIds.isEmpty
                       ? null
                       : () => Navigator.pop(context, Set.of(_selectedIds)),
-                  child: const Text('Start quiz'),
+                  child: Text(AppLocalizations.of(context).startQuiz),
                 ),
               ],
             ),

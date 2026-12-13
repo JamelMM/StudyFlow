@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:frontend/features/study_content/domain/models/study_note.dart';
+import 'package:frontend/l10n/app_localizations.dart';
 
 class StudyNoteListItem extends StatelessWidget {
   const StudyNoteListItem({
@@ -37,9 +38,15 @@ class StudyNoteListItem extends StatelessWidget {
                     onDelete();
                   }
                 },
-                itemBuilder: (context) => const [
-                  PopupMenuItem(value: 'edit', child: Text('Edit')),
-                  PopupMenuItem(value: 'delete', child: Text('Delete')),
+                itemBuilder: (context) => [
+                  PopupMenuItem(
+                    value: 'edit',
+                    child: Text(AppLocalizations.of(context).edit),
+                  ),
+                  PopupMenuItem(
+                    value: 'delete',
+                    child: Text(AppLocalizations.of(context).delete),
+                  ),
                 ],
               ),
             ],

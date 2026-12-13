@@ -1,13 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:frontend/features/exam/domain/models/exam_tip.dart';
 import 'package:frontend/core/widgets/app_button_styles.dart';
+import 'package:frontend/l10n/app_localizations.dart';
 
 class ExamTipForm extends StatefulWidget {
-  const ExamTipForm({
-    super.key,
-    this.examTip,
-    required this.onSubmit,
-  });
+  const ExamTipForm({super.key, this.examTip, required this.onSubmit});
 
   final ExamTip? examTip;
   final Future<bool> Function(String name, String markdownText) onSubmit;
@@ -79,7 +76,9 @@ class _ExamTipFormState extends State<ExamTipForm> {
             autofocus: true,
             enabled: !_isSaving,
             maxLength: 80,
-            decoration: const InputDecoration(labelText: 'Title'),
+            decoration: InputDecoration(
+              labelText: AppLocalizations.of(context).title,
+            ),
           ),
           TextField(
             controller: _markdownTextController,
@@ -87,8 +86,8 @@ class _ExamTipFormState extends State<ExamTipForm> {
             maxLength: 4000,
             minLines: 6,
             maxLines: 12,
-            decoration: const InputDecoration(
-              labelText: 'Content (Markdown)',
+            decoration: InputDecoration(
+              labelText: AppLocalizations.of(context).contentMarkdown,
               alignLabelWithHint: true,
               border: OutlineInputBorder(),
             ),
@@ -104,11 +103,15 @@ class _ExamTipFormState extends State<ExamTipForm> {
                         dimension: 18,
                         child: CircularProgressIndicator(strokeWidth: 2),
                       )
-                    : Text(isEditing ? 'Save' : 'Save tip'),
+                    : Text(
+                        isEditing
+                            ? AppLocalizations.of(context).save
+                            : AppLocalizations.of(context).saveTip,
+                      ),
               ),
               TextButton(
                 onPressed: _isSaving ? null : () => Navigator.pop(context),
-                child: const Text('Cancel'),
+                child: Text(AppLocalizations.of(context).cancel),
               ),
             ],
           ),

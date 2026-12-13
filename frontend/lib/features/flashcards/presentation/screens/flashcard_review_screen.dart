@@ -8,6 +8,7 @@ import 'package:frontend/features/flashcards/application/providers/all_flashcard
 import 'package:frontend/features/flashcards/application/providers/flashcard_review_queue_provider.dart';
 import 'package:frontend/features/flashcards/domain/models/flashcard.dart';
 import 'package:frontend/features/flashcards/presentation/screens/flashcard_study_screen.dart';
+import 'package:frontend/l10n/app_localizations.dart';
 
 class FlashcardReviewScreen extends ConsumerWidget {
   const FlashcardReviewScreen({super.key});
@@ -22,7 +23,7 @@ class FlashcardReviewScreen extends ConsumerWidget {
       MaterialPageRoute(
         builder: (context) => FlashcardStudyScreen(
           flashcards: List.unmodifiable(flashcards),
-          subtopicName: 'Review queue',
+          subtopicName: AppLocalizations.of(context).reviewQueue,
           initialIndex: initialIndex,
         ),
       ),
@@ -39,24 +40,26 @@ class FlashcardReviewScreen extends ConsumerWidget {
     final reviewQueue = ref.watch(flashcardReviewQueueProvider);
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Flashcard review')),
+      appBar: AppBar(title: Text(AppLocalizations.of(context).flashcardReview)),
       body: SafeArea(
         child: reviewQueue.when(
           loading: () => const Center(child: CircularProgressIndicator()),
           error: (error, stackTrace) => EmptyStateMessage(
             icon: Icons.error_outline,
-            title: 'Could not load your review queue.',
-            message: 'Try loading the flashcards again.',
-            buttonText: 'Retry',
+            title: AppLocalizations.of(context).couldNotLoadYourReviewQueue,
+            message: AppLocalizations.of(context).tryLoadingTheFlashcardsAgain,
+            buttonText: AppLocalizations.of(context).retry,
             onPressed: () => _retry(ref),
           ),
           data: (flashcards) {
             if (flashcards.isEmpty) {
               return EmptyStateMessage(
                 icon: Icons.task_alt,
-                title: 'You are up to date.',
-                message: 'There are no flashcards ready for review.',
-                buttonText: 'Back',
+                title: AppLocalizations.of(context).youAreUpToDate,
+                message: AppLocalizations.of(
+                  context,
+                ).thereAreNoFlashcardsReadyForReview,
+                buttonText: AppLocalizations.of(context).back,
                 onPressed: () => Navigator.pop(context),
               );
             }
@@ -80,12 +83,16 @@ class FlashcardReviewScreen extends ConsumerWidget {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              '${flashcards.length} ${flashcards.length == 1 ? 'card' : 'cards'} ready',
+                              AppLocalizations.of(
+                                context,
+                              ).cardsReady(flashcards.length),
                               style: Theme.of(context).textTheme.headlineSmall,
                             ),
                             const SizedBox(height: 4),
                             Text(
-                              'Scheduled reviews come first, followed by new cards.',
+                              AppLocalizations.of(
+                                context,
+                              ).scheduledReviewsComeFirstFollowedByNewCards,
                               style: Theme.of(context).textTheme.bodyMedium,
                             ),
                           ],
@@ -97,11 +104,11 @@ class FlashcardReviewScreen extends ConsumerWidget {
                   FilledButton.icon(
                     onPressed: () => _startReview(context, flashcards),
                     icon: const Icon(Icons.play_arrow),
-                    label: const Text('Start review'),
+                    label: Text(AppLocalizations.of(context).startReview),
                   ),
                   const SizedBox(height: 24),
                   Text(
-                    'In this session',
+                    AppLocalizations.of(context).inThisSession,
                     style: Theme.of(context).textTheme.titleMedium,
                   ),
                   const SizedBox(height: 8),

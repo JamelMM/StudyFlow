@@ -10,13 +10,13 @@ import 'package:frontend/core/widgets/app_snack_bar.dart';
 import 'package:frontend/core/widgets/empty_state_message.dart';
 import 'package:frontend/core/widgets/responsive_layout.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:frontend/l10n/app_localizations.dart';
 
 class ExamSectionsScreen extends ConsumerStatefulWidget {
   const ExamSectionsScreen({super.key});
 
   @override
-  ConsumerState<ExamSectionsScreen> createState() =>
-      _ExamSectionsScreenState();
+  ConsumerState<ExamSectionsScreen> createState() => _ExamSectionsScreenState();
 }
 
 class _ExamSectionsScreenState extends ConsumerState<ExamSectionsScreen> {
@@ -26,9 +26,7 @@ class _ExamSectionsScreenState extends ConsumerState<ExamSectionsScreen> {
       isScrollControlled: true,
       useSafeArea: true,
       constraints: BoxConstraints(maxWidth: MediaQuery.sizeOf(context).width),
-      builder: (context) => NewExamSection(
-        onAddExamSection: _addExamSection,
-      ),
+      builder: (context) => NewExamSection(onAddExamSection: _addExamSection),
     );
   }
 
@@ -55,14 +53,22 @@ class _ExamSectionsScreenState extends ConsumerState<ExamSectionsScreen> {
         return false;
       }
 
-      _showSnackBar(appSuccessSnackBar('Exam section successfully created'));
+      _showSnackBar(
+        appSuccessSnackBar(
+          AppLocalizations.of(context).examSectionSuccessfullyCreated,
+        ),
+      );
       return true;
     } catch (_) {
       if (!mounted) {
         return false;
       }
 
-      _showSnackBar(appErrorSnackBar('Could not create exam section.'));
+      _showSnackBar(
+        appErrorSnackBar(
+          AppLocalizations.of(context).couldNotCreateExamSection,
+        ),
+      );
       return false;
     }
   }
@@ -80,14 +86,22 @@ class _ExamSectionsScreenState extends ConsumerState<ExamSectionsScreen> {
         return false;
       }
 
-      _showSnackBar(appSuccessSnackBar('Exam section successfully updated'));
+      _showSnackBar(
+        appSuccessSnackBar(
+          AppLocalizations.of(context).examSectionSuccessfullyUpdated,
+        ),
+      );
       return true;
     } catch (_) {
       if (!mounted) {
         return false;
       }
 
-      _showSnackBar(appErrorSnackBar('Could not update exam section.'));
+      _showSnackBar(
+        appErrorSnackBar(
+          AppLocalizations.of(context).couldNotUpdateExamSection,
+        ),
+      );
       return false;
     }
   }
@@ -102,13 +116,19 @@ class _ExamSectionsScreenState extends ConsumerState<ExamSectionsScreen> {
         return;
       }
 
-      _showSnackBar(appDeleteSnackBar('Exam section deleted'));
+      _showSnackBar(
+        appDeleteSnackBar(AppLocalizations.of(context).examSectionDeleted),
+      );
     } catch (_) {
       if (!mounted) {
         return;
       }
 
-      _showSnackBar(appErrorSnackBar('Could not delete exam section.'));
+      _showSnackBar(
+        appErrorSnackBar(
+          AppLocalizations.of(context).couldNotDeleteExamSection,
+        ),
+      );
     }
   }
 
@@ -117,19 +137,20 @@ class _ExamSectionsScreenState extends ConsumerState<ExamSectionsScreen> {
       context: context,
       builder: (context) {
         return AlertDialog(
-          title: const Text('Delete exam section?'),
+          title: Text(AppLocalizations.of(context).deleteExamSection),
           content: Text(
-            'Delete "${examSection.name}"? Its practice exams and results '
-            'will also be deleted.',
+            AppLocalizations.of(
+              context,
+            ).deleteNamedExamSection(examSection.name),
           ),
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(context, false),
-              child: const Text('Cancel'),
+              child: Text(AppLocalizations.of(context).cancel),
             ),
             TextButton(
               onPressed: () => Navigator.pop(context, true),
-              child: const Text('Delete'),
+              child: Text(AppLocalizations.of(context).delete),
             ),
           ],
         );
@@ -151,15 +172,18 @@ class _ExamSectionsScreenState extends ConsumerState<ExamSectionsScreen> {
 
     final mainContent = examSectionsAsync.when(
       loading: () => const Center(child: CircularProgressIndicator()),
-      error: (error, stackTrace) =>
-          const Center(child: Text('Could not load exam sections.')),
+      error: (error, stackTrace) => Center(
+        child: Text(AppLocalizations.of(context).couldNotLoadExamSections),
+      ),
       data: (examSections) {
         if (examSections.isEmpty) {
           return EmptyStateMessage(
             icon: Icons.fact_check_outlined,
-            title: 'No exam sections yet.',
-            message: 'Create a section such as AP1, AP2, or WISO.',
-            buttonText: 'Add exam section',
+            title: AppLocalizations.of(context).noExamSectionsYet,
+            message: AppLocalizations.of(
+              context,
+            ).createASectionSuchAsAp1Ap2OrWiso,
+            buttonText: AppLocalizations.of(context).addExamSection,
             onPressed: _openAddExamSectionOverlay,
           );
         }
@@ -188,9 +212,8 @@ class _ExamSectionsScreenState extends ConsumerState<ExamSectionsScreen> {
                       Navigator.push(
                         context,
                         MaterialPageRoute(
-                          builder: (context) => ExamSectionDetailScreen(
-                            examSection: examSection,
-                          ),
+                          builder: (context) =>
+                              ExamSectionDetailScreen(examSection: examSection),
                         ),
                       );
                     },
@@ -209,21 +232,25 @@ class _ExamSectionsScreenState extends ConsumerState<ExamSectionsScreen> {
 
                               if (value == 'delete') {
                                 final shouldDelete =
-                                    await _confirmRemoveExamSection(examSection);
+                                    await _confirmRemoveExamSection(
+                                      examSection,
+                                    );
 
                                 if (shouldDelete) {
                                   await _removeExamSection(examSection);
                                 }
                               }
                             },
-                            itemBuilder: (context) => const [
+                            itemBuilder: (context) => [
                               PopupMenuItem(
                                 value: 'edit',
-                                child: Text('Edit'),
+                                child: Text(AppLocalizations.of(context).edit),
                               ),
                               PopupMenuItem(
                                 value: 'delete',
-                                child: Text('Delete'),
+                                child: Text(
+                                  AppLocalizations.of(context).delete,
+                                ),
                               ),
                             ],
                           ),
@@ -241,10 +268,10 @@ class _ExamSectionsScreenState extends ConsumerState<ExamSectionsScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Exam Mode'),
+        title: Text(AppLocalizations.of(context).examMode),
         actions: [
           IconButton(
-            tooltip: 'Add exam section',
+            tooltip: AppLocalizations.of(context).addExamSection,
             onPressed: _openAddExamSectionOverlay,
             icon: const Icon(Icons.add),
           ),
@@ -257,7 +284,7 @@ class _ExamSectionsScreenState extends ConsumerState<ExamSectionsScreen> {
           children: [
             Center(
               child: Text(
-                'Exam sections',
+                AppLocalizations.of(context).examSectionsMessage,
                 style: GoogleFonts.inter(
                   fontSize: 20,
                   fontWeight: FontWeight.bold,

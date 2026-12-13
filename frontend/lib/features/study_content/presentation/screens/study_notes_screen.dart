@@ -11,6 +11,7 @@ import 'package:frontend/core/widgets/empty_state_message.dart';
 import 'package:frontend/core/widgets/responsive_layout.dart';
 import 'package:frontend/features/study_content/presentation/widgets/study_note_list_item.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:frontend/l10n/app_localizations.dart';
 
 class StudyNotesScreen extends ConsumerStatefulWidget {
   const StudyNotesScreen({
@@ -64,9 +65,9 @@ class _StudyNotesScreenState extends ConsumerState<StudyNotesScreen> {
     }
 
     ScaffoldMessenger.of(context).clearSnackBars();
-    ScaffoldMessenger.of(
-      context,
-    ).showSnackBar(appSuccessSnackBar('Note successfully updated'));
+    ScaffoldMessenger.of(context).showSnackBar(
+      appSuccessSnackBar(AppLocalizations.of(context).noteSuccessfullyUpdated),
+    );
   }
 
   Future<void> _confirmRemoveStudyNote(StudyNote note) async {
@@ -74,20 +75,22 @@ class _StudyNotesScreenState extends ConsumerState<StudyNotesScreen> {
       context: context,
       builder: (context) {
         return AlertDialog(
-          title: const Text('Delete note?'),
-          content: Text('Do you want to delete "${note.name}"?'),
+          title: Text(AppLocalizations.of(context).deleteNote),
+          content: Text(
+            AppLocalizations.of(context).deleteNamedItem(note.name),
+          ),
           actions: [
             TextButton(
               onPressed: () {
                 Navigator.pop(context, false);
               },
-              child: const Text('Cancel'),
+              child: Text(AppLocalizations.of(context).cancel),
             ),
             FilledButton(
               onPressed: () {
                 Navigator.pop(context, true);
               },
-              child: const Text('Delete'),
+              child: Text(AppLocalizations.of(context).delete),
             ),
           ],
         );
@@ -113,7 +116,7 @@ class _StudyNotesScreenState extends ConsumerState<StudyNotesScreen> {
     ScaffoldMessenger.of(context).clearSnackBars();
     ScaffoldMessenger.of(
       context,
-    ).showSnackBar(appDeleteSnackBar('Note deleted'));
+    ).showSnackBar(appDeleteSnackBar(AppLocalizations.of(context).noteDeleted));
   }
 
   @override
@@ -124,15 +127,18 @@ class _StudyNotesScreenState extends ConsumerState<StudyNotesScreen> {
 
     final mainContent = studyNotesAsync.when(
       loading: () => const Center(child: CircularProgressIndicator()),
-      error: (error, stackTrace) =>
-          const Center(child: Text('Could not load study notes.')),
+      error: (error, stackTrace) => Center(
+        child: Text(AppLocalizations.of(context).couldNotLoadStudyNotes),
+      ),
       data: (studyNotes) {
         if (studyNotes.isEmpty) {
           return EmptyStateMessage(
             icon: Icons.note_add_outlined,
-            title: 'No study notes yet.',
-            message: 'Create your first note for this subtopic.',
-            buttonText: 'Add note',
+            title: AppLocalizations.of(context).noStudyNotesYet,
+            message: AppLocalizations.of(
+              context,
+            ).createYourFirstNoteForThisSubtopic,
+            buttonText: AppLocalizations.of(context).addNote,
             onPressed: widget.onAddStudyNotePressed,
           );
         }
@@ -187,7 +193,7 @@ class _StudyNotesScreenState extends ConsumerState<StudyNotesScreen> {
         children: [
           Center(
             child: Text(
-              'Notes',
+              AppLocalizations.of(context).notes,
               style: GoogleFonts.inter(
                 fontSize: 20,
                 fontWeight: FontWeight.bold,

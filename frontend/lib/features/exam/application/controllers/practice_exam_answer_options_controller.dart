@@ -1,3 +1,4 @@
+import 'package:frontend/core/assessment/assessment_issue.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:frontend/features/exam/application/providers/practice_exam_answer_options_repository_provider.dart';
 import 'package:frontend/features/exam/domain/repositories/practice_exam_answer_options_repository.dart';
@@ -24,11 +25,10 @@ class PracticeExamAnswerOptionsController {
     required this.practiceExamQuestionId,
   });
 
-  final PracticeExamAnswerOptionsRepository
-  practiceExamAnswerOptionsRepository;
+  final PracticeExamAnswerOptionsRepository practiceExamAnswerOptionsRepository;
   final String practiceExamQuestionId;
 
-  Future<String?> addAnswerOption({
+  Future<AssessmentIssue?> addAnswerOption({
     required String markdownText,
     required bool isCorrect,
   }) async {
@@ -40,7 +40,7 @@ class PracticeExamAnswerOptionsController {
     );
 
     if (isCorrect && alreadyHasCorrectAnswer) {
-      return 'A question can only have one correct answer.';
+      return AssessmentIssue.onlyOneCorrectAnswer;
     }
 
     await practiceExamAnswerOptionsRepository.addAnswerOption(
@@ -52,7 +52,7 @@ class PracticeExamAnswerOptionsController {
     return null;
   }
 
-  Future<String?> updateAnswerOption({
+  Future<AssessmentIssue?> updateAnswerOption({
     required String id,
     required String markdownText,
     required bool isCorrect,
@@ -65,7 +65,7 @@ class PracticeExamAnswerOptionsController {
     );
 
     if (isCorrect && alreadyHasAnotherCorrectAnswer) {
-      return 'A question can only have one correct answer.';
+      return AssessmentIssue.onlyOneCorrectAnswer;
     }
 
     await practiceExamAnswerOptionsRepository.updateAnswerOption(

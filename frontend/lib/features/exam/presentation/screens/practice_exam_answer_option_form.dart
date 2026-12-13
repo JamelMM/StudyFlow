@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:frontend/features/exam/domain/models/practice_exam_answer_option.dart';
 import 'package:frontend/core/widgets/app_button_styles.dart';
+import 'package:frontend/l10n/app_localizations.dart';
 
 class PracticeExamAnswerOptionForm extends StatefulWidget {
   const PracticeExamAnswerOptionForm({
@@ -103,14 +104,14 @@ class _PracticeExamAnswerOptionFormState
               maxLength: 300,
               minLines: 2,
               maxLines: 5,
-              decoration: const InputDecoration(
-                labelText: 'Answer',
-                helperText: 'Markdown supported',
+              decoration: InputDecoration(
+                labelText: AppLocalizations.of(context).answer,
+                helperText: AppLocalizations.of(context).markdownSupported,
                 alignLabelWithHint: true,
               ),
               validator: (value) {
                 if (value == null || value.trim().isEmpty) {
-                  return 'Enter an answer.';
+                  return AppLocalizations.of(context).enterAnAnswer;
                 }
 
                 return null;
@@ -134,7 +135,7 @@ class _PracticeExamAnswerOptionFormState
                         _submissionError = null;
                       });
                     },
-              title: const Text('Correct answer'),
+              title: Text(AppLocalizations.of(context).correctAnswer),
               controlAffinity: ListTileControlAffinity.leading,
             ),
             if (_submissionError != null) ...[
@@ -158,11 +159,15 @@ class _PracticeExamAnswerOptionFormState
                           dimension: 18,
                           child: CircularProgressIndicator(strokeWidth: 2),
                         )
-                      : Text(isEditing ? 'Save' : 'Create answer'),
+                      : Text(
+                          isEditing
+                              ? AppLocalizations.of(context).save
+                              : AppLocalizations.of(context).createAnswer,
+                        ),
                 ),
                 TextButton(
                   onPressed: _isSaving ? null : () => Navigator.pop(context),
-                  child: const Text('Cancel'),
+                  child: Text(AppLocalizations.of(context).cancel),
                 ),
               ],
             ),

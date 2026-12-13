@@ -1,3 +1,4 @@
+import 'package:frontend/core/assessment/assessment_issue.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:frontend/features/exam/application/use_cases/validate_practice_exam_can_start.dart';
 import 'package:frontend/features/exam/domain/models/practice_exam_answer_option.dart';
@@ -12,10 +13,7 @@ void main() {
 
       final error = await validator('exam-1');
 
-      expect(
-        error,
-        'Add at least one question before starting the practice exam.',
-      );
+      expect(error, AssessmentIssue.examNeedsQuestion);
     });
 
     test('rejects a question with fewer than three answer options', () async {
@@ -32,7 +30,7 @@ void main() {
 
       final error = await validator('exam-1');
 
-      expect(error, 'Every question needs at least 3 answer options.');
+      expect(error, AssessmentIssue.examNeedsAnswerOptions);
     });
 
     test('rejects a question without a correct answer', () async {
@@ -51,7 +49,7 @@ void main() {
 
       final error = await validator('exam-1');
 
-      expect(error, 'Every question needs exactly one correct answer.');
+      expect(error, AssessmentIssue.examNeedsOneCorrect);
     });
 
     test('rejects a question with multiple correct answers', () async {
@@ -70,7 +68,7 @@ void main() {
 
       final error = await validator('exam-1');
 
-      expect(error, 'Every question needs exactly one correct answer.');
+      expect(error, AssessmentIssue.examNeedsOneCorrect);
     });
 
     test('accepts every question with three options and one correct', () async {

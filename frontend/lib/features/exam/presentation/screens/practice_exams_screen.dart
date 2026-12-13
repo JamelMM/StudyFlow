@@ -1,3 +1,4 @@
+import 'package:frontend/core/widgets/assessment_issue_message.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:frontend/features/exam/application/controllers/practice_exams_controller.dart';
@@ -12,6 +13,7 @@ import 'package:frontend/core/widgets/app_snack_bar.dart';
 import 'package:frontend/core/widgets/empty_state_message.dart';
 import 'package:frontend/core/widgets/responsive_layout.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:frontend/l10n/app_localizations.dart';
 
 class PracticeExamsScreen extends ConsumerStatefulWidget {
   const PracticeExamsScreen({
@@ -41,7 +43,11 @@ class _PracticeExamsScreenState extends ConsumerState<PracticeExamsScreen> {
       }
 
       if (errorMessage != null) {
-        _showSnackBar(appErrorSnackBar(errorMessage));
+        _showSnackBar(
+          appErrorSnackBar(
+            assessmentIssueMessage(AppLocalizations.of(context), errorMessage),
+          ),
+        );
         return;
       }
 
@@ -54,7 +60,9 @@ class _PracticeExamsScreenState extends ConsumerState<PracticeExamsScreen> {
       );
     } catch (_) {
       if (mounted) {
-        _showSnackBar(appErrorSnackBar('Could not start the practice exam.'));
+        _showSnackBar(
+          appErrorSnackBar(AppLocalizations.of(context).couldNotStartExam),
+        );
       }
     }
   }
@@ -99,12 +107,20 @@ class _PracticeExamsScreenState extends ConsumerState<PracticeExamsScreen> {
         return false;
       }
 
-      _showSnackBar(appSuccessSnackBar('Practice exam successfully updated'));
+      _showSnackBar(
+        appSuccessSnackBar(
+          AppLocalizations.of(context).practiceExamSuccessfullyUpdated,
+        ),
+      );
 
       return true;
     } catch (_) {
       if (mounted) {
-        _showSnackBar(appErrorSnackBar('Could not update practice exam.'));
+        _showSnackBar(
+          appErrorSnackBar(
+            AppLocalizations.of(context).couldNotUpdatePracticeExam,
+          ),
+        );
       }
 
       return false;
@@ -121,19 +137,20 @@ class _PracticeExamsScreenState extends ConsumerState<PracticeExamsScreen> {
     final shouldDelete = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Delete practice exam?'),
+        title: Text(AppLocalizations.of(context).deletePracticeExam),
         content: Text(
-          'Do you want to delete "${practiceExam.name}"? '
-          'Its questions and results will also be deleted.',
+          AppLocalizations.of(
+            context,
+          ).deleteNamedPracticeExam(practiceExam.name),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context, false),
-            child: const Text('Cancel'),
+            child: Text(AppLocalizations.of(context).cancel),
           ),
           TextButton(
             onPressed: () => Navigator.pop(context, true),
-            child: const Text('Delete'),
+            child: Text(AppLocalizations.of(context).delete),
           ),
         ],
       ),
@@ -149,11 +166,17 @@ class _PracticeExamsScreenState extends ConsumerState<PracticeExamsScreen> {
           .removePracticeExam(practiceExam.id);
 
       if (mounted) {
-        _showSnackBar(appDeleteSnackBar('Practice exam deleted'));
+        _showSnackBar(
+          appDeleteSnackBar(AppLocalizations.of(context).practiceExamDeleted),
+        );
       }
     } catch (_) {
       if (mounted) {
-        _showSnackBar(appErrorSnackBar('Could not delete practice exam.'));
+        _showSnackBar(
+          appErrorSnackBar(
+            AppLocalizations.of(context).couldNotDeletePracticeExam,
+          ),
+        );
       }
     }
   }
@@ -166,15 +189,18 @@ class _PracticeExamsScreenState extends ConsumerState<PracticeExamsScreen> {
 
     final mainContent = practiceExamsAsync.when(
       loading: () => const Center(child: CircularProgressIndicator()),
-      error: (error, stackTrace) =>
-          const Center(child: Text('Could not load practice exams.')),
+      error: (error, stackTrace) => Center(
+        child: Text(AppLocalizations.of(context).couldNotLoadPracticeExams),
+      ),
       data: (practiceExams) {
         if (practiceExams.isEmpty) {
           return EmptyStateMessage(
             icon: Icons.assignment_outlined,
-            title: 'No practice exams yet.',
-            message: 'Create a practice exam for this section.',
-            buttonText: 'Add practice exam',
+            title: AppLocalizations.of(context).noPracticeExamsYet,
+            message: AppLocalizations.of(
+              context,
+            ).createAPracticeExamForThisSection,
+            buttonText: AppLocalizations.of(context).addPracticeExam,
             onPressed: widget.onAddExamPressed,
           );
         }
@@ -198,8 +224,10 @@ class _PracticeExamsScreenState extends ConsumerState<PracticeExamsScreen> {
                 final practiceExam = practiceExams[index];
 
                 final durationText = practiceExam.durationMinutes == null
-                    ? 'No time limit'
-                    : '${practiceExam.durationMinutes} min';
+                    ? AppLocalizations.of(context).noTimeLimit
+                    : AppLocalizations.of(
+                        context,
+                      ).durationMinutes(practiceExam.durationMinutes!);
 
                 return Card(
                   child: InkWell(
@@ -231,16 +259,21 @@ class _PracticeExamsScreenState extends ConsumerState<PracticeExamsScreen> {
                                 ),
                                 const SizedBox(height: 6),
                                 Text(
-                                  'Passing: '
-                                  '${practiceExam.passingPercentage}%'
-                                  ' | $durationText',
+                                  AppLocalizations.of(
+                                    context,
+                                  ).passingAndDuration(
+                                    practiceExam.passingPercentage,
+                                    durationText,
+                                  ),
                                   style: Theme.of(context).textTheme.bodySmall,
                                 ),
                               ],
                             ),
                           ),
                           IconButton(
-                            tooltip: 'Start practice exam',
+                            tooltip: AppLocalizations.of(
+                              context,
+                            ).startPracticeExam,
                             onPressed: () => _startPracticeExam(practiceExam),
                             icon: const Icon(Icons.play_arrow),
                           ),
@@ -254,11 +287,16 @@ class _PracticeExamsScreenState extends ConsumerState<PracticeExamsScreen> {
                                 _confirmRemovePracticeExam(practiceExam);
                               }
                             },
-                            itemBuilder: (context) => const [
-                              PopupMenuItem(value: 'edit', child: Text('Edit')),
+                            itemBuilder: (context) => [
+                              PopupMenuItem(
+                                value: 'edit',
+                                child: Text(AppLocalizations.of(context).edit),
+                              ),
                               PopupMenuItem(
                                 value: 'delete',
-                                child: Text('Delete'),
+                                child: Text(
+                                  AppLocalizations.of(context).delete,
+                                ),
                               ),
                             ],
                           ),
@@ -281,7 +319,7 @@ class _PracticeExamsScreenState extends ConsumerState<PracticeExamsScreen> {
         children: [
           Center(
             child: Text(
-              'Practice exams',
+              AppLocalizations.of(context).practiceExams,
               style: GoogleFonts.inter(
                 fontSize: 20,
                 fontWeight: FontWeight.bold,

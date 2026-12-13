@@ -12,6 +12,7 @@ import 'package:frontend/core/widgets/app_snack_bar.dart';
 import 'package:frontend/core/widgets/empty_state_message.dart';
 import 'package:frontend/core/widgets/responsive_layout.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:frontend/l10n/app_localizations.dart';
 
 class PracticeExamQuestionsScreen extends ConsumerStatefulWidget {
   const PracticeExamQuestionsScreen({super.key, required this.practiceExam});
@@ -48,7 +49,9 @@ class _PracticeExamQuestionsScreenState
       );
     } catch (_) {
       if (mounted) {
-        _showSnackBar(appErrorSnackBar('Could not load subtopics.'));
+        _showSnackBar(
+          appErrorSnackBar(AppLocalizations.of(context).couldNotLoadSubtopics),
+        );
       }
       return;
     }
@@ -103,11 +106,17 @@ class _PracticeExamQuestionsScreenState
         return false;
       }
 
-      _showSnackBar(appSuccessSnackBar('Question successfully created'));
+      _showSnackBar(
+        appSuccessSnackBar(
+          AppLocalizations.of(context).questionSuccessfullyCreated,
+        ),
+      );
       return true;
     } catch (_) {
       if (mounted) {
-        _showSnackBar(appErrorSnackBar('Could not create question.'));
+        _showSnackBar(
+          appErrorSnackBar(AppLocalizations.of(context).couldNotCreateQuestion),
+        );
       }
 
       return false;
@@ -134,11 +143,17 @@ class _PracticeExamQuestionsScreenState
         return false;
       }
 
-      _showSnackBar(appSuccessSnackBar('Question successfully updated'));
+      _showSnackBar(
+        appSuccessSnackBar(
+          AppLocalizations.of(context).questionSuccessfullyUpdated,
+        ),
+      );
       return true;
     } catch (_) {
       if (mounted) {
-        _showSnackBar(appErrorSnackBar('Could not update question.'));
+        _showSnackBar(
+          appErrorSnackBar(AppLocalizations.of(context).couldNotUpdateQuestion),
+        );
       }
 
       return false;
@@ -149,18 +164,20 @@ class _PracticeExamQuestionsScreenState
     final shouldDelete = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Delete question?'),
-        content: const Text(
-          'This will also delete all answer options for this question.',
+        title: Text(AppLocalizations.of(context).deleteQuestion),
+        content: Text(
+          AppLocalizations.of(
+            context,
+          ).thisWillAlsoDeleteAllAnswerOptionsForThisQuestion,
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context, false),
-            child: const Text('Cancel'),
+            child: Text(AppLocalizations.of(context).cancel),
           ),
           TextButton(
             onPressed: () => Navigator.pop(context, true),
-            child: const Text('Delete'),
+            child: Text(AppLocalizations.of(context).delete),
           ),
         ],
       ),
@@ -176,11 +193,15 @@ class _PracticeExamQuestionsScreenState
           .removeQuestion(question.id);
 
       if (mounted) {
-        _showSnackBar(appDeleteSnackBar('Question deleted'));
+        _showSnackBar(
+          appDeleteSnackBar(AppLocalizations.of(context).questionDeleted),
+        );
       }
     } catch (_) {
       if (mounted) {
-        _showSnackBar(appErrorSnackBar('Could not delete question.'));
+        _showSnackBar(
+          appErrorSnackBar(AppLocalizations.of(context).couldNotDeleteQuestion),
+        );
       }
     }
   }
@@ -200,15 +221,18 @@ class _PracticeExamQuestionsScreenState
 
     final mainContent = questionsAsync.when(
       loading: () => const Center(child: CircularProgressIndicator()),
-      error: (error, stackTrace) =>
-          const Center(child: Text('Could not load questions.')),
+      error: (error, stackTrace) => Center(
+        child: Text(AppLocalizations.of(context).couldNotLoadQuestions),
+      ),
       data: (questions) {
         if (questions.isEmpty) {
           return EmptyStateMessage(
             icon: Icons.quiz_outlined,
-            title: 'No questions yet.',
-            message: 'Create the first question for this practice exam.',
-            buttonText: 'Add question',
+            title: AppLocalizations.of(context).noQuestionsYet,
+            message: AppLocalizations.of(
+              context,
+            ).createTheFirstQuestionForThisPracticeExam,
+            buttonText: AppLocalizations.of(context).addQuestion,
             onPressed: _openAddQuestionOverlay,
           );
         }
@@ -244,7 +268,9 @@ class _PracticeExamQuestionsScreenState
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              'Question ${index + 1}',
+                              AppLocalizations.of(
+                                context,
+                              ).questionNumber(index + 1),
                               style: Theme.of(context).textTheme.labelMedium,
                             ),
                             const SizedBox(height: 8),
@@ -279,7 +305,9 @@ class _PracticeExamQuestionsScreenState
                                   ),
                                   const SizedBox(width: 6),
                                   Text(
-                                    'Explanation added',
+                                    AppLocalizations.of(
+                                      context,
+                                    ).explanationAdded,
                                     style: Theme.of(
                                       context,
                                     ).textTheme.bodySmall,
@@ -300,9 +328,15 @@ class _PracticeExamQuestionsScreenState
                             _confirmRemoveQuestion(question);
                           }
                         },
-                        itemBuilder: (context) => const [
-                          PopupMenuItem(value: 'edit', child: Text('Edit')),
-                          PopupMenuItem(value: 'delete', child: Text('Delete')),
+                        itemBuilder: (context) => [
+                          PopupMenuItem(
+                            value: 'edit',
+                            child: Text(AppLocalizations.of(context).edit),
+                          ),
+                          PopupMenuItem(
+                            value: 'delete',
+                            child: Text(AppLocalizations.of(context).delete),
+                          ),
                         ],
                       ),
                     ],
@@ -320,7 +354,7 @@ class _PracticeExamQuestionsScreenState
         title: Text(widget.practiceExam.name),
         actions: [
           IconButton(
-            tooltip: 'Add question',
+            tooltip: AppLocalizations.of(context).addQuestion,
             onPressed: _openAddQuestionOverlay,
             icon: const Icon(Icons.add),
           ),
@@ -332,7 +366,7 @@ class _PracticeExamQuestionsScreenState
         child: Column(
           children: [
             Text(
-              'Questions',
+              AppLocalizations.of(context).questions,
               style: GoogleFonts.inter(
                 fontSize: 20,
                 fontWeight: FontWeight.bold,

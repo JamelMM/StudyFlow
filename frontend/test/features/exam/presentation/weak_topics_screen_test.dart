@@ -1,3 +1,4 @@
+import 'package:frontend/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -23,7 +24,11 @@ void main() {
           overrides: [
             weaknessOverviewProvider.overrideWithValue(AsyncData(_overview())),
           ],
-          child: const MaterialApp(home: WeakTopicsScreen()),
+          child: const MaterialApp(
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
+            home: WeakTopicsScreen(),
+          ),
         ),
       );
       await tester.pump();

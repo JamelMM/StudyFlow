@@ -1,3 +1,4 @@
+import 'package:frontend/core/widgets/assessment_issue_message.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -15,6 +16,7 @@ import 'package:frontend/core/widgets/app_snack_bar.dart';
 import 'package:frontend/core/widgets/empty_state_message.dart';
 import 'package:frontend/core/widgets/responsive_layout.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:frontend/l10n/app_localizations.dart';
 
 class QuizzesScreen extends ConsumerStatefulWidget {
   const QuizzesScreen({super.key, required this.topic});
@@ -28,6 +30,11 @@ class QuizzesScreen extends ConsumerStatefulWidget {
 }
 
 class _QuizzesScreenState extends ConsumerState<QuizzesScreen> {
+  bool _useSideBySide(BoxConstraints constraints) =>
+      ResponsiveBreakpoints.isTabletOrWider(constraints.maxWidth) ||
+      (constraints.maxWidth >= 600 &&
+          constraints.maxWidth > constraints.maxHeight);
+
   Future<void> _createQuiz() async {
     await ref
         .read(quizzesControllerProvider(widget.topic.id))
@@ -38,9 +45,9 @@ class _QuizzesScreenState extends ConsumerState<QuizzesScreen> {
     }
 
     ScaffoldMessenger.of(context).clearSnackBars();
-    ScaffoldMessenger.of(
-      context,
-    ).showSnackBar(appSuccessSnackBar('Quiz successfully created'));
+    ScaffoldMessenger.of(context).showSnackBar(
+      appSuccessSnackBar(AppLocalizations.of(context).quizSuccessfullyCreated),
+    );
   }
 
   Future<void> _startQuiz(Quiz quiz) async {
@@ -55,7 +62,9 @@ class _QuizzesScreenState extends ConsumerState<QuizzesScreen> {
     if (subtopics.isEmpty) {
       ScaffoldMessenger.of(context)
         ..clearSnackBars()
-        ..showSnackBar(appErrorSnackBar('Create a subtopic first.'));
+        ..showSnackBar(
+          appErrorSnackBar(AppLocalizations.of(context).createASubtopicFirst),
+        );
       return;
     }
 
@@ -84,9 +93,11 @@ class _QuizzesScreenState extends ConsumerState<QuizzesScreen> {
 
     if (errorMessage != null) {
       ScaffoldMessenger.of(context).clearSnackBars();
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(appErrorSnackBar(errorMessage));
+      ScaffoldMessenger.of(context).showSnackBar(
+        appErrorSnackBar(
+          assessmentIssueMessage(AppLocalizations.of(context), errorMessage),
+        ),
+      );
 
       return;
     }
@@ -119,55 +130,55 @@ class _QuizzesScreenState extends ConsumerState<QuizzesScreen> {
 
     final mainContent = quizzesAsync.when(
       error: (error, stackTrace) =>
-          const Center(child: Text('Could not load quiz.')),
+          Center(child: Text(AppLocalizations.of(context).couldNotLoadQuiz)),
       loading: () => const Center(child: CircularProgressIndicator()),
       data: (quiz) {
         if (quiz == null) {
           return EmptyStateMessage(
             icon: Icons.quiz_outlined,
-            title: 'No quiz yet.',
-            message: 'Create your first quiz for this topic.',
-            buttonText: 'Create quiz',
+            title: AppLocalizations.of(context).noQuizYet,
+            message: AppLocalizations.of(
+              context,
+            ).createYourFirstQuizForThisTopic,
+            buttonText: AppLocalizations.of(context).createQuiz,
             onPressed: _createQuiz,
           );
         }
 
         return LayoutBuilder(
           builder: (context, constraints) {
-            final isWide = ResponsiveBreakpoints.isTabletOrWider(
-              constraints.maxWidth,
-            );
-            final useLandscapeLayout =
-                constraints.maxWidth >= 600 &&
-                constraints.maxWidth > constraints.maxHeight;
             final isCompactHeight = constraints.maxHeight < 360;
-            final cardHeight = useLandscapeLayout
-                ? constraints.maxHeight
+            final useSideBySide = _useSideBySide(constraints);
+            final cardHeight = useSideBySide
+                ? null
                 : isCompactHeight
-                ? constraints.maxHeight
-                : isWide
-                ? 320.0
+                ? constraints.maxHeight.clamp(200.0, 360.0)
                 : 360.0;
             final card = SizedBox(
               width: double.infinity,
               height: cardHeight,
               child: Card(
                 color: quizCardColor,
-                elevation: 6,
+                elevation: useSideBySide ? 2 : 6,
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(10),
                 ),
                 child: Padding(
-                  padding: EdgeInsets.all(isCompactHeight ? 12 : 16),
+                  padding: EdgeInsets.all(
+                    useSideBySide ? 24 : (isCompactHeight ? 12 : 16),
+                  ),
                   child: Column(
+                    mainAxisSize: MainAxisSize.min,
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
                       Icon(
                         Icons.quiz,
-                        size: isCompactHeight ? 56 : 80,
+                        size: useSideBySide ? 48 : (isCompactHeight ? 56 : 80),
                         color: quizContentColor,
                       ),
-                      SizedBox(height: isCompactHeight ? 16 : 48),
+                      SizedBox(
+                        height: useSideBySide || isCompactHeight ? 16 : 48,
+                      ),
                       Text(
                         quiz.name,
                         textAlign: TextAlign.center,
@@ -194,11 +205,10 @@ class _QuizzesScreenState extends ConsumerState<QuizzesScreen> {
               onPressed: () {
                 _startQuiz(quiz);
               },
-              child: const Text('Start quiz'),
+              child: Text(AppLocalizations.of(context).startQuiz),
             );
             final manageButton = FilledButton.tonalIcon(
               style: FilledButton.styleFrom(
-                elevation: 24,
                 backgroundColor:
                     appBarTheme.backgroundColor ?? colorScheme.primary,
                 foregroundColor:
@@ -212,44 +222,29 @@ class _QuizzesScreenState extends ConsumerState<QuizzesScreen> {
                   ),
                 );
               },
-              label: const Text('Manage questions'),
+              label: Text(AppLocalizations.of(context).manageQuestions),
               icon: const Icon(Icons.settings),
             );
             final actions = Column(
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [startButton, const SizedBox(height: 24), manageButton],
+              children: [
+                startButton,
+                SizedBox(height: useSideBySide ? 8 : 24),
+                manageButton,
+              ],
             );
 
-            if (useLandscapeLayout) {
-              return Row(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  Expanded(flex: 3, child: card),
-                  const SizedBox(width: 20),
-                  Expanded(
-                    flex: 2,
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        Expanded(child: startButton),
-                        const SizedBox(height: 16),
-                        Expanded(child: manageButton),
-                      ],
-                    ),
-                  ),
-                ],
-              );
-            }
-
-            if (isWide) {
-              return Row(
-                crossAxisAlignment: CrossAxisAlignment.center,
-                children: [
-                  Expanded(flex: 3, child: card),
-                  const SizedBox(width: 32),
-                  SizedBox(width: 280, child: actions),
-                ],
+            if (useSideBySide) {
+              return SingleChildScrollView(
+                padding: const EdgeInsets.only(bottom: 16),
+                child: Row(
+                  children: [
+                    Expanded(child: card),
+                    const SizedBox(width: 20),
+                    SizedBox(width: 280, child: actions),
+                  ],
+                ),
               );
             }
 
@@ -271,21 +266,17 @@ class _QuizzesScreenState extends ConsumerState<QuizzesScreen> {
     );
 
     return ResponsiveContent(
-      maxWidth: 1100,
+      maxWidth: 960,
       padding: const EdgeInsets.only(top: 20, left: 16, right: 16),
       child: LayoutBuilder(
         builder: (context, constraints) {
-          final useLandscapeLayout =
-              constraints.maxWidth >= 600 &&
-              constraints.maxWidth > constraints.maxHeight;
-
           return Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              if (!useLandscapeLayout) ...[
+              if (!_useSideBySide(constraints)) ...[
                 Center(
                   child: Text(
-                    'Quiz',
+                    AppLocalizations.of(context).quiz,
                     style: GoogleFonts.inter(
                       fontSize: 20,
                       fontWeight: FontWeight.bold,

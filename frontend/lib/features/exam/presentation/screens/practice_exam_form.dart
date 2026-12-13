@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:frontend/features/exam/domain/models/practice_exam.dart';
 import 'package:flutter/services.dart';
 import 'package:frontend/core/widgets/app_button_styles.dart';
+import 'package:frontend/l10n/app_localizations.dart';
 
 class PracticeExamForm extends StatefulWidget {
   const PracticeExamForm({
@@ -119,10 +120,12 @@ class _PracticeExamFormState extends State<PracticeExamForm> {
               enabled: !_isSaving,
               maxLength: 80,
               textInputAction: TextInputAction.next,
-              decoration: const InputDecoration(labelText: 'Exam name'),
+              decoration: InputDecoration(
+                labelText: AppLocalizations.of(context).examName,
+              ),
               validator: (value) {
                 if (value == null || value.trim().isEmpty) {
-                  return 'Enter an exam name.';
+                  return AppLocalizations.of(context).enterAnExamName;
                 }
 
                 return null;
@@ -134,15 +137,17 @@ class _PracticeExamFormState extends State<PracticeExamForm> {
               keyboardType: TextInputType.number,
               inputFormatters: [FilteringTextInputFormatter.digitsOnly],
               textInputAction: TextInputAction.next,
-              decoration: const InputDecoration(
-                labelText: 'Passing percentage',
+              decoration: InputDecoration(
+                labelText: AppLocalizations.of(context).passingPercentage,
                 suffixText: '%',
               ),
               validator: (value) {
                 final percentage = int.tryParse(value?.trim() ?? '');
 
                 if (percentage == null || percentage < 1 || percentage > 100) {
-                  return 'Enter a percentage between 1 and 100.';
+                  return AppLocalizations.of(
+                    context,
+                  ).enterAPercentageBetween1And100;
                 }
 
                 return null;
@@ -156,10 +161,10 @@ class _PracticeExamFormState extends State<PracticeExamForm> {
               inputFormatters: [FilteringTextInputFormatter.digitsOnly],
               textInputAction: TextInputAction.done,
               onFieldSubmitted: (_) => _submit(),
-              decoration: const InputDecoration(
-                labelText: 'Duration',
-                suffixText: 'minutes',
-                helperText: 'Optional',
+              decoration: InputDecoration(
+                labelText: AppLocalizations.of(context).duration,
+                suffixText: AppLocalizations.of(context).minutesUnit,
+                helperText: AppLocalizations.of(context).optional,
               ),
               validator: (value) {
                 final text = value?.trim() ?? '';
@@ -171,7 +176,9 @@ class _PracticeExamFormState extends State<PracticeExamForm> {
                 final duration = int.tryParse(text);
 
                 if (duration == null || duration < 1) {
-                  return 'Enter a duration greater than zero.';
+                  return AppLocalizations.of(
+                    context,
+                  ).enterADurationGreaterThanZero;
                 }
 
                 return null;
@@ -188,11 +195,15 @@ class _PracticeExamFormState extends State<PracticeExamForm> {
                           dimension: 18,
                           child: CircularProgressIndicator(strokeWidth: 2),
                         )
-                      : Text(isEditing ? 'Save' : 'Create exam'),
+                      : Text(
+                          isEditing
+                              ? AppLocalizations.of(context).save
+                              : AppLocalizations.of(context).createExam,
+                        ),
                 ),
                 TextButton(
                   onPressed: _isSaving ? null : () => Navigator.pop(context),
-                  child: const Text('Cancel'),
+                  child: Text(AppLocalizations.of(context).cancel),
                 ),
               ],
             ),

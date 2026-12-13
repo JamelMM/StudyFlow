@@ -11,6 +11,7 @@ import 'package:frontend/features/study_content/presentation/screens/new_subtopi
 import 'package:frontend/features/quiz/presentation/screens/quizzes_screen.dart';
 import 'package:frontend/features/study_content/presentation/screens/subtopics_screen.dart';
 import 'package:frontend/core/widgets/app_snack_bar.dart';
+import 'package:frontend/l10n/app_localizations.dart';
 
 class TopicDetailScreen extends ConsumerStatefulWidget {
   const TopicDetailScreen({
@@ -61,9 +62,11 @@ class _TopicDetailScreenState extends ConsumerState<TopicDetailScreen> {
     }
 
     ScaffoldMessenger.of(context).clearSnackBars();
-    ScaffoldMessenger.of(
-      context,
-    ).showSnackBar(appSuccessSnackBar('Subtopic successfully created'));
+    ScaffoldMessenger.of(context).showSnackBar(
+      appSuccessSnackBar(
+        AppLocalizations.of(context).subtopicSuccessfullyCreated,
+      ),
+    );
   }
 
   Future<void> _addFlashcard(
@@ -81,7 +84,11 @@ class _TopicDetailScreenState extends ConsumerState<TopicDetailScreen> {
 
     ScaffoldMessenger.of(context)
       ..clearSnackBars()
-      ..showSnackBar(appSuccessSnackBar('Flashcard successfully created'));
+      ..showSnackBar(
+        appSuccessSnackBar(
+          AppLocalizations.of(context).flashcardSuccessfullyCreated,
+        ),
+      );
   }
 
   Future<void> _openAddFlashcardOverlay() async {
@@ -96,7 +103,9 @@ class _TopicDetailScreenState extends ConsumerState<TopicDetailScreen> {
     if (subtopics.isEmpty) {
       ScaffoldMessenger.of(context)
         ..clearSnackBars()
-        ..showSnackBar(appErrorSnackBar('Create a subtopic first.'));
+        ..showSnackBar(
+          appErrorSnackBar(AppLocalizations.of(context).createASubtopicFirst),
+        );
       return;
     }
 
@@ -105,7 +114,7 @@ class _TopicDetailScreenState extends ConsumerState<TopicDetailScreen> {
         : await showDialog<Subtopic>(
             context: context,
             builder: (context) => SimpleDialog(
-              title: const Text('Choose a subtopic'),
+              title: Text(AppLocalizations.of(context).chooseASubtopic),
               children: [
                 for (final subtopic in subtopics)
                   SimpleDialogOption(
@@ -154,8 +163,8 @@ class _TopicDetailScreenState extends ConsumerState<TopicDetailScreen> {
           if (_selectedPageIndex != 1)
             IconButton(
               tooltip: _selectedPageIndex == 0
-                  ? 'Add subtopic'
-                  : 'Add flashcard',
+                  ? AppLocalizations.of(context).addSubtopic
+                  : AppLocalizations.of(context).addFlashcard,
               onPressed: _selectedPageIndex == 0
                   ? _openAddSubtopicOverlay
                   : _openAddFlashcardOverlay,
@@ -167,16 +176,19 @@ class _TopicDetailScreenState extends ConsumerState<TopicDetailScreen> {
       bottomNavigationBar: BottomNavigationBar(
         currentIndex: _selectedPageIndex,
         onTap: _onSelectedPage,
-        items: const [
+        items: [
           BottomNavigationBarItem(
             icon: Icon(Icons.account_tree_outlined),
-            label: 'Subtopics',
+            label: AppLocalizations.of(context).subtopics,
           ),
-          BottomNavigationBarItem(icon: Icon(Icons.quiz), label: 'Quiz'),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.quiz),
+            label: AppLocalizations.of(context).quiz,
+          ),
           BottomNavigationBarItem(
             icon: Icon(Icons.style_outlined),
             activeIcon: Icon(Icons.style),
-            label: 'Flashcards',
+            label: AppLocalizations.of(context).flashcards,
           ),
         ],
       ),

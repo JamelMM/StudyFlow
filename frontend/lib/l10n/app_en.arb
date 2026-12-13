@@ -1,5 +1,10 @@
 {
   "@@locale": "en",
+  "reviewStudyNotes": "Review notes",
+  "recommendedStudyNotes": "Notes to review",
+  "markStudyNotesReviewed": "Mark as reviewed",
+  "minutesUnit": "minutes",
+  "lowAccuracy": "50% accuracy or lower",
   "appName": "StudyFlow",
   "tagline": "Learn. Organize. Remember.",
   "settings": "Settings",
@@ -38,17 +43,38 @@
   "quizSubjects": "Quiz subjects",
   "allSubjects": "All subjects",
   "selectedSubjects": "{count, plural, =1{1 subject selected} other{{count} subjects selected}}",
-  "@selectedSubjects": {"placeholders": {"count": {"type": "int"}}},
+  "@selectedSubjects": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "chooseTodayQuizzes": "Choose what appears in today’s quizzes",
   "cardsOfTheDay": "Cards of the day",
   "loadingFlashcards": "Loading flashcards",
   "noFlashcardsAvailable": "No flashcards available",
   "cardOfToday": "Card {index} of {total} today",
-  "@cardOfToday": {"placeholders": {"index": {"type": "int"}, "total": {"type": "int"}}},
+  "@cardOfToday": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "readyToReview": "Ready to review",
   "loadingReviewQueue": "Loading review queue",
   "cardsReady": "{count, plural, =1{1 card ready} other{{count} cards ready}}",
-  "@cardsReady": {"placeholders": {"count": {"type": "int"}}},
+  "@cardsReady": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "scheduledAndNewCards": "Scheduled and new cards",
   "cardSubjects": "Card subjects",
   "chooseTodayCards": "Choose what appears in today’s cards",
@@ -62,17 +88,945 @@
   "preparingTodayExam": "Preparing today’s exam",
   "rotatingExamPlaceholder": "A rotating practice exam will appear here",
   "passPercentage": "{percentage}% to pass",
-  "@passPercentage": {"placeholders": {"percentage": {"type": "int"}}},
+  "@passPercentage": {
+    "placeholders": {
+      "percentage": {
+        "type": "int"
+      }
+    }
+  },
   "durationAndPass": "{minutes} min · {percentage}% to pass",
-  "@durationAndPass": {"placeholders": {"minutes": {"type": "int"}, "percentage": {"type": "int"}}},
+  "@durationAndPass": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      },
+      "percentage": {
+        "type": "int"
+      }
+    }
+  },
   "yourExams": "Your exams",
   "loadingExamSections": "Loading exam sections",
   "examSections": "{count, plural, =1{1 section} other{{count} sections}}",
-  "@examSections": {"placeholders": {"count": {"type": "int"}}},
+  "@examSections": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "practiceExamsTipsHistory": "Practice exams, tips and history",
   "couldNotStartExam": "Could not start the practice exam.",
   "chooseSubjects": "Choose subjects",
   "useAll": "Use all",
   "cancel": "Cancel",
-  "apply": "Apply"
+  "apply": "Apply",
+  "addAdviceAndRecommendationsForThisExam": "Add advice and recommendations for this exam.",
+  "addAnswer": "Add answer",
+  "addExamSection": "Add exam section",
+  "addFlashcard": "Add flashcard",
+  "addNote": "Add note",
+  "addPracticeExam": "Add practice exam",
+  "addQuestion": "Add question",
+  "addSubject": "Add subject",
+  "addSubtopic": "Add subtopic",
+  "addTip": "Add tip",
+  "addTopic": "Add topic",
+  "again": "Again",
+  "answerDeleted": "Answer deleted",
+  "answerSuccessfullyCreated": "Answer successfully created",
+  "answerSuccessfullyUpdated": "Answer successfully updated",
+  "answerText": "Answer text",
+  "answer": "Answer",
+  "answers": "Answers",
+  "backToPracticeExams": "Back to practice exams",
+  "backToQuiz": "Back to quiz",
+  "back": "Back",
+  "between50And80Accuracy": "Between 50% and 80% accuracy",
+  "chooseASubtopic": "Choose a subtopic",
+  "chooseSubtopics": "Choose subtopics",
+  "clearAll": "Clear all",
+  "completeAPracticeExamToStartIdentifyingTopicsThatNeedMoreWork": "Complete a practice exam to start identifying topics that need more work.",
+  "completedExamAttemptsWillAppearHere": "Completed exam attempts will appear here.",
+  "contentMarkdown": "Content (Markdown)",
+  "content": "Content",
+  "correctAnswer": "Correct answer",
+  "couldNotCreateAnswer": "Could not create answer.",
+  "couldNotCreateExamSection": "Could not create exam section.",
+  "couldNotCreatePracticeExam": "Could not create practice exam.",
+  "couldNotCreateQuestion": "Could not create question.",
+  "couldNotCreateSubtopic": "Could not create subtopic.",
+  "couldNotCreateTip": "Could not create tip.",
+  "couldNotDeleteAnswer": "Could not delete answer.",
+  "couldNotDeleteExamSection": "Could not delete exam section.",
+  "couldNotDeletePracticeExam": "Could not delete practice exam.",
+  "couldNotDeleteQuestion": "Could not delete question.",
+  "couldNotDeleteTip": "Could not delete tip.",
+  "couldNotLoadAnswers": "Could not load answers.",
+  "couldNotLoadExamSections": "Could not load exam sections.",
+  "couldNotLoadFlashcards": "Could not load flashcards.",
+  "couldNotLoadPracticeExams": "Could not load practice exams.",
+  "couldNotLoadQuestions": "Could not load questions.",
+  "couldNotLoadQuizData": "Could not load quiz data.",
+  "couldNotLoadQuiz": "Could not load quiz.",
+  "couldNotLoadStudyNotes": "Could not load study notes.",
+  "couldNotLoadSubjects": "Could not load subjects.",
+  "couldNotLoadSubtopics": "Could not load subtopics.",
+  "couldNotLoadTheExamHistory": "Could not load the exam history.",
+  "couldNotLoadThePracticeExam": "Could not load the practice exam.",
+  "couldNotLoadTips": "Could not load tips.",
+  "couldNotLoadTopics": "Could not load topics.",
+  "couldNotLoadWeakTopics": "Could not load weak topics",
+  "couldNotLoadYourReviewQueue": "Could not load your review queue.",
+  "couldNotReadSelectedFile": "Could not read selected file.",
+  "couldNotSaveFlashcardProgress": "Could not save flashcard progress.",
+  "couldNotSaveTheExamResult": "Could not save the exam result.",
+  "couldNotUpdateAnswer": "Could not update answer.",
+  "couldNotUpdateExamSection": "Could not update exam section.",
+  "couldNotUpdatePracticeExam": "Could not update practice exam.",
+  "couldNotUpdateQuestion": "Could not update question.",
+  "couldNotUpdateTip": "Could not update tip.",
+  "createACardForOneOfThisTopicSSubtopics": "Create a card for one of this topic's subtopics.",
+  "createAPracticeExamForThisSection": "Create a practice exam for this section.",
+  "createASectionSuchAsAp1Ap2OrWiso": "Create a section such as AP1, AP2, or WISO.",
+  "createASubtopicFirst": "Create a subtopic first.",
+  "createAnswerOptionsForThisQuestion": "Create answer options for this question.",
+  "createAnswer": "Create answer",
+  "createExam": "Create exam",
+  "createQuestion": "Create question",
+  "createQuiz": "Create quiz",
+  "createTheFirstQuestionForThisPracticeExam": "Create the first question for this practice exam.",
+  "createYourFirstNoteForThisSubtopic": "Create your first note for this subtopic.",
+  "createYourFirstQuestionForThisQuiz": "Create your first question for this quiz.",
+  "createYourFirstQuizForThisTopic": "Create your first quiz for this topic.",
+  "createYourFirstSubject": "Create your first subject.",
+  "createYourFirstTopicForThisSubject": "Create your first topic for this subject.",
+  "deleteAnswer": "Delete answer?",
+  "deleteExamSection": "Delete exam section?",
+  "deleteFlashcard": "Delete flashcard?",
+  "deleteNote": "Delete note?",
+  "deletePracticeExam": "Delete practice exam?",
+  "deleteQuestion": "Delete question?",
+  "deleteSubject": "Delete subject?",
+  "deleteSubtopic": "Delete subtopic?",
+  "deleteTip": "Delete tip?",
+  "deleteTopic": "Delete topic?",
+  "delete": "Delete",
+  "divideThisTopicIntoFocusedLearningSections": "Divide this topic into focused learning sections.",
+  "duration": "Duration",
+  "easy": "Easy",
+  "editFlashcard": "Edit flashcard",
+  "editTip": "Edit tip",
+  "edit": "Edit",
+  "enterADurationGreaterThanZero": "Enter a duration greater than zero.",
+  "enterAPercentageBetween1And100": "Enter a percentage between 1 and 100.",
+  "enterAQuestionAndSelectASubtopic": "Enter a question and select a subtopic.",
+  "enterAQuestion": "Enter a question.",
+  "enterAnAnswer": "Enter an answer.",
+  "enterAnExamName": "Enter an exam name.",
+  "enterBothTheFrontAndBackOfTheCard": "Enter both the front and back of the card.",
+  "examName": "Exam name",
+  "examSectionDeleted": "Exam section deleted",
+  "examSectionSuccessfullyCreated": "Exam section successfully created",
+  "examSectionSuccessfullyUpdated": "Exam section successfully updated",
+  "examSectionsMessage": "Exam sections",
+  "excellentWork": "Excellent work!",
+  "explanationOptional": "Explanation (optional)",
+  "explanationAdded": "Explanation added",
+  "explanation": "Explanation",
+  "fewerThan3ClassifiedAnswers": "Fewer than 3 classified answers",
+  "finishQuiz": "Finish quiz",
+  "finish": "Finish",
+  "flashcardActions": "Flashcard actions",
+  "flashcardDeleted": "Flashcard deleted",
+  "flashcardLibrary": "Flashcard library",
+  "flashcardReview": "Flashcard review",
+  "flashcardSuccessfullyCreated": "Flashcard successfully created",
+  "flashcardSuccessfullyUpdated": "Flashcard successfully updated",
+  "front": "Front",
+  "goodProgress": "Good progress!",
+  "good": "Good",
+  "hard": "Hard",
+  "history": "History",
+  "importJsonSeed": "Import JSON Seed",
+  "importSeed": "Import seed",
+  "inThisSession": "In this session",
+  "invalidInput": "Invalid input",
+  "jsonSeed": "JSON seed",
+  "keepPracticing": "Keep practicing!",
+  "keepPracticingMessage": "Keep practicing",
+  "loadingFlashcardsMessage": "Loading flashcards...",
+  "loadingQuiz": "Loading quiz...",
+  "loadingTopics": "Loading topics...",
+  "manageQuestions": "Manage questions",
+  "markdownSupported": "Markdown supported",
+  "mastered": "Mastered",
+  "needAttention": "Need attention",
+  "needsAttention": "Needs attention",
+  "needsMoreData": "Needs more data",
+  "newFlashcard": "New flashcard",
+  "nextCard": "Next card",
+  "nextQuestion": "Next question",
+  "next": "Next",
+  "noAnswersYet": "No answers yet.",
+  "noAttemptsYet": "No attempts yet.",
+  "noExamResultsYet": "No exam results yet",
+  "noExamSectionsYet": "No exam sections yet.",
+  "noFlashcardsYet": "No flashcards yet.",
+  "noPracticeExamsYet": "No practice exams yet.",
+  "noQuestionsFoundForThisQuiz": "No questions found for this quiz.",
+  "noQuestionsFound": "No questions found.",
+  "noQuestionsYet": "No questions yet.",
+  "noQuizYet": "No quiz yet.",
+  "noSubjectsAvailable": "No subjects available.",
+  "noSubjectsYet": "No subjects yet.",
+  "noSubtopic": "No subtopic",
+  "noSubtopicsYet": "No subtopics yet.",
+  "noTimeLimit": "No time limit",
+  "noTipsYet": "No tips yet.",
+  "noTopicsYet": "No topics yet.",
+  "noWeakTopicsDetected": "No weak topics detected",
+  "noteDeleted": "Note deleted",
+  "noteSuccessfullyCreated": "Note successfully created",
+  "noteSuccessfullyUpdated": "Note successfully updated",
+  "notes": "Notes",
+  "okay": "Okay",
+  "optionalMarkdownSupported": "Optional, Markdown supported",
+  "optional": "Optional",
+  "passingPercentage": "Passing percentage",
+  "pasteAJsonSeedBeforeImporting": "Paste a JSON seed before importing.",
+  "performanceOverview": "Performance overview",
+  "pleaseEnterAValidSubtopicName": "Please enter a valid subtopic name.",
+  "pleaseEnterAnAnswerText": "Please enter an answer text.",
+  "pleaseMakeSureAValidNameAndContentWereEntered": "Please make sure a valid name and content were entered.",
+  "pleaseMakeSureAValidNameWasEntered": "Please make sure a valid name was entered.",
+  "practiceExamDeleted": "Practice exam deleted",
+  "practiceExamPassed": "Practice exam passed",
+  "practiceExamSuccessfullyCreated": "Practice exam successfully created",
+  "practiceExamSuccessfullyUpdated": "Practice exam successfully updated",
+  "practiceExams": "Practice exams",
+  "preparingImport": "Preparing import",
+  "previousCard": "Previous card",
+  "previous": "Previous",
+  "questionDeleted": "Question deleted",
+  "questionSuccessfullyCreated": "Question successfully created",
+  "questionSuccessfullyUpdated": "Question successfully updated",
+  "question": "Question",
+  "questions": "Questions",
+  "quizLibrary": "Quiz library",
+  "quizSuccessfullyCreated": "Quiz successfully created",
+  "quiz": "Quiz",
+  "resultsAreGroupedByTheSubtopicAssignedToEachExamQuestion": "Results are grouped by the subtopic assigned to each exam question.",
+  "retryPracticeExam": "Retry practice exam",
+  "retryQuiz": "Retry quiz",
+  "retry": "Retry",
+  "reviewAll": "Review all",
+  "reviewComplete": "Review complete",
+  "reviewQueue": "Review queue",
+  "saveAnswer": "Save answer",
+  "saveNote": "Save Note",
+  "saveQuestion": "Save question",
+  "saveSection": "Save section",
+  "saveSubject": "Save Subject",
+  "saveSubtopic": "Save subtopic",
+  "saveTip": "Save tip",
+  "saveTopic": "Save Topic",
+  "save": "Save",
+  "saving": "Saving...",
+  "savingMessage": "Saving",
+  "scheduledReviewsComeFirstFollowedByNewCards": "Scheduled reviews come first, followed by new cards.",
+  "sectionName": "Section name",
+  "selectAll": "Select all",
+  "selectOneForFocusedPracticeOrSeveralForAMixedQuiz": "Select one for focused practice or several for a mixed quiz.",
+  "selectedJsonFileIsEmpty": "Selected JSON file is empty.",
+  "showAnswer": "Show answer",
+  "showFront": "Show front",
+  "startPracticeExam": "Start practice exam",
+  "startQuiz": "Start quiz",
+  "startReview": "Start review",
+  "stillLearning": "Still learning",
+  "studyNote": "Study Note",
+  "subjectDeleted": "Subject deleted",
+  "subjectName": "Subject name",
+  "subjectSuccessfullyCreated": "Subject successfully created",
+  "subjectSuccessfullyUpdated": "Subject successfully updated",
+  "subjects": "Subjects",
+  "subtopicDeleted": "Subtopic deleted",
+  "subtopicName": "Subtopic name",
+  "subtopicSuccessfullyCreated": "Subtopic successfully created",
+  "subtopicSuccessfullyUpdated": "Subtopic successfully updated",
+  "subtopic": "Subtopic",
+  "subtopics": "Subtopics",
+  "theCardAndItsReviewProgressWillBeDeletedPermanently": "The card and its review progress will be deleted permanently.",
+  "theSavedExamResultsCouldNotBeEvaluated": "The saved exam results could not be evaluated.",
+  "thereAreNoFlashcardsReadyForReview": "There are no flashcards ready for review.",
+  "thereIsNotEnoughEvidenceOfAWeakAreaYetCompleteMoreExamsToKeepTheReportUseful": "There is not enough evidence of a weak area yet. Complete more exams to keep the report useful.",
+  "thisAnswerOptionWillBeDeleted": "This answer option will be deleted.",
+  "thisWillAlsoDeleteAllAnswerOptionsForThisQuestion": "This will also delete all answer options for this question.",
+  "thisWillAlsoDeleteItsAnswerOptions": "This will also delete its answer options.",
+  "thisWillAlsoDeleteItsNotesQuizQuestionsAndAnswers": "This will also delete its notes, quiz, questions, and answers.",
+  "thisWillAlsoDeleteItsTopicsNotesQuizzesQuestionsAndAnswers": "This will also delete its topics, notes, quizzes, questions, and answers.",
+  "thisWillDeleteItsNotesAndStudyModeQuestionsPracticeExamQuestionsWillBeKeptWithoutASubtopic": "This will delete its notes and Study Mode questions. Practice exam questions will be kept without a subtopic.",
+  "tipDeleted": "Tip deleted",
+  "tipSuccessfullyCreated": "Tip successfully created",
+  "tipSuccessfullyUpdated": "Tip successfully updated",
+  "tip": "Tip",
+  "tipsRecommendations": "Tips & recommendations",
+  "tips": "Tips",
+  "title": "Title",
+  "topicDeleted": "Topic deleted",
+  "topicName": "Topic name",
+  "topicSuccessfullyCreated": "Topic successfully created",
+  "topicSuccessfullyUpdated": "Topic successfully updated",
+  "topics": "Topics",
+  "tryLoadingTheFlashcardsAgain": "Try loading the flashcards again.",
+  "validatingSeed": "Validating seed",
+  "youAreUpToDate": "You are up to date.",
+  "cardCount": "{count, plural, =1{1 card} other{{count} cards}}",
+  "@cardCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "accuracyAndAnswers": "{accuracy}% · {count, plural, =1{1 answer} other{{count} answers}}",
+  "@accuracyAndAnswers": {
+    "placeholders": {
+      "accuracy": {
+        "type": "int"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "correctOutOfTotal": "{correct}/{total} correct",
+  "@correctOutOfTotal": {
+    "placeholders": {
+      "correct": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "durationMinutes": "{minutes} min",
+  "@durationMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "unclassifiedAnswers": "{count, plural, =1{1 answer was not included because the question has no valid subtopic.} other{{count} answers were not included because their questions have no valid subtopic.}}",
+  "@unclassifiedAnswers": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "topicCount": "{count, plural, =1{1 topic} other{{count} topics}}",
+  "@topicCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "examScoreSummary": "{correct} correct | {incorrect} incorrect | Required: {requiredPercentage}%",
+  "@examScoreSummary": {
+    "placeholders": {
+      "correct": {
+        "type": "int"
+      },
+      "incorrect": {
+        "type": "int"
+      },
+      "requiredPercentage": {
+        "type": "int"
+      }
+    }
+  },
+  "flashcardCount": "{count, plural, =1{1 flashcard} other{{count} flashcards}}",
+  "@flashcardCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "cardPosition": "Card {index} of {total}",
+  "@cardPosition": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "couldNotImportSeedDetails": "Could not import seed: {details}",
+  "@couldNotImportSeedDetails": {
+    "placeholders": {
+      "details": {
+        "type": "String"
+      }
+    }
+  },
+  "deleteNamedExamSection": "Delete “{name}”? Its practice exams and results will also be deleted.",
+  "@deleteNamedExamSection": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "deleteNamedItem": "Do you want to delete “{name}”?",
+  "@deleteNamedItem": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "deleteNamedPracticeExam": "Do you want to delete “{name}”? Its questions and results will also be deleted.",
+  "@deleteNamedPracticeExam": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "importComplete": "Import complete: {created} created, {skipped} already present.",
+  "@importComplete": {
+    "placeholders": {
+      "created": {
+        "type": "int"
+      },
+      "skipped": {
+        "type": "int"
+      }
+    }
+  },
+  "passingAndDuration": "Passing: {percentage}% | {duration}",
+  "@passingAndDuration": {
+    "placeholders": {
+      "percentage": {
+        "type": "int"
+      },
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "questionPosition": "Question {index} of {total}",
+  "@questionPosition": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "questionNumber": "Question {index}",
+  "@questionNumber": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      }
+    }
+  },
+  "reviewedFlashcards": "{count, plural, =1{You reviewed 1 flashcard.} other{You reviewed {count} flashcards.}}",
+  "@reviewedFlashcards": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "examNeedsQuestion": "Add at least one question before starting the practice exam.",
+  "examNeedsAnswerOptions": "Every question needs at least {count} answer options.",
+  "@examNeedsAnswerOptions": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "examNeedsOneCorrect": "Every question needs exactly one correct answer.",
+  "quizNeedsQuestion": "Add at least one question before starting the quiz.",
+  "selectedSubtopicsNeedQuestions": "The selected subtopics do not contain any questions.",
+  "questionNeedsAnswer": "Every question needs at least one answer.",
+  "questionNeedsCorrectAnswer": "Every question needs one correct answer.",
+  "onlyOneCorrectAnswer": "A question can only have one correct answer.",
+  "maximumQuizAnswers": "A question can have a maximum of 4 answers.",
+  "importProgress": "{step} ({processed}/{total})",
+  "@importProgress": {
+    "placeholders": {
+      "step": {
+        "type": "String"
+      },
+      "processed": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "importingNamedItem": "{kind}: {name}",
+  "@importingNamedItem": {
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "subject": "Subject",
+  "topic": "Topic",
+  "flashcard": "Flashcard",
+  "quizQuestion": "Quiz question",
+  "quizAnswer": "Quiz answer",
+  "examSection": "Exam section",
+  "examTip": "Exam tip",
+  "practiceExam": "Practice exam",
+  "practiceExamQuestion": "Practice exam question",
+  "practiceExamAnswer": "Practice exam answer",
+  "seedMalformedJson": "The file does not contain valid JSON.",
+  "seedInvalidField": "The file has an invalid value or is missing a required field.",
+  "seedUnsupportedVersion": "Unsupported seed version.",
+  "seedEmptySeed": "The seed must contain subjects or exam sections.",
+  "seedDuplicateSubject": "Subject \"{name}\" is duplicated.",
+  "@seedDuplicateSubject": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "seedDuplicateSection": "Exam section \"{name}\" is duplicated.",
+  "@seedDuplicateSection": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "seedEmptySectionName": "Exam section name cannot be empty.",
+  "seedDuplicateTip": "Tip \"{name}\" is duplicated in exam section \"{parent}\".",
+  "@seedDuplicateTip": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "parent": {
+        "type": "String"
+      }
+    }
+  },
+  "seedDuplicatePracticeExam": "Practice exam \"{name}\" is duplicated in exam section \"{parent}\".",
+  "@seedDuplicatePracticeExam": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "parent": {
+        "type": "String"
+      }
+    }
+  },
+  "seedEmptyTipName": "Tip name cannot be empty in exam section \"{name}\".",
+  "@seedEmptyTipName": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "seedEmptyTipContent": "Tip \"{name}\" cannot have empty markdown text.",
+  "@seedEmptyTipContent": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "seedEmptyExamName": "Practice exam name cannot be empty in exam section \"{name}\".",
+  "@seedEmptyExamName": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "seedInvalidPassingPercentage": "Practice exam \"{name}\" must have a passing percentage between 0 and 100.",
+  "@seedInvalidPassingPercentage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "seedInvalidDuration": "Practice exam \"{name}\" must have a positive duration.",
+  "@seedInvalidDuration": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "seedExamWithoutQuestions": "Practice exam \"{name}\" must contain at least one question.",
+  "@seedExamWithoutQuestions": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "seedDuplicateExamQuestion": "Practice exam \"{name}\" contains a duplicated question.",
+  "@seedDuplicateExamQuestion": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "seedEmptyExamQuestion": "Question text cannot be empty in practice exam \"{name}\".",
+  "@seedEmptyExamQuestion": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "seedEmptyExamExplanation": "Question explanation cannot be empty in practice exam \"{name}\".",
+  "@seedEmptyExamExplanation": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "seedEmptyExamSubtopicReference": "Practice exam subtopic references cannot contain empty names.",
+  "seedTooFewExamAnswers": "Every question in practice exam \"{name}\" needs at least 3 answer options.",
+  "@seedTooFewExamAnswers": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "seedDuplicateExamAnswer": "Practice exam \"{name}\" contains duplicated answer \"{parent}\".",
+  "@seedDuplicateExamAnswer": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "parent": {
+        "type": "String"
+      }
+    }
+  },
+  "seedInvalidExamCorrectAnswers": "Every question in practice exam \"{name}\" needs exactly one correct answer.",
+  "@seedInvalidExamCorrectAnswers": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "seedEmptyExamAnswer": "Answer text cannot be empty in practice exam \"{name}\".",
+  "@seedEmptyExamAnswer": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "seedEmptySubjectName": "Subject name cannot be empty.",
+  "seedSubjectWithoutTopics": "Subject \"{name}\" must contain at least one topic.",
+  "@seedSubjectWithoutTopics": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "seedDuplicateTopic": "Topic \"{name}\" is duplicated in subject \"{parent}\".",
+  "@seedDuplicateTopic": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "parent": {
+        "type": "String"
+      }
+    }
+  },
+  "seedEmptyTopicName": "Topic name cannot be empty in subject \"{name}\".",
+  "@seedEmptyTopicName": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "seedTopicWithoutSubtopics": "Topic \"{name}\" must contain at least one subtopic.",
+  "@seedTopicWithoutSubtopics": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "seedEmptySubtopicName": "Subtopic name cannot be empty in topic \"{name}\".",
+  "@seedEmptySubtopicName": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "seedDuplicateSubtopic": "Subtopic \"{name}\" is duplicated in topic \"{parent}\".",
+  "@seedDuplicateSubtopic": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "parent": {
+        "type": "String"
+      }
+    }
+  },
+  "seedDuplicateNote": "Study note \"{name}\" is duplicated in subtopic \"{parent}\".",
+  "@seedDuplicateNote": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "parent": {
+        "type": "String"
+      }
+    }
+  },
+  "seedDuplicateFlashcard": "Flashcard \"{name}\" is duplicated in subtopic \"{parent}\".",
+  "@seedDuplicateFlashcard": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "parent": {
+        "type": "String"
+      }
+    }
+  },
+  "seedEmptyFlashcard": "Flashcards in subtopic \"{name}\" cannot have empty front or back text.",
+  "@seedEmptyFlashcard": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "seedEmptyNoteName": "Study note name cannot be empty in subtopic \"{name}\".",
+  "@seedEmptyNoteName": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "seedEmptyNoteContent": "Study note \"{name}\" cannot have empty markdown text.",
+  "@seedEmptyNoteContent": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "seedEmptyQuizName": "Quiz name cannot be empty in topic \"{name}\".",
+  "@seedEmptyQuizName": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "seedQuizWithoutQuestions": "Quiz \"{name}\" must contain at least one question.",
+  "@seedQuizWithoutQuestions": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "seedDuplicateQuizQuestion": "Quiz \"{name}\" contains a duplicated question.",
+  "@seedDuplicateQuizQuestion": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "seedMissingQuestionSubtopic": "Every question in topic \"{name}\" must specify a subtopic.",
+  "@seedMissingQuestionSubtopic": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "seedUnknownQuestionSubtopic": "Question references unknown subtopic \"{name}\" in topic \"{parent}\".",
+  "@seedUnknownQuestionSubtopic": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "parent": {
+        "type": "String"
+      }
+    }
+  },
+  "seedEmptyQuizQuestion": "Question text cannot be empty in quiz \"{name}\".",
+  "@seedEmptyQuizQuestion": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "seedEmptyQuizExplanation": "Question explanation cannot be empty in quiz \"{name}\".",
+  "@seedEmptyQuizExplanation": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "seedQuizQuestionWithoutAnswers": "Every question in quiz \"{name}\" needs at least one answer.",
+  "@seedQuizQuestionWithoutAnswers": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "seedQuizQuestionWithoutCorrectAnswer": "Every question in quiz \"{name}\" needs one correct answer.",
+  "@seedQuizQuestionWithoutCorrectAnswer": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "seedQuizQuestionWithExtraCorrectAnswers": "Every question in quiz \"{name}\" can only have one correct answer.",
+  "@seedQuizQuestionWithExtraCorrectAnswers": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "seedEmptyQuizAnswer": "Answer text cannot be empty in quiz \"{name}\".",
+  "@seedEmptyQuizAnswer": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "seedDuplicateQuizAnswer": "Quiz \"{name}\" contains duplicated answer \"{parent}\".",
+  "@seedDuplicateQuizAnswer": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "parent": {
+        "type": "String"
+      }
+    }
+  },
+  "seedNotJsonObject": "Seed JSON must be an object.",
+  "seedSubjectsNotList": "subjects must be a list.",
+  "seedSubjectNotObject": "Each subject must be an object.",
+  "seedSectionsNotList": "examSections must be a list.",
+  "seedSectionNotObject": "Each exam section must be an object.",
+  "seedExamsNotList": "practiceExams must be a list.",
+  "seedExamNotObject": "Each practice exam must be an object.",
+  "seedExamQuestionsNotList": "Practice exam questions must be a list.",
+  "seedExamQuestionNotObject": "Each practice exam question must be an object.",
+  "seedExamSubtopicNotObject": "Practice exam subtopic must be an object.",
+  "seedTipsNotList": "tips must be a list.",
+  "seedTipNotObject": "Each exam tip must be an object.",
+  "seedTopicsNotList": "topics must be a list.",
+  "seedTopicNotObject": "Each topic must be an object.",
+  "seedSubtopicsNotList": "subtopics must be a list.",
+  "seedSubtopicNotObject": "Each subtopic must be an object.",
+  "seedFlashcardsNotList": "flashcards must be a list.",
+  "seedFlashcardNotObject": "Each flashcard must be an object.",
+  "seedNotesNotList": "studyNotes must be a list.",
+  "seedNoteNotObject": "Each study note must be an object.",
+  "seedQuizNotObject": "quiz must be an object.",
+  "seedQuestionsNotList": "questions must be a list.",
+  "seedQuestionNotObject": "Each question must be an object.",
+  "seedAnswersNotList": "answerOptions must be a list.",
+  "seedAnswerNotObject": "Each answer option must be an object.",
+  "seedDifferentQuizAlreadyExists": "Topic \"{name}\" already has a different quiz.",
+  "@seedDifferentQuizAlreadyExists": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "seedConflictingQuizAnswer": "Answer \"{name}\" already exists with a different correctness value.",
+  "@seedConflictingQuizAnswer": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "seedConflictingExamAnswer": "Practice exam answer \"{name}\" already exists with a different correctness value.",
+  "@seedConflictingExamAnswer": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "seedUnknownExamSubject": "Unknown subject \"{name}\" in practice exam question.",
+  "@seedUnknownExamSubject": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "seedUnknownExamTopic": "Unknown topic \"{name}\" in practice exam question.",
+  "@seedUnknownExamTopic": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "seedUnknownExamSubtopic": "Unknown subtopic \"{name}\" in practice exam question.",
+  "@seedUnknownExamSubtopic": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  }
 }

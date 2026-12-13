@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:frontend/features/exam/domain/models/practice_exam.dart';
 import 'package:frontend/features/exam/presentation/screens/practice_exam_play_screen.dart';
+import 'package:frontend/features/study_content/presentation/widgets/recommended_study_notes.dart';
 import 'package:percent_indicator/circular_percent_indicator.dart';
+import 'package:frontend/l10n/app_localizations.dart';
 
 class PracticeExamResultScreen extends StatelessWidget {
   const PracticeExamResultScreen({
@@ -9,11 +11,13 @@ class PracticeExamResultScreen extends StatelessWidget {
     required this.practiceExam,
     required this.correctAnswersCount,
     required this.totalQuestions,
+    required this.missedSubtopicIds,
   });
 
   final PracticeExam practiceExam;
   final int correctAnswersCount;
   final int totalQuestions;
+  final Set<String> missedSubtopicIds;
 
   @override
   Widget build(BuildContext context) {
@@ -68,7 +72,9 @@ class PracticeExamResultScreen extends StatelessWidget {
                     ),
                     SizedBox(height: isCompact ? 16 : 32),
                     Text(
-                      hasPassed ? 'Practice exam passed' : 'Keep practicing',
+                      hasPassed
+                          ? AppLocalizations.of(context).practiceExamPassed
+                          : AppLocalizations.of(context).keepPracticingMessage,
                       textAlign: TextAlign.center,
                       style: TextStyle(
                         fontSize: isCompact ? 22 : 28,
@@ -77,12 +83,15 @@ class PracticeExamResultScreen extends StatelessWidget {
                     ),
                     const SizedBox(height: 12),
                     Text(
-                      '$correctAnswersCount correct | '
-                      '$incorrectAnswersCount incorrect | '
-                      'Required: ${practiceExam.passingPercentage}%',
+                      AppLocalizations.of(context).examScoreSummary(
+                        correctAnswersCount,
+                        incorrectAnswersCount,
+                        practiceExam.passingPercentage,
+                      ),
                       textAlign: TextAlign.center,
                       style: const TextStyle(fontSize: 17),
                     ),
+                    RecommendedStudyNotes(subtopicIds: missedSubtopicIds),
                     SizedBox(height: isCompact ? 24 : 72),
                     FilledButton.icon(
                       style: FilledButton.styleFrom(
@@ -103,12 +112,16 @@ class PracticeExamResultScreen extends StatelessWidget {
                         );
                       },
                       icon: const Icon(Icons.replay),
-                      label: const Text('Retry practice exam'),
+                      label: Text(
+                        AppLocalizations.of(context).retryPracticeExam,
+                      ),
                     ),
                     const SizedBox(height: 12),
                     TextButton(
                       onPressed: () => Navigator.pop(context),
-                      child: const Text('Back to practice exams'),
+                      child: Text(
+                        AppLocalizations.of(context).backToPracticeExams,
+                      ),
                     ),
                   ],
                 ),

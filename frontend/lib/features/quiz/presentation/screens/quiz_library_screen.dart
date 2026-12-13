@@ -7,6 +7,7 @@ import 'package:frontend/features/study_content/application/providers/topics_str
 import 'package:frontend/features/study_content/domain/models/subject.dart';
 import 'package:frontend/features/study_content/domain/models/topic.dart';
 import 'package:frontend/features/study_content/presentation/screens/topic_detail_screen.dart';
+import 'package:frontend/l10n/app_localizations.dart';
 
 class QuizLibraryScreen extends ConsumerWidget {
   const QuizLibraryScreen({super.key});
@@ -16,17 +17,20 @@ class QuizLibraryScreen extends ConsumerWidget {
     final subjectsAsync = ref.watch(subjectsStreamProvider);
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Quiz library')),
+      appBar: AppBar(title: Text(AppLocalizations.of(context).quizLibrary)),
       body: ResponsiveContent(
         maxWidth: 1100,
         padding: EdgeInsets.zero,
         child: subjectsAsync.when(
           loading: () => const Center(child: CircularProgressIndicator()),
-          error: (error, stackTrace) =>
-              const Center(child: Text('Could not load subjects.')),
+          error: (error, stackTrace) => Center(
+            child: Text(AppLocalizations.of(context).couldNotLoadSubjects),
+          ),
           data: (subjects) {
             if (subjects.isEmpty) {
-              return const Center(child: Text('No subjects available.'));
+              return Center(
+                child: Text(AppLocalizations.of(context).noSubjectsAvailable),
+              );
             }
 
             final sortedSubjects = [...subjects]
@@ -64,12 +68,12 @@ class _SubjectQuizSection extends ConsumerWidget {
         loading: () => ListTile(
           leading: const Icon(Icons.folder_outlined),
           title: Text(subject.name),
-          subtitle: const Text('Loading topics...'),
+          subtitle: Text(AppLocalizations.of(context).loadingTopics),
         ),
         error: (error, stackTrace) => ListTile(
           leading: const Icon(Icons.error_outline),
           title: Text(subject.name),
-          subtitle: const Text('Could not load topics.'),
+          subtitle: Text(AppLocalizations.of(context).couldNotLoadTopics),
         ),
         data: (topics) {
           final sortedTopics = [...topics]
@@ -79,7 +83,7 @@ class _SubjectQuizSection extends ConsumerWidget {
             leading: const Icon(Icons.folder_outlined),
             title: Text(subject.name),
             subtitle: Text(
-              '${topics.length} ${topics.length == 1 ? 'topic' : 'topics'}',
+              AppLocalizations.of(context).topicCount(topics.length),
             ),
             children: [
               for (final topic in sortedTopics) _TopicQuizTile(topic: topic),
@@ -135,14 +139,14 @@ class _TopicQuizTile extends ConsumerWidget {
         ListTile(
           leading: const Icon(Icons.quiz_outlined),
           title: Text(topic.name),
-          subtitle: const Text('Loading quiz...'),
+          subtitle: Text(AppLocalizations.of(context).loadingQuiz),
         ),
       ),
       error: (error, stackTrace) => quizCard(
         ListTile(
           leading: const Icon(Icons.error_outline),
           title: Text(topic.name),
-          subtitle: const Text('Could not load quiz.'),
+          subtitle: Text(AppLocalizations.of(context).couldNotLoadQuiz),
         ),
       ),
       data: (quiz) {

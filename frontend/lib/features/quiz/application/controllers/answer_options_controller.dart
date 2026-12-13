@@ -1,3 +1,4 @@
+import 'package:frontend/core/assessment/assessment_issue.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:frontend/features/quiz/application/providers/answer_options_repository_provider.dart';
 import 'package:frontend/features/quiz/domain/repositories/answer_options_repository.dart';
@@ -23,7 +24,7 @@ class AnswerOptionsController {
   final AnswerOptionsRepository answerOptionsRepository;
   final String questionId;
 
-  Future<String?> addAnswerOption({
+  Future<AssessmentIssue?> addAnswerOption({
     required String markdownText,
     required bool isCorrect,
   }) async {
@@ -31,7 +32,7 @@ class AnswerOptionsController {
         .getAnswerOptionsByQuestionId(questionId);
 
     if (existingAnswers.length >= 4) {
-      return 'A question can have a maximum of 4 answers.';
+      return AssessmentIssue.maximumQuizAnswers;
     }
 
     final alreadyHasCorrectAnswer = existingAnswers.any(
@@ -39,7 +40,7 @@ class AnswerOptionsController {
     );
 
     if (isCorrect && alreadyHasCorrectAnswer) {
-      return 'A question can only have one correct answer.';
+      return AssessmentIssue.onlyOneCorrectAnswer;
     }
 
     await answerOptionsRepository.addAnswerOption(
@@ -55,7 +56,7 @@ class AnswerOptionsController {
     await answerOptionsRepository.removeAnswerOption(id);
   }
 
-  Future<String?> updateAnswerOption({
+  Future<AssessmentIssue?> updateAnswerOption({
     required String id,
     required String markdownText,
     required bool isCorrect,
@@ -68,7 +69,7 @@ class AnswerOptionsController {
     );
 
     if (isCorrect && alreadyHasAnotherCorrectAnswer) {
-      return 'A question can only have one correct answer.';
+      return AssessmentIssue.onlyOneCorrectAnswer;
     }
 
     await answerOptionsRepository.updateAnswerOption(

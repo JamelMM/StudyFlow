@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:frontend/features/study_content/domain/models/subtopic.dart';
 import 'package:frontend/core/widgets/app_button_styles.dart';
+import 'package:frontend/l10n/app_localizations.dart';
 
 class NewQuestion extends StatefulWidget {
   const NewQuestion({
@@ -37,14 +38,16 @@ class _NewQuestionState extends State<NewQuestion> {
       showDialog(
         context: context,
         builder: (ctx) => AlertDialog(
-          title: const Text('Invalid input'),
-          content: const Text('Enter a question and select a subtopic.'),
+          title: Text(AppLocalizations.of(context).invalidInput),
+          content: Text(
+            AppLocalizations.of(context).enterAQuestionAndSelectASubtopic,
+          ),
           actions: [
             TextButton(
               onPressed: () {
                 Navigator.pop(ctx);
               },
-              child: const Text('Okay'),
+              child: Text(AppLocalizations.of(context).okay),
             ),
           ],
         ),
@@ -95,8 +98,8 @@ class _NewQuestionState extends State<NewQuestion> {
             controller: _markdownTextController,
             maxLength: 300,
             maxLines: 4,
-            decoration: const InputDecoration(
-              labelText: 'Question',
+            decoration: InputDecoration(
+              labelText: AppLocalizations.of(context).question,
               alignLabelWithHint: true,
               border: OutlineInputBorder(),
             ),
@@ -105,7 +108,9 @@ class _NewQuestionState extends State<NewQuestion> {
           DropdownButtonFormField<String>(
             initialValue: _selectedSubtopicId,
             isExpanded: true,
-            decoration: const InputDecoration(labelText: 'Subtopic'),
+            decoration: InputDecoration(
+              labelText: AppLocalizations.of(context).subtopic,
+            ),
             items: widget.subtopics
                 .map(
                   (subtopic) => DropdownMenuItem(
@@ -127,8 +132,8 @@ class _NewQuestionState extends State<NewQuestion> {
             controller: _explanationMarkdownController,
             maxLength: 2000,
             maxLines: 6,
-            decoration: const InputDecoration(
-              labelText: 'Explanation (optional)',
+            decoration: InputDecoration(
+              labelText: AppLocalizations.of(context).explanationOptional,
               alignLabelWithHint: true,
               border: OutlineInputBorder(),
             ),
@@ -143,7 +148,7 @@ class _NewQuestionState extends State<NewQuestion> {
                     : () {
                         Navigator.pop(context);
                       },
-                child: const Text('Cancel'),
+                child: Text(AppLocalizations.of(context).cancel),
               ),
               const SizedBox(width: 8),
               FilledButton(
@@ -154,7 +159,7 @@ class _NewQuestionState extends State<NewQuestion> {
                         dimension: 18,
                         child: CircularProgressIndicator(strokeWidth: 2),
                       )
-                    : const Text('Save question'),
+                    : Text(AppLocalizations.of(context).saveQuestion),
               ),
             ],
           ),

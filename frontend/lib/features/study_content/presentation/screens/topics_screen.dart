@@ -11,6 +11,7 @@ import 'package:frontend/core/widgets/empty_state_message.dart';
 import 'package:frontend/features/study_content/application/controllers/topics_controller.dart';
 import 'package:frontend/features/study_content/application/providers/topics_stream_provider.dart';
 import 'package:frontend/core/widgets/responsive_layout.dart';
+import 'package:frontend/l10n/app_localizations.dart';
 
 class TopicsScreen extends ConsumerStatefulWidget {
   const TopicsScreen({super.key, required this.subject});
@@ -45,7 +46,7 @@ class _TopicsScreenState extends ConsumerState<TopicsScreen> {
 
     ScaffoldMessenger.of(context).clearSnackBars();
     ScaffoldMessenger.of(context).showSnackBar(
-      appSuccessSnackBar('Topic successfully created'),
+      appSuccessSnackBar(AppLocalizations.of(context).topicSuccessfullyCreated),
     );
   }
 
@@ -60,7 +61,7 @@ class _TopicsScreenState extends ConsumerState<TopicsScreen> {
 
     ScaffoldMessenger.of(context).clearSnackBars();
     ScaffoldMessenger.of(context).showSnackBar(
-      appDeleteSnackBar('Topic deleted'),
+      appDeleteSnackBar(AppLocalizations.of(context).topicDeleted),
     );
   }
 
@@ -69,22 +70,24 @@ class _TopicsScreenState extends ConsumerState<TopicsScreen> {
       context: context,
       builder: (ctx) {
         return AlertDialog(
-          title: const Text('Delete topic?'),
-          content: const Text(
-            'This will also delete its notes, quiz, questions, and answers.',
+          title: Text(AppLocalizations.of(context).deleteTopic),
+          content: Text(
+            AppLocalizations.of(
+              context,
+            ).thisWillAlsoDeleteItsNotesQuizQuestionsAndAnswers,
           ),
           actions: [
             TextButton(
               onPressed: () {
                 Navigator.pop(ctx, false);
               },
-              child: const Text('Cancel'),
+              child: Text(AppLocalizations.of(context).cancel),
             ),
             TextButton(
               onPressed: () {
                 Navigator.pop(ctx, true);
               },
-              child: const Text('Delete'),
+              child: Text(AppLocalizations.of(context).delete),
             ),
           ],
         );
@@ -125,7 +128,7 @@ class _TopicsScreenState extends ConsumerState<TopicsScreen> {
 
     ScaffoldMessenger.of(context).clearSnackBars();
     ScaffoldMessenger.of(context).showSnackBar(
-      appSuccessSnackBar('Topic successfully updated'),
+      appSuccessSnackBar(AppLocalizations.of(context).topicSuccessfullyUpdated),
     );
   }
 
@@ -136,14 +139,16 @@ class _TopicsScreenState extends ConsumerState<TopicsScreen> {
     Widget mainContent = topicsAsync.when(
       loading: () => const Center(child: CircularProgressIndicator()),
       error: (error, stackTrace) =>
-          const Center(child: Text('Could not load topics.')),
+          Center(child: Text(AppLocalizations.of(context).couldNotLoadTopics)),
       data: (topics) {
         if (topics.isEmpty) {
           return EmptyStateMessage(
             icon: Icons.create_new_folder_outlined,
-            title: 'No topics yet.',
-            message: 'Create your first topic for this subject.',
-            buttonText: 'Add topic',
+            title: AppLocalizations.of(context).noTopicsYet,
+            message: AppLocalizations.of(
+              context,
+            ).createYourFirstTopicForThisSubject,
+            buttonText: AppLocalizations.of(context).addTopic,
             onPressed: _openAddTopicOverlay,
           );
         }
@@ -171,9 +176,7 @@ class _TopicsScreenState extends ConsumerState<TopicsScreen> {
                       Navigator.push(
                         context,
                         MaterialPageRoute(
-                          builder: (context) => TopicDetailScreen(
-                            topic: topic,
-                          ),
+                          builder: (context) => TopicDetailScreen(topic: topic),
                         ),
                       );
                     },
@@ -191,22 +194,25 @@ class _TopicsScreenState extends ConsumerState<TopicsScreen> {
                               }
 
                               if (value == 'delete') {
-                                final shouldRemove =
-                                    await _confirmRemoveTopic(topic);
+                                final shouldRemove = await _confirmRemoveTopic(
+                                  topic,
+                                );
 
                                 if (shouldRemove == true) {
                                   _removeTopic(topic);
                                 }
                               }
                             },
-                            itemBuilder: (context) => const [
+                            itemBuilder: (context) => [
                               PopupMenuItem(
                                 value: 'edit',
-                                child: Text('Edit'),
+                                child: Text(AppLocalizations.of(context).edit),
                               ),
                               PopupMenuItem(
                                 value: 'delete',
-                                child: Text('Delete'),
+                                child: Text(
+                                  AppLocalizations.of(context).delete,
+                                ),
                               ),
                             ],
                           ),
@@ -240,7 +246,7 @@ class _TopicsScreenState extends ConsumerState<TopicsScreen> {
           children: [
             Center(
               child: Text(
-                'Topics',
+                AppLocalizations.of(context).topics,
                 style: GoogleFonts.inter(
                   fontSize: 20,
                   fontWeight: FontWeight.bold,

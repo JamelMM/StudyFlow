@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:frontend/features/quiz/domain/models/quiz.dart';
 import 'package:frontend/features/quiz/presentation/screens/quiz_play_screen.dart';
 import 'package:percent_indicator/circular_percent_indicator.dart';
+import 'package:frontend/l10n/app_localizations.dart';
 
 class QuizResultScreen extends StatelessWidget {
   const QuizResultScreen({
@@ -31,11 +32,11 @@ class QuizResultScreen extends StatelessWidget {
     String resultMessage;
 
     if (percentage == 100) {
-      resultMessage = 'Excellent work!';
+      resultMessage = AppLocalizations.of(context).excellentWork;
     } else if (percentage >= 70) {
-      resultMessage = 'Good progress!';
+      resultMessage = AppLocalizations.of(context).goodProgress;
     } else {
-      resultMessage = 'Keep practicing!';
+      resultMessage = AppLocalizations.of(context).keepPracticing;
     }
 
     return Scaffold(
@@ -79,7 +80,9 @@ class QuizResultScreen extends StatelessWidget {
                     ),
                     SizedBox(height: isCompact ? 16 : 32),
                     Text(
-                      '$correctAnswersCount / $totalQuestions correct',
+                      AppLocalizations.of(
+                        context,
+                      ).correctOutOfTotal(correctAnswersCount, totalQuestions),
                       textAlign: TextAlign.center,
                       style: TextStyle(
                         fontSize: isCompact ? 22 : 28,
@@ -113,14 +116,14 @@ class QuizResultScreen extends StatelessWidget {
                         );
                       },
                       icon: const Icon(Icons.replay),
-                      label: const Text('Retry quiz'),
+                      label: Text(AppLocalizations.of(context).retryQuiz),
                     ),
                     const SizedBox(height: 12),
                     TextButton(
                       onPressed: () {
                         Navigator.pop(context);
                       },
-                      child: const Text('Back to quiz'),
+                      child: Text(AppLocalizations.of(context).backToQuiz),
                     ),
                   ],
                 ),

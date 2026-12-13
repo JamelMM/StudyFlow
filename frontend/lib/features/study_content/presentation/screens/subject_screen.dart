@@ -10,6 +10,7 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:frontend/features/study_content/application/controllers/subjects_controller.dart';
 import 'package:frontend/core/widgets/responsive_layout.dart';
+import 'package:frontend/l10n/app_localizations.dart';
 
 class SubjectScreen extends ConsumerStatefulWidget {
   const SubjectScreen({super.key});
@@ -39,9 +40,11 @@ class _SubjectScreenState extends ConsumerState<SubjectScreen> {
     }
 
     ScaffoldMessenger.of(context).clearSnackBars();
-    ScaffoldMessenger.of(
-      context,
-    ).showSnackBar(appSuccessSnackBar('Subject successfully created'));
+    ScaffoldMessenger.of(context).showSnackBar(
+      appSuccessSnackBar(
+        AppLocalizations.of(context).subjectSuccessfullyCreated,
+      ),
+    );
   }
 
   Future<void> _removeSubject(Subject subject) async {
@@ -52,9 +55,9 @@ class _SubjectScreenState extends ConsumerState<SubjectScreen> {
     }
 
     ScaffoldMessenger.of(context).clearSnackBars();
-    ScaffoldMessenger.of(
-      context,
-    ).showSnackBar(appDeleteSnackBar('Subject deleted'));
+    ScaffoldMessenger.of(context).showSnackBar(
+      appDeleteSnackBar(AppLocalizations.of(context).subjectDeleted),
+    );
   }
 
   Future<bool> _confirmRemoveSubject(Subject subject) async {
@@ -62,22 +65,24 @@ class _SubjectScreenState extends ConsumerState<SubjectScreen> {
       context: context,
       builder: (ctx) {
         return AlertDialog(
-          title: const Text('Delete subject?'),
-          content: const Text(
-            'This will also delete its topics, notes, quizzes, questions, and answers.',
+          title: Text(AppLocalizations.of(context).deleteSubject),
+          content: Text(
+            AppLocalizations.of(
+              context,
+            ).thisWillAlsoDeleteItsTopicsNotesQuizzesQuestionsAndAnswers,
           ),
           actions: [
             TextButton(
               onPressed: () {
                 Navigator.pop(ctx, false);
               },
-              child: const Text('Cancel'),
+              child: Text(AppLocalizations.of(context).cancel),
             ),
             TextButton(
               onPressed: () {
                 Navigator.pop(ctx, true);
               },
-              child: const Text('Delete'),
+              child: Text(AppLocalizations.of(context).delete),
             ),
           ],
         );
@@ -117,9 +122,11 @@ class _SubjectScreenState extends ConsumerState<SubjectScreen> {
     }
 
     ScaffoldMessenger.of(context).clearSnackBars();
-    ScaffoldMessenger.of(
-      context,
-    ).showSnackBar(appSuccessSnackBar('Subject successfully updated'));
+    ScaffoldMessenger.of(context).showSnackBar(
+      appSuccessSnackBar(
+        AppLocalizations.of(context).subjectSuccessfullyUpdated,
+      ),
+    );
   }
 
   @override
@@ -131,15 +138,17 @@ class _SubjectScreenState extends ConsumerState<SubjectScreen> {
         return const Center(child: CircularProgressIndicator());
       },
       error: (error, stackTrace) {
-        return const Center(child: Text('Could not load subjects.'));
+        return Center(
+          child: Text(AppLocalizations.of(context).couldNotLoadSubjects),
+        );
       },
       data: (subjects) {
         if (subjects.isEmpty) {
           return EmptyStateMessage(
             icon: Icons.menu_book_outlined,
-            title: 'No subjects yet.',
-            message: 'Create your first subject.',
-            buttonText: 'Add subject',
+            title: AppLocalizations.of(context).noSubjectsYet,
+            message: AppLocalizations.of(context).createYourFirstSubject,
+            buttonText: AppLocalizations.of(context).addSubject,
             onPressed: _openAddSubjectOverlay,
           );
         }
@@ -194,14 +203,16 @@ class _SubjectScreenState extends ConsumerState<SubjectScreen> {
                                 }
                               }
                             },
-                            itemBuilder: (context) => const [
+                            itemBuilder: (context) => [
                               PopupMenuItem(
                                 value: 'edit',
-                                child: Text('Edit'),
+                                child: Text(AppLocalizations.of(context).edit),
                               ),
                               PopupMenuItem(
                                 value: 'delete',
-                                child: Text('Delete'),
+                                child: Text(
+                                  AppLocalizations.of(context).delete,
+                                ),
                               ),
                             ],
                           ),
@@ -219,7 +230,7 @@ class _SubjectScreenState extends ConsumerState<SubjectScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('StudyFlow'),
+        title: Text(AppLocalizations.of(context).appName),
         centerTitle: true,
         actions: [
           IconButton(onPressed: _openAddSubjectOverlay, icon: Icon(Icons.add)),
@@ -233,7 +244,7 @@ class _SubjectScreenState extends ConsumerState<SubjectScreen> {
           children: [
             Center(
               child: Text(
-                'Subjects',
+                AppLocalizations.of(context).subjects,
                 style: GoogleFonts.inter(
                   fontSize: 20,
                   fontWeight: FontWeight.bold,

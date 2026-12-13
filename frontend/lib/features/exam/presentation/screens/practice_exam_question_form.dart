@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:frontend/features/exam/domain/models/practice_exam_question.dart';
 import 'package:frontend/features/exam/application/providers/practice_exam_subtopic_options_provider.dart';
 import 'package:frontend/core/widgets/app_button_styles.dart';
+import 'package:frontend/l10n/app_localizations.dart';
 
 class PracticeExamQuestionForm extends StatefulWidget {
   const PracticeExamQuestionForm({
@@ -110,14 +111,14 @@ class _PracticeExamQuestionFormState extends State<PracticeExamQuestionForm> {
               maxLength: 500,
               minLines: 2,
               maxLines: 6,
-              decoration: const InputDecoration(
-                labelText: 'Question',
-                helperText: 'Markdown supported',
+              decoration: InputDecoration(
+                labelText: AppLocalizations.of(context).question,
+                helperText: AppLocalizations.of(context).markdownSupported,
                 alignLabelWithHint: true,
               ),
               validator: (value) {
                 if (value == null || value.trim().isEmpty) {
-                  return 'Enter a question.';
+                  return AppLocalizations.of(context).enterAQuestion;
                 }
 
                 return null;
@@ -127,12 +128,15 @@ class _PracticeExamQuestionFormState extends State<PracticeExamQuestionForm> {
             DropdownButtonFormField<String>(
               initialValue: _selectedSubtopicId ?? '',
               isExpanded: true,
-              decoration: const InputDecoration(
-                labelText: 'Subtopic',
-                helperText: 'Optional',
+              decoration: InputDecoration(
+                labelText: AppLocalizations.of(context).subtopic,
+                helperText: AppLocalizations.of(context).optional,
               ),
               items: [
-                const DropdownMenuItem(value: '', child: Text('No subtopic')),
+                DropdownMenuItem(
+                  value: '',
+                  child: Text(AppLocalizations.of(context).noSubtopic),
+                ),
                 ...widget.subtopicOptions.map(
                   (option) => DropdownMenuItem(
                     value: option.subtopicId,
@@ -156,9 +160,11 @@ class _PracticeExamQuestionFormState extends State<PracticeExamQuestionForm> {
               enabled: !_isSaving,
               minLines: 3,
               maxLines: 8,
-              decoration: const InputDecoration(
-                labelText: 'Explanation',
-                helperText: 'Optional, Markdown supported',
+              decoration: InputDecoration(
+                labelText: AppLocalizations.of(context).explanation,
+                helperText: AppLocalizations.of(
+                  context,
+                ).optionalMarkdownSupported,
                 alignLabelWithHint: true,
               ),
             ),
@@ -173,11 +179,15 @@ class _PracticeExamQuestionFormState extends State<PracticeExamQuestionForm> {
                           dimension: 18,
                           child: CircularProgressIndicator(strokeWidth: 2),
                         )
-                      : Text(isEditing ? 'Save' : 'Create question'),
+                      : Text(
+                          isEditing
+                              ? AppLocalizations.of(context).save
+                              : AppLocalizations.of(context).createQuestion,
+                        ),
                 ),
                 TextButton(
                   onPressed: _isSaving ? null : () => Navigator.pop(context),
-                  child: const Text('Cancel'),
+                  child: Text(AppLocalizations.of(context).cancel),
                 ),
               ],
             ),

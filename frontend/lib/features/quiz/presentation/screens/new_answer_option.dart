@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:frontend/core/widgets/app_button_styles.dart';
+import 'package:frontend/l10n/app_localizations.dart';
 
 class NewAnswerOption extends StatefulWidget {
   const NewAnswerOption({super.key, required this.onAddAnswerOption});
@@ -29,14 +30,14 @@ class _NewAnswerOptionState extends State<NewAnswerOption> {
       showDialog(
         context: context,
         builder: (ctx) => AlertDialog(
-          title: const Text('Invalid input'),
-          content: const Text('Please enter an answer text.'),
+          title: Text(AppLocalizations.of(context).invalidInput),
+          content: Text(AppLocalizations.of(context).pleaseEnterAnAnswerText),
           actions: [
             TextButton(
               onPressed: () {
                 Navigator.pop(ctx);
               },
-              child: const Text('Okay'),
+              child: Text(AppLocalizations.of(context).okay),
             ),
           ],
         ),
@@ -60,7 +61,9 @@ class _NewAnswerOptionState extends State<NewAnswerOption> {
             controller: _markdownTextController,
             maxLength: 300,
             maxLines: 3,
-            decoration: const InputDecoration(label: Text('Answer text')),
+            decoration: InputDecoration(
+              label: Text(AppLocalizations.of(context).answerText),
+            ),
           ),
           CheckboxListTile(
             value: _isCorrect,
@@ -69,7 +72,7 @@ class _NewAnswerOptionState extends State<NewAnswerOption> {
                 _isCorrect = value ?? false;
               });
             },
-            title: const Text('Correct answer'),
+            title: Text(AppLocalizations.of(context).correctAnswer),
           ),
           Row(
             mainAxisAlignment: MainAxisAlignment.end,
@@ -78,12 +81,12 @@ class _NewAnswerOptionState extends State<NewAnswerOption> {
                 onPressed: () {
                   Navigator.pop(context);
                 },
-                child: const Text('Cancel'),
+                child: Text(AppLocalizations.of(context).cancel),
               ),
               FilledButton(
                 style: appPrimaryButtonStyle(context),
                 onPressed: _submitAnswerOptionData,
-                child: const Text('Save answer'),
+                child: Text(AppLocalizations.of(context).saveAnswer),
               ),
             ],
           ),

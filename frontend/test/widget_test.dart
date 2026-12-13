@@ -1,3 +1,4 @@
+import 'package:frontend/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:frontend/core/theme/app_theme.dart';
@@ -25,6 +26,9 @@ void main() {
 
     await tester.pumpWidget(
       MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+
         home: Scaffold(body: QuizSubtopicSelectionSheet(subtopics: subtopics)),
       ),
     );
@@ -51,6 +55,9 @@ void main() {
   ) async {
     await tester.pumpWidget(
       MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+
         theme: lightTheme,
         darkTheme: darkTheme,
         themeMode: ThemeMode.dark,
@@ -61,5 +68,57 @@ void main() {
     final title = tester.widget<Text>(find.text('Choose subtopics'));
 
     expect(title.style?.color, darkColorScheme.onSurface);
+  });
+
+  testWidgets('Spanish quiz actions fit in a narrow dark bottom sheet', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(320, 568);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    Set<String>? selected;
+
+    await tester.pumpWidget(
+      MaterialApp(
+        locale: const Locale('es'),
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        darkTheme: darkTheme,
+        themeMode: ThemeMode.dark,
+        home: Scaffold(
+          body: Builder(
+            builder: (context) => TextButton(
+              onPressed: () async {
+                selected = await showModalBottomSheet<Set<String>>(
+                  context: context,
+                  isScrollControlled: true,
+                  builder: (context) => QuizSubtopicSelectionSheet(
+                    subtopics: [
+                      Subtopic(
+                        id: 'http',
+                        topicId: 'web',
+                        name: 'HTTP y comunicación entre aplicaciones',
+                        createdAt: DateTime(2026),
+                      ),
+                    ],
+                  ),
+                );
+              },
+              child: const Text('Open selector'),
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.tap(find.text('Open selector'));
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
+    expect(find.text('Cancelar').hitTestable(), findsOneWidget);
+    expect(find.text('Quitar selección').hitTestable(), findsOneWidget);
+
+    await tester.tap(find.text('Iniciar cuestionario'));
+    await tester.pumpAndSettle();
+    expect(selected, {'http'});
   });
 }

@@ -10,6 +10,7 @@ import 'package:frontend/core/widgets/app_snack_bar.dart';
 import 'package:frontend/core/widgets/empty_state_message.dart';
 import 'package:frontend/core/widgets/responsive_layout.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:frontend/l10n/app_localizations.dart';
 
 class SubtopicsScreen extends ConsumerStatefulWidget {
   const SubtopicsScreen({
@@ -37,7 +38,11 @@ class _SubtopicsScreenState extends ConsumerState<SubtopicsScreen> {
 
     ScaffoldMessenger.of(context)
       ..clearSnackBars()
-      ..showSnackBar(appSuccessSnackBar('Subtopic successfully updated'));
+      ..showSnackBar(
+        appSuccessSnackBar(
+          AppLocalizations.of(context).subtopicSuccessfullyUpdated,
+        ),
+      );
   }
 
   void _openEditSubtopicOverlay(Subtopic subtopic) {
@@ -57,18 +62,20 @@ class _SubtopicsScreenState extends ConsumerState<SubtopicsScreen> {
     final shouldDelete = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Delete subtopic?'),
-        content: const Text(
-          'This will delete its notes and Study Mode questions. Practice exam questions will be kept without a subtopic.',
+        title: Text(AppLocalizations.of(context).deleteSubtopic),
+        content: Text(
+          AppLocalizations.of(
+            context,
+          ).thisWillDeleteItsNotesAndStudyModeQuestionsPracticeExamQuestionsWillBeKeptWithoutASubtopic,
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context, false),
-            child: const Text('Cancel'),
+            child: Text(AppLocalizations.of(context).cancel),
           ),
           TextButton(
             onPressed: () => Navigator.pop(context, true),
-            child: const Text('Delete'),
+            child: Text(AppLocalizations.of(context).delete),
           ),
         ],
       ),
@@ -88,7 +95,9 @@ class _SubtopicsScreenState extends ConsumerState<SubtopicsScreen> {
 
     ScaffoldMessenger.of(context)
       ..clearSnackBars()
-      ..showSnackBar(appDeleteSnackBar('Subtopic deleted'));
+      ..showSnackBar(
+        appDeleteSnackBar(AppLocalizations.of(context).subtopicDeleted),
+      );
   }
 
   @override
@@ -97,15 +106,18 @@ class _SubtopicsScreenState extends ConsumerState<SubtopicsScreen> {
 
     final content = subtopicsAsync.when(
       loading: () => const Center(child: CircularProgressIndicator()),
-      error: (error, stackTrace) =>
-          const Center(child: Text('Could not load subtopics.')),
+      error: (error, stackTrace) => Center(
+        child: Text(AppLocalizations.of(context).couldNotLoadSubtopics),
+      ),
       data: (subtopics) {
         if (subtopics.isEmpty) {
           return EmptyStateMessage(
             icon: Icons.account_tree_outlined,
-            title: 'No subtopics yet.',
-            message: 'Divide this topic into focused learning sections.',
-            buttonText: 'Add subtopic',
+            title: AppLocalizations.of(context).noSubtopicsYet,
+            message: AppLocalizations.of(
+              context,
+            ).divideThisTopicIntoFocusedLearningSections,
+            buttonText: AppLocalizations.of(context).addSubtopic,
             onPressed: widget.onAddSubtopicPressed,
           );
         }
@@ -162,11 +174,16 @@ class _SubtopicsScreenState extends ConsumerState<SubtopicsScreen> {
                                 _confirmRemoveSubtopic(subtopic);
                               }
                             },
-                            itemBuilder: (context) => const [
-                              PopupMenuItem(value: 'edit', child: Text('Edit')),
+                            itemBuilder: (context) => [
+                              PopupMenuItem(
+                                value: 'edit',
+                                child: Text(AppLocalizations.of(context).edit),
+                              ),
                               PopupMenuItem(
                                 value: 'delete',
-                                child: Text('Delete'),
+                                child: Text(
+                                  AppLocalizations.of(context).delete,
+                                ),
                               ),
                             ],
                           ),
@@ -188,7 +205,7 @@ class _SubtopicsScreenState extends ConsumerState<SubtopicsScreen> {
       child: Column(
         children: [
           Text(
-            'Subtopics',
+            AppLocalizations.of(context).subtopics,
             style: GoogleFonts.inter(
               fontSize: 20,
               fontWeight: FontWeight.bold,

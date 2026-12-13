@@ -7,6 +7,7 @@ import 'package:frontend/features/exam/presentation/screens/exam_tip_form.dart';
 import 'package:frontend/core/widgets/app_snack_bar.dart';
 import 'package:frontend/core/widgets/responsive_layout.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:frontend/l10n/app_localizations.dart';
 
 class ExamTipScreen extends ConsumerStatefulWidget {
   const ExamTipScreen({super.key, required this.examTip});
@@ -32,10 +33,8 @@ class _ExamTipScreenState extends ConsumerState<ExamTipScreen> {
       isScrollControlled: true,
       useSafeArea: true,
       constraints: BoxConstraints(maxWidth: MediaQuery.sizeOf(context).width),
-      builder: (context) => ExamTipForm(
-        examTip: _examTip,
-        onSubmit: _updateExamTip,
-      ),
+      builder: (context) =>
+          ExamTipForm(examTip: _examTip, onSubmit: _updateExamTip),
     );
   }
 
@@ -64,11 +63,15 @@ class _ExamTipScreenState extends ConsumerState<ExamTipScreen> {
         );
       });
 
-      _showSnackBar(appSuccessSnackBar('Tip successfully updated'));
+      _showSnackBar(
+        appSuccessSnackBar(AppLocalizations.of(context).tipSuccessfullyUpdated),
+      );
       return true;
     } catch (_) {
       if (mounted) {
-        _showSnackBar(appErrorSnackBar('Could not update tip.'));
+        _showSnackBar(
+          appErrorSnackBar(AppLocalizations.of(context).couldNotUpdateTip),
+        );
       }
       return false;
     }
@@ -87,7 +90,7 @@ class _ExamTipScreenState extends ConsumerState<ExamTipScreen> {
         title: Text(_examTip.name),
         actions: [
           IconButton(
-            tooltip: 'Edit tip',
+            tooltip: AppLocalizations.of(context).editTip,
             onPressed: _openEditOverlay,
             icon: const Icon(Icons.edit),
           ),
@@ -101,7 +104,7 @@ class _ExamTipScreenState extends ConsumerState<ExamTipScreen> {
           children: [
             Center(
               child: Text(
-                'Tip',
+                AppLocalizations.of(context).tip,
                 style: GoogleFonts.inter(
                   fontSize: 20,
                   fontWeight: FontWeight.bold,
