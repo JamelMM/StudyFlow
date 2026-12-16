@@ -147,12 +147,15 @@ class _FlashcardStudyScreenState extends ConsumerState<FlashcardStudyScreen> {
   Widget build(BuildContext context) {
     final flashcard = widget.flashcards[_currentIndex];
     final isLastCard = _currentIndex == widget.flashcards.length - 1;
+    final isDesktop = ResponsiveBreakpoints.isDesktopOrWider(
+      MediaQuery.sizeOf(context).width,
+    );
 
     return Scaffold(
       appBar: AppBar(title: Text(widget.subtopicName)),
       body: SafeArea(
         child: ResponsiveContent(
-          maxWidth: 1100,
+          maxWidth: isDesktop ? 1240 : 1100,
           padding: const EdgeInsets.fromLTRB(16, 12, 16, 16),
           child: LayoutBuilder(
             builder: (context, constraints) {
@@ -174,20 +177,19 @@ class _FlashcardStudyScreenState extends ConsumerState<FlashcardStudyScreen> {
                   ),
                 ],
               );
+              final flipCard = _FlipCard(
+                flashcard: flashcard,
+                showBack: _showBack,
+                onTap: _toggleSide,
+                margin: isDesktop ? EdgeInsets.zero : null,
+              );
               final card = Center(
                 child: ConstrainedBox(
                   constraints: const BoxConstraints(
                     maxWidth: 700,
                     maxHeight: 520,
                   ),
-                  child: AspectRatio(
-                    aspectRatio: 1.35,
-                    child: _FlipCard(
-                      flashcard: flashcard,
-                      showBack: _showBack,
-                      onTap: _toggleSide,
-                    ),
-                  ),
+                  child: AspectRatio(aspectRatio: 1.35, child: flipCard),
                 ),
               );
               final revealButton = FilledButton.icon(
@@ -220,6 +222,76 @@ class _FlashcardStudyScreenState extends ConsumerState<FlashcardStudyScreen> {
                       : Icons.arrow_forward,
                 ),
               );
+              final navigation = Row(
+                children: [
+                  previousButton,
+                  const SizedBox(width: 12),
+                  Expanded(child: revealButton),
+                  const SizedBox(width: 12),
+                  nextButton,
+                ],
+              );
+              final showRatings =
+                  _showBack &&
+                  widget.sessionMode == FlashcardSessionMode.review;
+              final ratings = _RatingButtons(
+                isSaving: _isSavingRating,
+                onRatingSelected: _rateFlashcard,
+                vertical: isDesktop,
+              );
+
+              if (isDesktop) {
+                const railWidth = 180.0;
+                const railGap = 20.0;
+                final cardWidth = math.min(
+                  760.0,
+                  constraints.maxWidth - 2 * (railWidth + railGap),
+                );
+                return Column(
+                  children: [
+                    SizedBox(width: cardWidth, child: progress),
+                    const SizedBox(height: 20),
+                    Expanded(
+                      child: LayoutBuilder(
+                        builder: (context, bodyConstraints) {
+                          final cardHeight = math.min(
+                            cardWidth / 1.35,
+                            math.max(200.0, bodyConstraints.maxHeight - 60),
+                          );
+                          return SingleChildScrollView(
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                const SizedBox(width: railWidth + railGap),
+                                SizedBox(
+                                  width: cardWidth,
+                                  child: Column(
+                                    children: [
+                                      SizedBox(
+                                        height: cardHeight,
+                                        width: cardWidth,
+                                        child: flipCard,
+                                      ),
+                                      const SizedBox(height: 12),
+                                      navigation,
+                                    ],
+                                  ),
+                                ),
+                                const SizedBox(width: railGap),
+                                SizedBox(
+                                  width: railWidth,
+                                  child: showRatings ? ratings : null,
+                                ),
+                              ],
+                            ),
+                          );
+                        },
+                      ),
+                    ),
+                  ],
+                );
+              }
 
               if (useLandscapeLayout) {
                 return Column(
@@ -238,14 +310,9 @@ class _FlashcardStudyScreenState extends ConsumerState<FlashcardStudyScreen> {
                               crossAxisAlignment: CrossAxisAlignment.stretch,
                               children: [
                                 revealButton,
-                                if (_showBack &&
-                                    widget.sessionMode ==
-                                        FlashcardSessionMode.review) ...[
+                                if (showRatings) ...[
                                   const SizedBox(height: 12),
-                                  _RatingButtons(
-                                    isSaving: _isSavingRating,
-                                    onRatingSelected: _rateFlashcard,
-                                  ),
+                                  ratings,
                                 ],
                                 const Spacer(),
                                 Row(
@@ -269,23 +336,8 @@ class _FlashcardStudyScreenState extends ConsumerState<FlashcardStudyScreen> {
                   const SizedBox(height: 16),
                   Expanded(child: card),
                   const SizedBox(height: 12),
-                  Row(
-                    children: [
-                      previousButton,
-                      const SizedBox(width: 12),
-                      Expanded(child: revealButton),
-                      const SizedBox(width: 12),
-                      nextButton,
-                    ],
-                  ),
-                  if (_showBack &&
-                      widget.sessionMode == FlashcardSessionMode.review) ...[
-                    const SizedBox(height: 12),
-                    _RatingButtons(
-                      isSaving: _isSavingRating,
-                      onRatingSelected: _rateFlashcard,
-                    ),
-                  ],
+                  navigation,
+                  if (showRatings) ...[const SizedBox(height: 12), ratings],
                 ],
               );
             },
@@ -300,16 +352,18 @@ class _RatingButtons extends StatelessWidget {
   const _RatingButtons({
     required this.isSaving,
     required this.onRatingSelected,
+    required this.vertical,
   });
 
   final bool isSaving;
   final ValueChanged<FlashcardRating> onRatingSelected;
+  final bool vertical;
 
   @override
   Widget build(BuildContext context) {
     return LayoutBuilder(
       builder: (context, constraints) {
-        final columns = constraints.maxWidth >= 600 ? 4 : 2;
+        final columns = vertical ? 1 : (constraints.maxWidth >= 600 ? 4 : 2);
         const spacing = 8.0;
         final buttonWidth =
             (constraints.maxWidth - (spacing * (columns - 1))) / columns;
@@ -388,11 +442,13 @@ class _FlipCard extends StatelessWidget {
     required this.flashcard,
     required this.showBack,
     required this.onTap,
+    this.margin,
   });
 
   final Flashcard flashcard;
   final bool showBack;
   final VoidCallback onTap;
+  final EdgeInsetsGeometry? margin;
 
   @override
   Widget build(BuildContext context) {
@@ -410,6 +466,7 @@ class _FlipCard extends StatelessWidget {
             ..setEntry(3, 2, 0.001)
             ..rotateY(visibleAngle),
           child: Card(
+            margin: margin,
             clipBehavior: Clip.antiAlias,
             child: InkWell(
               onTap: onTap,

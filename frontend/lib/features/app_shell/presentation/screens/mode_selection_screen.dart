@@ -59,8 +59,8 @@ class _ModeSelectionScreenState extends ConsumerState<ModeSelectionScreen> {
       icon: Icons.auto_stories_outlined,
       lightBackground: Color(0xFFDCE5FF),
       lightForeground: Color(0xFF304C89),
-      darkBackground: Color(0xFF263A6B),
-      darkForeground: Color(0xFFE0E7FF),
+      darkBackground: Color(0xFF2A2E35),
+      darkForeground: Color(0xFF9DB4DC),
     ),
     _WorkspaceMode(
       label: l10n.quizzes,
@@ -69,8 +69,8 @@ class _ModeSelectionScreenState extends ConsumerState<ModeSelectionScreen> {
       icon: Icons.quiz_outlined,
       lightBackground: Color(0xFFD8F0E8),
       lightForeground: Color(0xFF155E52),
-      darkBackground: Color(0xFF143D35),
-      darkForeground: Color(0xFFC9F4E6),
+      darkBackground: Color(0xFF2A2E35),
+      darkForeground: Color(0xFFA2BEAD),
     ),
     _WorkspaceMode(
       label: l10n.cards,
@@ -79,8 +79,8 @@ class _ModeSelectionScreenState extends ConsumerState<ModeSelectionScreen> {
       icon: Icons.style_outlined,
       lightBackground: Color(0xFFFFE7A8),
       lightForeground: Color(0xFF704800),
-      darkBackground: Color(0xFF493712),
-      darkForeground: Color(0xFFFFE7A8),
+      darkBackground: Color(0xFF2A2E35),
+      darkForeground: Color(0xFFD5B987),
     ),
     _WorkspaceMode(
       label: l10n.exams,
@@ -89,8 +89,8 @@ class _ModeSelectionScreenState extends ConsumerState<ModeSelectionScreen> {
       icon: Icons.assignment_outlined,
       lightBackground: Color(0xFFDDE3EA),
       lightForeground: Color(0xFF344054),
-      darkBackground: Color(0xFF2D3642),
-      darkForeground: Color(0xFFE7ECF2),
+      darkBackground: Color(0xFF2A2E35),
+      darkForeground: Color(0xFFB8BCCC),
     ),
   ];
 
@@ -820,18 +820,22 @@ class _WorkspacePage extends StatelessWidget {
     final baseTheme = Theme.of(context);
     final pageBackground = baseTheme.scaffoldBackgroundColor;
     final sectionTheme = baseTheme.copyWith(
-      cardTheme: baseTheme.cardTheme.copyWith(color: modeBackground),
+      cardTheme: baseTheme.cardTheme.copyWith(
+        color: isDarkMode ? baseTheme.colorScheme.surface : modeBackground,
+      ),
       iconTheme: baseTheme.iconTheme.copyWith(color: modeForeground),
       listTileTheme: baseTheme.listTileTheme.copyWith(
         iconColor: modeForeground,
-        textColor: modeForeground,
+        textColor: isDarkMode
+            ? baseTheme.colorScheme.onSurface
+            : modeForeground,
       ),
       dividerTheme: baseTheme.dividerTheme.copyWith(
         color: modeForeground.withValues(alpha: 0.22),
       ),
       textTheme: baseTheme.textTheme.copyWith(
         titleMedium: baseTheme.textTheme.titleMedium?.copyWith(
-          color: modeForeground,
+          color: isDarkMode ? baseTheme.colorScheme.onSurface : modeForeground,
         ),
       ),
     );
@@ -845,8 +849,10 @@ class _WorkspacePage extends StatelessWidget {
           builder: (context, constraints) {
             const maxPanelWidth = 1520.0;
             const minGutter = 44.0;
-            final gutter = ((constraints.maxWidth - maxPanelWidth) / 2)
-                .clamp(minGutter, double.infinity);
+            final gutter = ((constraints.maxWidth - maxPanelWidth) / 2).clamp(
+              minGutter,
+              double.infinity,
+            );
             final padding = EdgeInsets.fromLTRB(gutter, 20, gutter, 32);
             const gap = 16.0;
             final availableWidth = constraints.maxWidth - padding.horizontal;
@@ -984,7 +990,9 @@ class _WorkspaceHeader extends StatelessWidget {
   Widget build(BuildContext context) {
     final isDarkMode = Theme.of(context).brightness == Brightness.dark;
     final background = isDarkMode ? mode.darkBackground : mode.lightBackground;
-    final foreground = isDarkMode ? mode.darkForeground : mode.lightForeground;
+    final foreground = isDarkMode
+        ? Theme.of(context).colorScheme.onSurface
+        : mode.lightForeground;
 
     return Padding(
       padding: fillHeight
@@ -1014,7 +1022,7 @@ class _WorkspaceHeader extends StatelessWidget {
                     Icon(
                       mode.icon,
                       size: fillHeight ? 32 : 40,
-                      color: foreground,
+                      color: isDarkMode ? mode.darkForeground : foreground,
                     ),
                     const Spacer(),
                     Text(

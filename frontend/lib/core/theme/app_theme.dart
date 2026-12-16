@@ -7,17 +7,22 @@ final lightColorScheme =
     );
 
 const darkColorScheme = ColorScheme.dark(
-  primary: Color(0xFF8EA7E9),
-  onPrimary: Colors.white,
-  primaryContainer: Color(0xFF263A6B),
-  onPrimaryContainer: Color(0xFFE5E7EB),
-  secondary: Color(0xFF93C5FD),
-  onSecondary: Color(0xFF0F172A),
-  secondaryContainer: Color(0xFF0F172A),
-  onSecondaryContainer: Color(0xFFE5E7EB),
-  surface: Color(0xFF1F2937),
-  onSurface: Color(0xFFE5E7EB),
-  error: Color(0xFFFCA5A5),
+  primary: Color(0xFF9DB4DC),
+  onPrimary: Color(0xFF17181A),
+  primaryContainer: Color(0xFF2A2E35),
+  onPrimaryContainer: Color(0xFFE8E9EB),
+  secondary: Color(0xFFB4BCCA),
+  onSecondary: Color(0xFF17181A),
+  secondaryContainer: Color(0xFF2C2923),
+  onSecondaryContainer: Color(0xFFE8DDC7),
+  surface: Color(0xFF212326),
+  surfaceContainerLow: Color(0xFF212326),
+  surfaceContainer: Color(0xFF26282C),
+  surfaceContainerHigh: Color(0xFF2A2E35),
+  onSurface: Color(0xFFE8E9EB),
+  onSurfaceVariant: Color(0xFFA6ABB4),
+  outlineVariant: Color(0xFF3A3D43),
+  error: Color(0xFFD8A0A2),
 );
 
 final lightTheme = ThemeData().copyWith(
@@ -68,21 +73,21 @@ final lightTheme = ThemeData().copyWith(
 
 final darkTheme = ThemeData.dark().copyWith(
   colorScheme: darkColorScheme,
-  scaffoldBackgroundColor: const Color(0xFF0F172A),
+  scaffoldBackgroundColor: const Color(0xFF17181A),
   appBarTheme: const AppBarTheme(
-    backgroundColor: Color(0xFF1E2F5C),
-    foregroundColor: Color(0xFFE5E7EB),
+    backgroundColor: Color(0xFF212326),
+    foregroundColor: Color(0xFFE8E9EB),
   ),
-  iconTheme: const IconThemeData(color: Color(0xFF8EA7E9), size: 30.0),
+  iconTheme: const IconThemeData(color: Color(0xFF9DB4DC), size: 30),
   cardTheme: const CardThemeData(
-    color: Color(0xFF263A6B),
+    color: Color(0xFF212326),
     margin: EdgeInsets.symmetric(horizontal: 16, vertical: 8),
     elevation: 4,
   ),
   textTheme: ThemeData.dark().textTheme.copyWith(
-    titleLarge: const TextStyle(
+    titleLarge: TextStyle(
       fontWeight: FontWeight.bold,
-      color: Color(0xFFE5E7EB),
+      color: darkColorScheme.onSurface,
       fontSize: 24,
     ),
     titleMedium: const TextStyle(
@@ -92,11 +97,11 @@ final darkTheme = ThemeData.dark().copyWith(
     ),
   ),
   bottomNavigationBarTheme: const BottomNavigationBarThemeData(
-    backgroundColor: Color(0xFF1E2F5C),
-    selectedItemColor: Color(0xFFE5E7EB),
-    unselectedItemColor: Color(0xFF9CA3AF),
-    selectedIconTheme: IconThemeData(color: Color(0xFFE5E7EB), size: 28),
-    unselectedIconTheme: IconThemeData(color: Color(0xFF9CA3AF), size: 24),
+    backgroundColor: Color(0xFF212326),
+    selectedItemColor: Color(0xFF9DB4DC),
+    unselectedItemColor: Color(0xFFA6ABB4),
+    selectedIconTheme: IconThemeData(color: Color(0xFF9DB4DC), size: 28),
+    unselectedIconTheme: IconThemeData(color: Color(0xFFA6ABB4), size: 24),
     selectedLabelStyle: TextStyle(fontWeight: FontWeight.w600),
   ),
 );

@@ -1,6 +1,10 @@
 {
   "importQuizzesToGetStarted": "Importiere eine JSON-Datei mit Quizzen, um mit dem Üben zu beginnen.",
   "importFlashcardsToGetStarted": "Importiere eine JSON-Datei mit Karteikarten, um mit dem Wiederholen zu beginnen.",
+  "appearance": "Darstellung",
+  "systemAppearance": "Geräteeinstellung verwenden",
+  "lightAppearance": "Heller Modus",
+  "darkAppearance": "Dunkler Modus",
   "@@locale": "de",
   "reviewStudyNotes": "Notizen wiederholen",
   "recommendedStudyNotes": "Notizen zum Wiederholen",

@@ -125,11 +125,12 @@ class _TopicFlashcardTile extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final flashcardsAsync = ref.watch(topicFlashcardsStreamProvider(topic.id));
     final isDarkMode = Theme.of(context).brightness == Brightness.dark;
+    final colorScheme = Theme.of(context).colorScheme;
     final background = isDarkMode
-        ? const Color(0xFF263A6B)
+        ? colorScheme.surfaceContainerHigh
         : const Color(0xFFDCE5FF);
     final foreground = isDarkMode
-        ? const Color(0xFFE0E7FF)
+        ? colorScheme.onSurface
         : const Color(0xFF304C89);
 
     Widget flashcardCollectionCard(Widget child) {

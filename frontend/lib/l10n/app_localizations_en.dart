@@ -17,6 +17,18 @@ class AppLocalizationsEn extends AppLocalizations {
       'Import a JSON file with flashcards to start reviewing.';
 
   @override
+  String get appearance => 'Appearance';
+
+  @override
+  String get systemAppearance => 'Use device theme';
+
+  @override
+  String get lightAppearance => 'Light mode';
+
+  @override
+  String get darkAppearance => 'Dark mode';
+
+  @override
   String get reviewStudyNotes => 'Review notes';
 
   @override

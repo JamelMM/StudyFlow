@@ -83,7 +83,7 @@ class ToStoreFlashcardProgressRepository
     };
 
     if (existing == null) {
-      final result = await _db.insert(_tableName, data);
+      final result = await _insertProgress(data);
 
       if (result.hasErrors) {
         throw Exception(
@@ -119,6 +119,24 @@ class ToStoreFlashcardProgressRepository
       nextReviewAt: nextReviewAt,
       lastReviewedAt: lastReviewedAt,
     );
+  }
+
+  Future<DbResult> _insertProgress(Map<String, dynamic> data) async {
+    var result = await _db.insert(_tableName, data);
+    for (var attempt = 1; attempt < 3; attempt++) {
+      if (!result.hasErrors ||
+          !result.statuses.any(
+            (status) =>
+                status.message.contains('Failed to generate primary key'),
+          )) {
+        break;
+      }
+
+      // ToStore may need time to initialize the generator on a first insert.
+      await Future<void>.delayed(Duration(milliseconds: 120 * attempt));
+      result = await _db.insert(_tableName, data);
+    }
+    return result;
   }
 
   @override
