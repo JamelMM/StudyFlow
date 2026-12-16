@@ -41,6 +41,7 @@ class PendingStudyReviewSection extends ConsumerWidget {
       padding: const EdgeInsets.symmetric(horizontal: 12),
       child: RecommendedStudyNotes(
         subtopicIds: ref.watch(pendingStudyReviewProvider),
+        showAsCards: true,
         onReviewed: (subtopicId) => unawaited(
           ref
               .read(pendingStudyReviewProvider.notifier)
@@ -56,10 +57,12 @@ class RecommendedStudyNotes extends ConsumerWidget {
     super.key,
     required this.subtopicIds,
     this.onReviewed,
+    this.showAsCards = false,
   });
 
   final Set<String> subtopicIds;
   final ValueChanged<String>? onReviewed;
+  final bool showAsCards;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -92,7 +95,7 @@ class RecommendedStudyNotes extends ConsumerWidget {
     return ConstrainedBox(
       constraints: const BoxConstraints(maxWidth: 560),
       child: Padding(
-        padding: const EdgeInsets.only(top: 24),
+        padding: EdgeInsets.only(top: showAsCards ? 0 : 24),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
@@ -100,8 +103,9 @@ class RecommendedStudyNotes extends ConsumerWidget {
               l10n.recommendedStudyNotes,
               style: Theme.of(context).textTheme.titleMedium,
             ),
-            for (final subtopic in recommendedSubtopics)
-              ListTile(
+            if (showAsCards) const SizedBox(height: 10),
+            ...recommendedSubtopics.map((subtopic) {
+              final tile = ListTile(
                 leading: const Icon(Icons.description_outlined),
                 title: Text(subtopic.name),
                 trailing: onReviewed == null
@@ -116,7 +120,20 @@ class RecommendedStudyNotes extends ConsumerWidget {
                   subtopic.name,
                   notesBySubtopic[subtopic.id]!,
                 ),
-              ),
+              );
+              return showAsCards
+                  ? Card(
+                      margin: const EdgeInsets.only(bottom: 12),
+                      elevation: 3,
+                      shadowColor: Colors.black26,
+                      clipBehavior: Clip.antiAlias,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(8),
+                      ),
+                      child: tile,
+                    )
+                  : tile;
+            }),
           ],
         ),
       ),

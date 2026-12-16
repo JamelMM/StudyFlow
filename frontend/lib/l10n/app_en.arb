@@ -1,4 +1,6 @@
 {
+  "importQuizzesToGetStarted": "Import a JSON file with quizzes to start practicing.",
+  "importFlashcardsToGetStarted": "Import a JSON file with flashcards to start reviewing.",
   "@@locale": "en",
   "reviewStudyNotes": "Review notes",
   "recommendedStudyNotes": "Notes to review",
@@ -75,7 +77,7 @@
       }
     }
   },
-  "scheduledAndNewCards": "Scheduled and new cards",
+  "scheduledFlashcardReviews": "Only cards due for a scheduled review",
   "cardSubjects": "Card subjects",
   "chooseTodayCards": "Choose what appears in today’s cards",
   "recentActivity": "Recent activity",
@@ -335,7 +337,6 @@
   "save": "Save",
   "saving": "Saving...",
   "savingMessage": "Saving",
-  "scheduledReviewsComeFirstFollowedByNewCards": "Scheduled reviews come first, followed by new cards.",
   "sectionName": "Section name",
   "selectAll": "Select all",
   "selectOneForFocusedPracticeOrSeveralForAMixedQuiz": "Select one for focused practice or several for a mixed quiz.",

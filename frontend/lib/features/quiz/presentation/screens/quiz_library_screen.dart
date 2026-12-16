@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:frontend/core/widgets/empty_state_message.dart';
 import 'package:frontend/core/widgets/responsive_layout.dart';
+import 'package:frontend/features/quiz/application/providers/all_quizzes_stream_provider.dart';
+import 'package:frontend/features/seed_import/presentation/import_seed_screen.dart';
 import 'package:frontend/features/quiz/application/providers/quizzes_stream_provider.dart';
 import 'package:frontend/features/study_content/application/providers/subjects_stream_provider.dart';
 import 'package:frontend/features/study_content/application/providers/topics_stream_provider.dart';
@@ -27,9 +30,23 @@ class QuizLibraryScreen extends ConsumerWidget {
             child: Text(AppLocalizations.of(context).couldNotLoadSubjects),
           ),
           data: (subjects) {
-            if (subjects.isEmpty) {
-              return Center(
-                child: Text(AppLocalizations.of(context).noSubjectsAvailable),
+            final content = subjects.isEmpty
+                ? null
+                : ref.watch(allQuizzesStreamProvider);
+            if (content != null && content.isLoading && !content.hasValue) {
+              return const Center(child: CircularProgressIndicator());
+            }
+
+            if (subjects.isEmpty || content?.asData?.value.isEmpty == true) {
+              final l10n = AppLocalizations.of(context);
+              return EmptyStateMessage(
+                icon: Icons.quiz_outlined,
+                title: l10n.noQuizzesAvailable,
+                message: l10n.importQuizzesToGetStarted,
+                buttonText: l10n.importSeed,
+                onPressed: () => Navigator.of(context).push<void>(
+                  MaterialPageRoute(builder: (_) => const ImportSeedScreen()),
+                ),
               );
             }
 

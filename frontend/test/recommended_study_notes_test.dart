@@ -76,6 +76,10 @@ void main() {
     );
     await tester.pumpAndSettle();
 
+    expect(
+      find.ancestor(of: find.text('HTTP'), matching: find.byType(Card)),
+      findsOneWidget,
+    );
     await tester.tap(find.text('HTTP'));
     await tester.pumpAndSettle();
     expect(find.text('HTTP Methods'), findsOneWidget);

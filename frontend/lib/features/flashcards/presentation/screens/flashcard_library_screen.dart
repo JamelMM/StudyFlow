@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:frontend/core/widgets/empty_state_message.dart';
 import 'package:frontend/core/widgets/responsive_layout.dart';
+import 'package:frontend/features/flashcards/application/providers/all_flashcards_stream_provider.dart';
+import 'package:frontend/features/seed_import/presentation/import_seed_screen.dart';
 import 'package:frontend/features/flashcards/application/providers/topic_flashcards_stream_provider.dart';
 import 'package:frontend/features/study_content/application/providers/subjects_stream_provider.dart';
 import 'package:frontend/features/study_content/application/providers/topics_stream_provider.dart';
@@ -29,9 +32,23 @@ class FlashcardLibraryScreen extends ConsumerWidget {
             child: Text(AppLocalizations.of(context).couldNotLoadSubjects),
           ),
           data: (subjects) {
-            if (subjects.isEmpty) {
-              return Center(
-                child: Text(AppLocalizations.of(context).noSubjectsAvailable),
+            final content = subjects.isEmpty
+                ? null
+                : ref.watch(allFlashcardsStreamProvider);
+            if (content != null && content.isLoading && !content.hasValue) {
+              return const Center(child: CircularProgressIndicator());
+            }
+
+            if (subjects.isEmpty || content?.asData?.value.isEmpty == true) {
+              final l10n = AppLocalizations.of(context);
+              return EmptyStateMessage(
+                icon: Icons.style_outlined,
+                title: l10n.noFlashcardsAvailable,
+                message: l10n.importFlashcardsToGetStarted,
+                buttonText: l10n.importSeed,
+                onPressed: () => Navigator.of(context).push<void>(
+                  MaterialPageRoute(builder: (_) => const ImportSeedScreen()),
+                ),
               );
             }
 

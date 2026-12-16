@@ -514,7 +514,7 @@ class _ModeSelectionScreenState extends ConsumerState<ModeSelectionScreen> {
                         title: reviewCount == null
                             ? l10n.loadingReviewQueue
                             : l10n.cardsReady(reviewCount),
-                        subtitle: l10n.scheduledAndNewCards,
+                        subtitle: l10n.scheduledFlashcardReviews,
                         onTap: () =>
                             _open(context, const FlashcardReviewScreen()),
                       ),

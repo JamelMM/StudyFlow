@@ -1,4 +1,6 @@
 {
+  "importQuizzesToGetStarted": "Importa un archivo JSON con cuestionarios para empezar a practicar.",
+  "importFlashcardsToGetStarted": "Importa un archivo JSON con tarjetas para empezar a repasar.",
   "@@locale": "es",
   "reviewStudyNotes": "Repasar notas",
   "recommendedStudyNotes": "Notas para repasar",
@@ -51,7 +53,7 @@
   "readyToReview": "Listas para repasar",
   "loadingReviewQueue": "Cargando cola de repaso",
   "cardsReady": "{count, plural, =1{1 tarjeta lista} other{{count} tarjetas listas}}",
-  "scheduledAndNewCards": "Tarjetas programadas y nuevas",
+  "scheduledFlashcardReviews": "Solo tarjetas cuyo repaso ya toca",
   "cardSubjects": "Asignaturas de tarjetas",
   "chooseTodayCards": "Elige qué aparece en las tarjetas de hoy",
   "recentActivity": "Actividad reciente",
@@ -287,7 +289,6 @@
   "save": "Guardar",
   "saving": "Guardando…",
   "savingMessage": "Guardando",
-  "scheduledReviewsComeFirstFollowedByNewCards": "Primero aparecen las tarjetas programadas y luego las nuevas.",
   "sectionName": "Nombre de la sección",
   "selectAll": "Seleccionar todo",
   "selectOneForFocusedPracticeOrSeveralForAMixedQuiz": "Elige un subtema para centrarte en él o varios para combinarlos.",

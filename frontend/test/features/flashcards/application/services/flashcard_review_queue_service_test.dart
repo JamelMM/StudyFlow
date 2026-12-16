@@ -8,7 +8,7 @@ void main() {
   final now = DateTime(2026, 12, 6, 12);
 
   group('FlashcardReviewQueueService', () {
-    test('includes a flashcard without progress', () {
+    test('excludes a flashcard without progress', () {
       final flashcard = _flashcard('new-card');
 
       final result = service.buildReviewQueue(
@@ -17,7 +17,28 @@ void main() {
         now: now,
       );
 
-      expect(result, [flashcard]);
+      expect(result, isEmpty);
+    });
+
+    test('excludes progress that has no recorded review', () {
+      final flashcard = _flashcard('not-started');
+      final result = service.buildReviewQueue(
+        flashcards: [flashcard],
+        progressEntries: [
+          FlashcardProgress(
+            id: 'initial-progress',
+            flashcardId: flashcard.id,
+            repetitions: 0,
+            intervalDays: 0,
+            easeFactor: 2.5,
+            nextReviewAt: now,
+            lastReviewedAt: null,
+          ),
+        ],
+        now: now,
+      );
+
+      expect(result, isEmpty);
     });
 
     test('includes overdue and currently due flashcards', () {
@@ -78,12 +99,14 @@ void main() {
       expect(result, [oldestReview, newestReview]);
     });
 
-    test('places new flashcards after scheduled reviews', () {
-      final newCard = _flashcard('new-card');
+    test('keeps new cards out of the queue after a large import', () {
       final scheduledCard = _flashcard('scheduled-card');
 
       final result = service.buildReviewQueue(
-        flashcards: [newCard, scheduledCard],
+        flashcards: [
+          for (var index = 0; index < 1000; index++) _flashcard('new-$index'),
+          scheduledCard,
+        ],
         progressEntries: [
           _progress(
             flashcardId: scheduledCard.id,
@@ -93,7 +116,7 @@ void main() {
         now: now,
       );
 
-      expect(result, [scheduledCard, newCard]);
+      expect(result, [scheduledCard]);
     });
   });
 }

@@ -92,7 +92,7 @@ class FlashcardReviewScreen extends ConsumerWidget {
                             Text(
                               AppLocalizations.of(
                                 context,
-                              ).scheduledReviewsComeFirstFollowedByNewCards,
+                              ).scheduledFlashcardReviews,
                               style: Theme.of(context).textTheme.bodyMedium,
                             ),
                           ],

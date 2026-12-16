@@ -9,6 +9,14 @@ class AppLocalizationsDe extends AppLocalizations {
   AppLocalizationsDe([String locale = 'de']) : super(locale);
 
   @override
+  String get importQuizzesToGetStarted =>
+      'Importiere eine JSON-Datei mit Quizzen, um mit dem Üben zu beginnen.';
+
+  @override
+  String get importFlashcardsToGetStarted =>
+      'Importiere eine JSON-Datei mit Karteikarten, um mit dem Wiederholen zu beginnen.';
+
+  @override
   String get reviewStudyNotes => 'Notizen wiederholen';
 
   @override
@@ -184,7 +192,8 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get scheduledAndNewCards => 'Geplante und neue Karten';
+  String get scheduledFlashcardReviews =>
+      'Nur Karten mit fälliger Wiederholung';
 
   @override
   String get cardSubjects => 'Karteikartenfächer';
@@ -956,10 +965,6 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get savingMessage => 'Wird gespeichert';
-
-  @override
-  String get scheduledReviewsComeFirstFollowedByNewCards =>
-      'Zuerst kommen fällige, dann neue Karten.';
 
   @override
   String get sectionName => 'Name des Bereichs';

@@ -100,6 +100,18 @@ abstract class AppLocalizations {
     Locale('es'),
   ];
 
+  /// No description provided for @importQuizzesToGetStarted.
+  ///
+  /// In en, this message translates to:
+  /// **'Import a JSON file with quizzes to start practicing.'**
+  String get importQuizzesToGetStarted;
+
+  /// No description provided for @importFlashcardsToGetStarted.
+  ///
+  /// In en, this message translates to:
+  /// **'Import a JSON file with flashcards to start reviewing.'**
+  String get importFlashcardsToGetStarted;
+
   /// No description provided for @reviewStudyNotes.
   ///
   /// In en, this message translates to:
@@ -406,11 +418,11 @@ abstract class AppLocalizations {
   /// **'{count, plural, =1{1 card ready} other{{count} cards ready}}'**
   String cardsReady(int count);
 
-  /// No description provided for @scheduledAndNewCards.
+  /// No description provided for @scheduledFlashcardReviews.
   ///
   /// In en, this message translates to:
-  /// **'Scheduled and new cards'**
-  String get scheduledAndNewCards;
+  /// **'Only cards due for a scheduled review'**
+  String get scheduledFlashcardReviews;
 
   /// No description provided for @cardSubjects.
   ///
@@ -1821,12 +1833,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Saving'**
   String get savingMessage;
-
-  /// No description provided for @scheduledReviewsComeFirstFollowedByNewCards.
-  ///
-  /// In en, this message translates to:
-  /// **'Scheduled reviews come first, followed by new cards.'**
-  String get scheduledReviewsComeFirstFollowedByNewCards;
 
   /// No description provided for @sectionName.
   ///

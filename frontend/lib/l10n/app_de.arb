@@ -1,4 +1,6 @@
 {
+  "importQuizzesToGetStarted": "Importiere eine JSON-Datei mit Quizzen, um mit dem Üben zu beginnen.",
+  "importFlashcardsToGetStarted": "Importiere eine JSON-Datei mit Karteikarten, um mit dem Wiederholen zu beginnen.",
   "@@locale": "de",
   "reviewStudyNotes": "Notizen wiederholen",
   "recommendedStudyNotes": "Notizen zum Wiederholen",
@@ -51,7 +53,7 @@
   "readyToReview": "Bereit zur Wiederholung",
   "loadingReviewQueue": "Wiederholungen werden geladen",
   "cardsReady": "{count, plural, =1{1 Karte bereit} other{{count} Karten bereit}}",
-  "scheduledAndNewCards": "Geplante und neue Karten",
+  "scheduledFlashcardReviews": "Nur Karten mit fälliger Wiederholung",
   "cardSubjects": "Karteikartenfächer",
   "chooseTodayCards": "Wähle die Fächer für die heutigen Karten",
   "recentActivity": "Letzte Aktivität",
@@ -287,7 +289,6 @@
   "save": "Speichern",
   "saving": "Wird gespeichert …",
   "savingMessage": "Wird gespeichert",
-  "scheduledReviewsComeFirstFollowedByNewCards": "Zuerst kommen fällige, dann neue Karten.",
   "sectionName": "Name des Bereichs",
   "selectAll": "Alle auswählen",
   "selectOneForFocusedPracticeOrSeveralForAMixedQuiz": "Wähle ein Unterthema zum gezielten Üben oder mehrere für ein gemischtes Quiz.",

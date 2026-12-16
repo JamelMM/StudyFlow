@@ -13,41 +13,19 @@ class FlashcardReviewQueueService {
       for (final progress in progressEntries) progress.flashcardId: progress,
     };
 
-    final reviewQueue = <Flashcard>[];
+    final dueCards = <(Flashcard, DateTime)>[];
 
     for (final flashcard in flashcards) {
       final progress = progressByFlashcardId[flashcard.id];
 
-      if (progress == null) {
-        reviewQueue.add(flashcard);
-        continue;
-      }
-
-      if (progress.nextReviewAt.isBefore(now) ||
-          progress.nextReviewAt.isAtSameMomentAs(now)) {
-        reviewQueue.add(flashcard);
+      if (progress != null &&
+          progress.lastReviewedAt != null &&
+          !progress.nextReviewAt.isAfter(now)) {
+        dueCards.add((flashcard, progress.nextReviewAt));
       }
     }
 
-    reviewQueue.sort((a, b) {
-      final progressA = progressByFlashcardId[a.id];
-      final progressB = progressByFlashcardId[b.id];
-
-      if (progressA == null && progressB == null) {
-        return 0;
-      }
-
-      if (progressA == null) {
-        return 1;
-      }
-
-      if (progressB == null) {
-        return -1;
-      }
-
-      return progressA.nextReviewAt.compareTo(progressB.nextReviewAt);
-    });
-
-    return reviewQueue;
+    dueCards.sort((a, b) => a.$2.compareTo(b.$2));
+    return [for (final (flashcard, _) in dueCards) flashcard];
   }
 }
