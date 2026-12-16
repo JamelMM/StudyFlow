@@ -121,11 +121,11 @@ class _QuizzesScreenState extends ConsumerState<QuizzesScreen> {
     final isDarkMode = Theme.of(context).brightness == Brightness.dark;
 
     final quizContentColor = isDarkMode
-        ? const Color(0xFF344E41)
+        ? colorScheme.onSurface
         : colorScheme.secondaryContainer;
 
     final quizCardColor = isDarkMode
-        ? const Color.fromARGB(255, 182, 204, 184)
+        ? colorScheme.surfaceContainerHigh
         : (appBarTheme.backgroundColor ?? colorScheme.primary);
 
     final mainContent = quizzesAsync.when(
@@ -174,7 +174,9 @@ class _QuizzesScreenState extends ConsumerState<QuizzesScreen> {
                       Icon(
                         Icons.quiz,
                         size: useSideBySide ? 48 : (isCompactHeight ? 56 : 80),
-                        color: quizContentColor,
+                        color: isDarkMode
+                            ? colorScheme.primary
+                            : quizContentColor,
                       ),
                       SizedBox(
                         height: useSideBySide || isCompactHeight ? 16 : 48,
@@ -197,10 +199,12 @@ class _QuizzesScreenState extends ConsumerState<QuizzesScreen> {
             );
             final startButton = FilledButton(
               style: FilledButton.styleFrom(
-                backgroundColor:
-                    appBarTheme.backgroundColor ?? colorScheme.primary,
-                foregroundColor:
-                    appBarTheme.foregroundColor ?? colorScheme.onPrimary,
+                backgroundColor: isDarkMode
+                    ? colorScheme.primary
+                    : (appBarTheme.backgroundColor ?? colorScheme.primary),
+                foregroundColor: isDarkMode
+                    ? colorScheme.onPrimary
+                    : (appBarTheme.foregroundColor ?? colorScheme.onPrimary),
               ),
               onPressed: () {
                 _startQuiz(quiz);

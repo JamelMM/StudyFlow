@@ -100,6 +100,30 @@ abstract class AppLocalizations {
     Locale('es'),
   ];
 
+  /// No description provided for @appearance.
+  ///
+  /// In en, this message translates to:
+  /// **'Appearance'**
+  String get appearance;
+
+  /// No description provided for @systemAppearance.
+  ///
+  /// In en, this message translates to:
+  /// **'Use device theme'**
+  String get systemAppearance;
+
+  /// No description provided for @lightAppearance.
+  ///
+  /// In en, this message translates to:
+  /// **'Light mode'**
+  String get lightAppearance;
+
+  /// No description provided for @darkAppearance.
+  ///
+  /// In en, this message translates to:
+  /// **'Dark mode'**
+  String get darkAppearance;
+
   /// No description provided for @reviewStudyNotes.
   ///
   /// In en, this message translates to:

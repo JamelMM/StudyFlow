@@ -1,4 +1,8 @@
 {
+  "appearance": "Apariencia",
+  "systemAppearance": "Usar el tema del dispositivo",
+  "lightAppearance": "Modo claro",
+  "darkAppearance": "Modo oscuro",
   "@@locale": "es",
   "reviewStudyNotes": "Repasar notas",
   "recommendedStudyNotes": "Notas para repasar",

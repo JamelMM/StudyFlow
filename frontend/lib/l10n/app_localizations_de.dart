@@ -9,6 +9,18 @@ class AppLocalizationsDe extends AppLocalizations {
   AppLocalizationsDe([String locale = 'de']) : super(locale);
 
   @override
+  String get appearance => 'Darstellung';
+
+  @override
+  String get systemAppearance => 'Geräteeinstellung verwenden';
+
+  @override
+  String get lightAppearance => 'Heller Modus';
+
+  @override
+  String get darkAppearance => 'Dunkler Modus';
+
+  @override
   String get reviewStudyNotes => 'Notizen wiederholen';
 
   @override

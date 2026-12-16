@@ -264,15 +264,16 @@ class _PracticeExamPlayScreenState
                 top: false,
                 child: Row(
                   children: [
-                    Expanded(
-                      child: OutlinedButton.icon(
-                        onPressed: _currentQuestionIndex == 0
-                            ? null
-                            : _goToPreviousQuestion,
-                        icon: const Icon(Icons.arrow_back),
-                        label: Text(AppLocalizations.of(context).previous),
+                    if (_currentQuestionIndex == 0)
+                      const Spacer()
+                    else
+                      Expanded(
+                        child: OutlinedButton.icon(
+                          onPressed: _goToPreviousQuestion,
+                          icon: const Icon(Icons.arrow_back),
+                          label: Text(AppLocalizations.of(context).previous),
+                        ),
                       ),
-                    ),
                     const SizedBox(width: 12),
                     Expanded(
                       child: FilledButton.icon(

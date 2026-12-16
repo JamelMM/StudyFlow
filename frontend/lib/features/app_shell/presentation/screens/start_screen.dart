@@ -32,10 +32,10 @@ class _StartScreenState extends State<StartScreen> {
     final colorScheme = Theme.of(context).colorScheme;
     final isDarkMode = Theme.of(context).brightness == Brightness.dark;
     final logoBackgroundColor = isDarkMode
-        ? const Color(0xFF263A6B)
+        ? Colors.transparent
         : colorScheme.primaryContainer;
     final logoColor = isDarkMode
-        ? colorScheme.secondaryContainer
+        ? colorScheme.primary
         : appBarTheme.backgroundColor ?? colorScheme.onPrimaryContainer;
 
     return Scaffold(
@@ -66,7 +66,7 @@ class _StartScreenState extends State<StartScreen> {
                       style: GoogleFonts.inter(
                         fontSize: isCompact ? 34 : 48,
                         fontWeight: FontWeight.bold,
-                        color: colorScheme.onSurface,
+                        color: isDarkMode ? logoColor : colorScheme.onSurface,
                       ),
                     ),
                     SizedBox(height: isCompact ? 24 : 80),
@@ -89,7 +89,7 @@ class _StartScreenState extends State<StartScreen> {
                       textAlign: TextAlign.center,
                       style: GoogleFonts.inter(
                         fontSize: 16,
-                        color: colorScheme.onSurface,
+                        color: isDarkMode ? logoColor : colorScheme.onSurface,
                       ),
                     ),
                   ],

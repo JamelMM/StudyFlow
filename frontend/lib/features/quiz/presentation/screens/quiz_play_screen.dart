@@ -101,6 +101,7 @@ class _QuizPlayScreenState extends ConsumerState<QuizPlayScreen> {
     final quizPlayDataAsync = ref.watch(quizPlayDataProvider(widget.quiz.id));
     final appBarTheme = Theme.of(context).appBarTheme;
     final colorScheme = Theme.of(context).colorScheme;
+    final isDark = colorScheme.brightness == Brightness.dark;
 
     final mainContent = quizPlayDataAsync.when(
       loading: () => const Center(child: CircularProgressIndicator()),
@@ -147,7 +148,9 @@ class _QuizPlayScreenState extends ConsumerState<QuizPlayScreen> {
               constraints.maxWidth,
             );
             final questionCard = Card(
-              color: appBarTheme.backgroundColor ?? colorScheme.primary,
+              color: isDark
+                  ? colorScheme.surfaceContainerHigh
+                  : (appBarTheme.backgroundColor ?? colorScheme.primary),
               child: Padding(
                 padding: const EdgeInsets.all(12),
                 child: MarkdownBody(
@@ -174,25 +177,26 @@ class _QuizPlayScreenState extends ConsumerState<QuizPlayScreen> {
                 final isSelected = selectedAnswerOptionId == answerOption.id;
                 final isCorrect = answerOption.isCorrect;
 
-                Color? cardColor;
-
-                if (hasAnswered && isSelected && isCorrect) {
-                  cardColor = const Color(0xFFD1FAE5);
-                } else if (hasAnswered && isSelected && !isCorrect) {
-                  cardColor = const Color(0xFFFEE2E2);
-                } else if (hasAnswered && isCorrect) {
-                  cardColor = const Color(0xFFD1FAE5);
-                }
-
                 final hasFeedbackColor =
                     hasAnswered && (isCorrect || isSelected);
+                final cardColor = !hasFeedbackColor
+                    ? null
+                    : isCorrect
+                    ? (isDark
+                          ? const Color(0xFF29342D)
+                          : const Color(0xFFD1FAE5))
+                    : (isDark
+                          ? const Color(0xFF382D30)
+                          : const Color(0xFFFEE2E2));
                 final answerTextColor = hasFeedbackColor
-                    ? Colors.black
+                    ? (isDark ? colorScheme.onSurface : Colors.black)
                     : colorScheme.onPrimaryContainer;
                 final answerIconColor = hasAnswered && isCorrect
-                    ? const Color(0xFF2F855A)
+                    ? (isDark
+                          ? const Color(0xFF9AC4AC)
+                          : const Color(0xFF2F855A))
                     : hasAnswered && isSelected && !isCorrect
-                    ? const Color(0xFFB91C1C)
+                    ? (isDark ? colorScheme.error : const Color(0xFFB91C1C))
                     : colorScheme.onPrimaryContainer;
 
                 return Card(
@@ -202,6 +206,8 @@ class _QuizPlayScreenState extends ConsumerState<QuizPlayScreen> {
                     leading: Icon(
                       hasAnswered && isCorrect
                           ? Icons.check_circle
+                          : isDark && hasFeedbackColor
+                          ? Icons.cancel_outlined
                           : isSelected
                           ? Icons.radio_button_checked
                           : Icons.radio_button_unchecked,
@@ -225,10 +231,12 @@ class _QuizPlayScreenState extends ConsumerState<QuizPlayScreen> {
             );
             final nextButton = FilledButton(
               style: FilledButton.styleFrom(
-                backgroundColor:
-                    appBarTheme.backgroundColor ?? colorScheme.primary,
-                foregroundColor:
-                    appBarTheme.foregroundColor ?? colorScheme.onPrimary,
+                backgroundColor: isDark
+                    ? colorScheme.primary
+                    : (appBarTheme.backgroundColor ?? colorScheme.primary),
+                foregroundColor: isDark
+                    ? colorScheme.onPrimary
+                    : (appBarTheme.foregroundColor ?? colorScheme.onPrimary),
               ),
               onPressed: hasAnswered
                   ? () => _goToNextQuestion(filteredQuizPlayData)

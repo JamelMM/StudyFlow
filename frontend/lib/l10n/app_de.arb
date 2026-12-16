@@ -1,4 +1,8 @@
 {
+  "appearance": "Darstellung",
+  "systemAppearance": "Geräteeinstellung verwenden",
+  "lightAppearance": "Heller Modus",
+  "darkAppearance": "Dunkler Modus",
   "@@locale": "de",
   "reviewStudyNotes": "Notizen wiederholen",
   "recommendedStudyNotes": "Notizen zum Wiederholen",

@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:frontend/core/widgets/responsive_layout.dart';
 import 'package:frontend/features/settings/application/providers/locale_provider.dart';
+import 'package:frontend/features/settings/application/providers/theme_mode_provider.dart';
 import 'package:frontend/l10n/app_localizations.dart';
 
 class SettingsScreen extends ConsumerWidget {
@@ -10,67 +12,83 @@ class SettingsScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
     final selectedLocale = ref.watch(localeProvider);
+    final selectedTheme = ref.watch(themeModeProvider);
+    final languages = <Locale?, String>{
+      null: l10n.systemLanguage,
+      const Locale('en'): l10n.english,
+      const Locale('de'): l10n.german,
+      const Locale('es'): l10n.spanish,
+    };
+    final themes = {
+      ThemeMode.system: l10n.systemAppearance,
+      ThemeMode.light: l10n.lightAppearance,
+      ThemeMode.dark: l10n.darkAppearance,
+    };
 
     return Scaffold(
       appBar: AppBar(title: Text(l10n.settings)),
-      body: ListView(
-        padding: const EdgeInsets.symmetric(vertical: 12),
-        children: [
-          Padding(
-            padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
-            child: Text(
-              l10n.language,
-              style: Theme.of(context).textTheme.titleMedium,
+      body: ResponsiveContent(
+        maxWidth: 640,
+        child: ListView(
+          padding: const EdgeInsets.symmetric(vertical: 12),
+          children: [
+            ListTile(
+              leading: const Icon(Icons.language),
+              title: Text(l10n.language),
+              subtitle: Text(languages[selectedLocale] ?? l10n.systemLanguage),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () => _showChoices(
+                context,
+                title: l10n.language,
+                options: languages,
+                selected: selectedLocale,
+                onSelected: ref.read(localeProvider.notifier).setLocale,
+              ),
             ),
-          ),
-          _LanguageTile(
-            title: l10n.systemLanguage,
-            selected: selectedLocale == null,
-            onTap: () => ref.read(localeProvider.notifier).setLocale(null),
-          ),
-          _LanguageTile(
-            title: l10n.english,
-            selected: selectedLocale?.languageCode == 'en',
-            onTap: () =>
-                ref.read(localeProvider.notifier).setLocale(const Locale('en')),
-          ),
-          _LanguageTile(
-            title: l10n.german,
-            selected: selectedLocale?.languageCode == 'de',
-            onTap: () =>
-                ref.read(localeProvider.notifier).setLocale(const Locale('de')),
-          ),
-          _LanguageTile(
-            title: l10n.spanish,
-            selected: selectedLocale?.languageCode == 'es',
-            onTap: () =>
-                ref.read(localeProvider.notifier).setLocale(const Locale('es')),
-          ),
-        ],
+            const Divider(height: 1),
+            ListTile(
+              leading: const Icon(Icons.brightness_6_outlined),
+              title: Text(l10n.appearance),
+              subtitle: Text(themes[selectedTheme]!),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () => _showChoices(
+                context,
+                title: l10n.appearance,
+                options: themes,
+                selected: selectedTheme,
+                onSelected: ref.read(themeModeProvider.notifier).setThemeMode,
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }
-}
 
-class _LanguageTile extends StatelessWidget {
-  const _LanguageTile({
-    required this.title,
-    required this.selected,
-    required this.onTap,
-  });
-
-  final String title;
-  final bool selected;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    return ListTile(
-      leading: const Icon(Icons.language),
-      title: Text(title),
-      trailing: selected ? const Icon(Icons.check) : null,
-      selected: selected,
-      onTap: onTap,
+  void _showChoices<T>(
+    BuildContext context, {
+    required String title,
+    required Map<T, String> options,
+    required T selected,
+    required ValueChanged<T> onSelected,
+  }) {
+    showDialog<void>(
+      context: context,
+      builder: (context) => SimpleDialog(
+        title: Text(title),
+        children: [
+          for (final option in options.entries)
+            ListTile(
+              title: Text(option.value),
+              trailing: option.key == selected ? const Icon(Icons.check) : null,
+              selected: option.key == selected,
+              onTap: () {
+                Navigator.pop(context);
+                onSelected(option.key);
+              },
+            ),
+        ],
+      ),
     );
   }
 }
