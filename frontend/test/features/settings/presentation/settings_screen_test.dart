@@ -11,6 +11,10 @@ void main() {
   testWidgets('changes appearance and language from the settings list', (
     tester,
   ) async {
+    tester.view.devicePixelRatio = 1;
+    tester.view.physicalSize = const Size(1600, 900);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    addTearDown(tester.view.resetPhysicalSize);
     SharedPreferences.setMockInitialValues({});
     final preferences = await SharedPreferences.getInstance();
     final container = ProviderContainer(
@@ -36,6 +40,26 @@ void main() {
     );
     await tester.pumpAndSettle();
     expect(container.read(themeModeProvider), ThemeMode.system);
+    final tiles = find.byType(ListTile);
+    final top = tester.getRect(tiles.first);
+    final bottom = tester.getRect(tiles.last);
+    final toolbarBottom = tester.getBottomLeft(find.byType(AppBar)).dy;
+    expect(top.center.dx, closeTo(800, 1));
+    expect(
+      (top.top + bottom.bottom) / 2,
+      inInclusiveRange(
+        toolbarBottom + (900 - toolbarBottom) * 0.25,
+        toolbarBottom + (900 - toolbarBottom) * 0.38,
+      ),
+    );
+
+    tester.view.physicalSize = const Size(390, 600);
+    await tester.pumpAndSettle();
+    expect(
+      tester.getTopLeft(tiles.first).dy -
+          tester.getBottomLeft(find.byType(AppBar)).dy,
+      closeTo(12, 1),
+    );
 
     await tester.tap(find.text('Appearance'));
     await tester.pumpAndSettle();

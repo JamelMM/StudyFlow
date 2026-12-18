@@ -183,13 +183,17 @@ class _FlashcardStudyScreenState extends ConsumerState<FlashcardStudyScreen> {
                 onTap: _toggleSide,
                 margin: isDesktop ? EdgeInsets.zero : null,
               );
+              const cardAspectRatio = 1.35;
               final card = Center(
                 child: ConstrainedBox(
                   constraints: const BoxConstraints(
                     maxWidth: 700,
                     maxHeight: 520,
                   ),
-                  child: AspectRatio(aspectRatio: 1.35, child: flipCard),
+                  child: AspectRatio(
+                    aspectRatio: cardAspectRatio,
+                    child: flipCard,
+                  ),
                 ),
               );
               final revealButton = FilledButton.icon(
@@ -244,52 +248,51 @@ class _FlashcardStudyScreenState extends ConsumerState<FlashcardStudyScreen> {
                 const railWidth = 180.0;
                 const railGap = 20.0;
                 final cardWidth = math.min(
-                  760.0,
-                  constraints.maxWidth - 2 * (railWidth + railGap),
+                  math.min(
+                    760.0,
+                    constraints.maxWidth - 2 * (railWidth + railGap),
+                  ),
+                  math.max(200.0, constraints.maxHeight * 0.56) *
+                      cardAspectRatio,
                 );
-                return Column(
-                  children: [
-                    SizedBox(width: cardWidth, child: progress),
-                    const SizedBox(height: 20),
-                    Expanded(
-                      child: LayoutBuilder(
-                        builder: (context, bodyConstraints) {
-                          final cardHeight = math.min(
-                            cardWidth / 1.35,
-                            math.max(200.0, bodyConstraints.maxHeight - 60),
-                          );
-                          return SingleChildScrollView(
-                            child: Row(
-                              mainAxisAlignment: MainAxisAlignment.center,
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                const SizedBox(width: railWidth + railGap),
-                                SizedBox(
-                                  width: cardWidth,
-                                  child: Column(
-                                    children: [
-                                      SizedBox(
-                                        height: cardHeight,
-                                        width: cardWidth,
-                                        child: flipCard,
-                                      ),
-                                      const SizedBox(height: 12),
-                                      navigation,
-                                    ],
-                                  ),
-                                ),
-                                const SizedBox(width: railGap),
-                                SizedBox(
-                                  width: railWidth,
-                                  child: showRatings ? ratings : null,
-                                ),
-                              ],
-                            ),
-                          );
-                        },
-                      ),
+                return SingleChildScrollView(
+                  child: ConstrainedBox(
+                    constraints: BoxConstraints(
+                      minHeight: constraints.maxHeight,
                     ),
-                  ],
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        SizedBox(width: cardWidth, child: progress),
+                        const SizedBox(height: 20),
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            const SizedBox(width: railWidth + railGap),
+                            SizedBox(
+                              width: cardWidth,
+                              child: Column(
+                                children: [
+                                  AspectRatio(
+                                    aspectRatio: cardAspectRatio,
+                                    child: flipCard,
+                                  ),
+                                  const SizedBox(height: 12),
+                                  navigation,
+                                ],
+                              ),
+                            ),
+                            const SizedBox(width: railGap),
+                            SizedBox(
+                              width: railWidth,
+                              child: showRatings ? ratings : null,
+                            ),
+                          ],
+                        ),
+                      ],
+                    ),
+                  ),
                 );
               }
 

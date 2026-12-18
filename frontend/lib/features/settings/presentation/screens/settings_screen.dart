@@ -1,16 +1,72 @@
+import 'dart:convert';
+
+import 'package:file_picker/file_picker.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:frontend/core/widgets/responsive_layout.dart';
+import 'package:frontend/features/seed_export/application/export_study_seed_provider.dart';
+import 'package:frontend/features/seed_import/application/seed_input_issue.dart';
+import 'package:frontend/features/seed_import/presentation/seed_input_issue_message.dart';
 import 'package:frontend/features/settings/application/providers/locale_provider.dart';
 import 'package:frontend/features/settings/application/providers/theme_mode_provider.dart';
 import 'package:frontend/l10n/app_localizations.dart';
 
-class SettingsScreen extends ConsumerWidget {
+class SettingsScreen extends ConsumerStatefulWidget {
   const SettingsScreen({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<SettingsScreen> createState() => _SettingsScreenState();
+}
+
+class _SettingsScreenState extends ConsumerState<SettingsScreen> {
+  var _exporting = false;
+
+  Future<void> _exportContent() async {
+    if (_exporting) return;
+    setState(() => _exporting = true);
+    try {
+      final json = await ref.read(exportStudySeedProvider)();
+      if (!mounted) return;
+      final date = DateTime.now().toIso8601String().split('T').first;
+      final location = await FilePicker.saveFile(
+        fileName: 'studyflow-content-$date.json',
+        bytes: utf8.encode(json),
+        mimeType: 'application/json',
+        dialogTitle: AppLocalizations.of(context).exportContent,
+      );
+      if (!mounted) return;
+      if (kIsWeb || location != null) {
+        _showExportMessage(AppLocalizations.of(context).exportContentReady);
+      }
+    } on SeedInputIssue catch (issue) {
+      if (!mounted) return;
+      final l10n = AppLocalizations.of(context);
+      _showExportMessage(
+        l10n.couldNotExportContentDetails(seedInputIssueMessage(l10n, issue)),
+      );
+    } catch (error) {
+      debugPrint('Could not export StudyFlow content: $error');
+      if (mounted) {
+        _showExportMessage(AppLocalizations.of(context).couldNotExportContent);
+      }
+    } finally {
+      if (mounted) setState(() => _exporting = false);
+    }
+  }
+
+  void _showExportMessage(String message) {
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(SnackBar(content: Text(message)));
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
+    final isDesktop = ResponsiveBreakpoints.isDesktopOrWider(
+      MediaQuery.sizeOf(context).width,
+    );
     final selectedLocale = ref.watch(localeProvider);
     final selectedTheme = ref.watch(themeModeProvider);
     final languages = <Locale?, String>{
@@ -29,37 +85,54 @@ class SettingsScreen extends ConsumerWidget {
       appBar: AppBar(title: Text(l10n.settings)),
       body: ResponsiveContent(
         maxWidth: 640,
-        child: ListView(
-          padding: const EdgeInsets.symmetric(vertical: 12),
-          children: [
-            ListTile(
-              leading: const Icon(Icons.language),
-              title: Text(l10n.language),
-              subtitle: Text(languages[selectedLocale] ?? l10n.systemLanguage),
-              trailing: const Icon(Icons.chevron_right),
-              onTap: () => _showChoices(
-                context,
-                title: l10n.language,
-                options: languages,
-                selected: selectedLocale,
-                onSelected: ref.read(localeProvider.notifier).setLocale,
+        child: Align(
+          alignment: isDesktop ? const Alignment(0, -0.5) : Alignment.topCenter,
+          child: ListView(
+            shrinkWrap: isDesktop,
+            padding: const EdgeInsets.symmetric(vertical: 12),
+            children: [
+              ListTile(
+                leading: const Icon(Icons.language),
+                title: Text(l10n.language),
+                subtitle: Text(
+                  languages[selectedLocale] ?? l10n.systemLanguage,
+                ),
+                trailing: const Icon(Icons.chevron_right),
+                onTap: () => _showChoices(
+                  context,
+                  title: l10n.language,
+                  options: languages,
+                  selected: selectedLocale,
+                  onSelected: ref.read(localeProvider.notifier).setLocale,
+                ),
               ),
-            ),
-            const Divider(height: 1),
-            ListTile(
-              leading: const Icon(Icons.brightness_6_outlined),
-              title: Text(l10n.appearance),
-              subtitle: Text(themes[selectedTheme]!),
-              trailing: const Icon(Icons.chevron_right),
-              onTap: () => _showChoices(
-                context,
-                title: l10n.appearance,
-                options: themes,
-                selected: selectedTheme,
-                onSelected: ref.read(themeModeProvider.notifier).setThemeMode,
+              const Divider(height: 1),
+              ListTile(
+                leading: const Icon(Icons.brightness_6_outlined),
+                title: Text(l10n.appearance),
+                subtitle: Text(themes[selectedTheme]!),
+                trailing: const Icon(Icons.chevron_right),
+                onTap: () => _showChoices(
+                  context,
+                  title: l10n.appearance,
+                  options: themes,
+                  selected: selectedTheme,
+                  onSelected: ref.read(themeModeProvider.notifier).setThemeMode,
+                ),
               ),
-            ),
-          ],
+              const Divider(height: 1),
+              ListTile(
+                leading: _exporting
+                    ? const SizedBox.square(
+                        dimension: 24,
+                        child: CircularProgressIndicator(strokeWidth: 2),
+                      )
+                    : const Icon(Icons.file_download_outlined),
+                title: Text(l10n.exportContent),
+                onTap: _exporting ? null : _exportContent,
+              ),
+            ],
+          ),
         ),
       ),
     );

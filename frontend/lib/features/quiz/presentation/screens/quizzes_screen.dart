@@ -1,8 +1,9 @@
-import 'package:frontend/core/widgets/assessment_issue_message.dart';
 import 'dart:async';
+import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:frontend/core/widgets/assessment_issue_message.dart';
 import 'package:frontend/features/quiz/application/controllers/quizzes_controller.dart';
 import 'package:frontend/features/quiz/domain/models/quiz.dart';
 import 'package:frontend/features/study_content/domain/models/topic.dart';
@@ -31,9 +32,11 @@ class QuizzesScreen extends ConsumerStatefulWidget {
 
 class _QuizzesScreenState extends ConsumerState<QuizzesScreen> {
   bool _useSideBySide(BoxConstraints constraints) =>
+      constraints.maxWidth >= 600 && constraints.maxHeight < 500;
+
+  bool _useCompactCard(BoxConstraints constraints) =>
       ResponsiveBreakpoints.isTabletOrWider(constraints.maxWidth) ||
-      (constraints.maxWidth >= 600 &&
-          constraints.maxWidth > constraints.maxHeight);
+      _useSideBySide(constraints);
 
   Future<void> _createQuiz() async {
     await ref
@@ -149,7 +152,12 @@ class _QuizzesScreenState extends ConsumerState<QuizzesScreen> {
           builder: (context, constraints) {
             final isCompactHeight = constraints.maxHeight < 360;
             final useSideBySide = _useSideBySide(constraints);
-            final cardHeight = useSideBySide
+            final useCompactCard = _useCompactCard(constraints);
+            final viewport = MediaQuery.sizeOf(context);
+            final useCenteredCard =
+                !useSideBySide &&
+                ResponsiveBreakpoints.isDesktopOrWider(viewport.width);
+            final cardHeight = useCompactCard
                 ? null
                 : isCompactHeight
                 ? constraints.maxHeight.clamp(200.0, 360.0)
@@ -158,14 +166,15 @@ class _QuizzesScreenState extends ConsumerState<QuizzesScreen> {
               width: double.infinity,
               height: cardHeight,
               child: Card(
+                margin: useCenteredCard ? EdgeInsets.zero : null,
                 color: quizCardColor,
-                elevation: useSideBySide ? 2 : 6,
+                elevation: useCompactCard ? 2 : 6,
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(10),
                 ),
                 child: Padding(
                   padding: EdgeInsets.all(
-                    useSideBySide ? 24 : (isCompactHeight ? 12 : 16),
+                    useCompactCard ? 24 : (isCompactHeight ? 12 : 16),
                   ),
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
@@ -173,13 +182,13 @@ class _QuizzesScreenState extends ConsumerState<QuizzesScreen> {
                     children: [
                       Icon(
                         Icons.quiz,
-                        size: useSideBySide ? 48 : (isCompactHeight ? 56 : 80),
+                        size: useCompactCard ? 48 : (isCompactHeight ? 56 : 80),
                         color: isDarkMode
                             ? colorScheme.primary
                             : quizContentColor,
                       ),
                       SizedBox(
-                        height: useSideBySide || isCompactHeight ? 16 : 48,
+                        height: useCompactCard || isCompactHeight ? 16 : 48,
                       ),
                       Text(
                         quiz.name,
@@ -234,10 +243,45 @@ class _QuizzesScreenState extends ConsumerState<QuizzesScreen> {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 startButton,
-                SizedBox(height: useSideBySide ? 8 : 24),
+                SizedBox(height: useCompactCard ? 8 : 24),
                 manageButton,
               ],
             );
+
+            if (useCenteredCard) {
+              const bottomPadding = 20.0;
+              final aspectRatio = viewport.aspectRatio;
+              final width = math.min(
+                math.min(viewport.width * 0.5, 900.0),
+                math.min(
+                  constraints.maxWidth,
+                  constraints.maxHeight * 0.65 * aspectRatio,
+                ),
+              );
+              return SingleChildScrollView(
+                padding: const EdgeInsets.only(bottom: bottomPadding),
+                child: ConstrainedBox(
+                  constraints: BoxConstraints(
+                    minHeight: constraints.maxHeight - bottomPadding,
+                  ),
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      ConstrainedBox(
+                        constraints: BoxConstraints(
+                          minWidth: width,
+                          maxWidth: width,
+                          minHeight: width / aspectRatio,
+                        ),
+                        child: card,
+                      ),
+                      const SizedBox(height: 20),
+                      SizedBox(width: 280, child: actions),
+                    ],
+                  ),
+                ),
+              );
+            }
 
             if (useSideBySide) {
               return SingleChildScrollView(
@@ -253,14 +297,24 @@ class _QuizzesScreenState extends ConsumerState<QuizzesScreen> {
             }
 
             return SingleChildScrollView(
+              padding: const EdgeInsets.only(bottom: 16),
               child: Column(
                 children: [
-                  card,
-                  const SizedBox(height: 36),
-                  Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 24),
-                    child: actions,
-                  ),
+                  if (useCompactCard)
+                    ConstrainedBox(
+                      constraints: const BoxConstraints(maxWidth: 760),
+                      child: card,
+                    )
+                  else
+                    card,
+                  SizedBox(height: useCompactCard ? 16 : 36),
+                  if (useCompactCard)
+                    SizedBox(width: 280, child: actions)
+                  else
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 24),
+                      child: actions,
+                    ),
                 ],
               ),
             );
@@ -277,7 +331,7 @@ class _QuizzesScreenState extends ConsumerState<QuizzesScreen> {
           return Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              if (!_useSideBySide(constraints)) ...[
+              if (!_useCompactCard(constraints)) ...[
                 Center(
                   child: Text(
                     AppLocalizations.of(context).quiz,

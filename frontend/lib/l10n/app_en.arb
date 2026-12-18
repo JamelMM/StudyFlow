@@ -1,4 +1,9 @@
 {
+  "exportContent": "Export content",
+  "exportContentReady": "JSON file ready.",
+  "couldNotExportContent": "Could not export the content.",
+  "couldNotExportContentDetails": "Could not export the content: {details}",
+  "@couldNotExportContentDetails": {"placeholders": {"details": {"type": "String"}}},
   "importQuizzesToGetStarted": "Import a JSON file with quizzes to start practicing.",
   "importFlashcardsToGetStarted": "Import a JSON file with flashcards to start reviewing.",
   "appearance": "Appearance",

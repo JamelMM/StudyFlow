@@ -1,4 +1,8 @@
 {
+  "exportContent": "Exportar contenido",
+  "exportContentReady": "Archivo JSON listo.",
+  "couldNotExportContent": "No se pudo exportar el contenido.",
+  "couldNotExportContentDetails": "No se pudo exportar el contenido: {details}",
   "importQuizzesToGetStarted": "Importa un archivo JSON con cuestionarios para empezar a practicar.",
   "importFlashcardsToGetStarted": "Importa un archivo JSON con tarjetas para empezar a repasar.",
   "appearance": "Apariencia",

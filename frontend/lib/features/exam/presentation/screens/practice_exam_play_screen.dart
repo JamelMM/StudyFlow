@@ -186,8 +186,7 @@ class _PracticeExamPlayScreenState
       child: LayoutBuilder(
         builder: (context, constraints) {
           final useSideBySideLayout =
-              constraints.maxWidth >= 700 ||
-              constraints.maxWidth > constraints.maxHeight * 1.4;
+              constraints.maxWidth >= 600 && constraints.maxHeight < 500;
           final questionCard = _QuestionCard(
             markdownText: currentQuestion.markdownText,
           );
@@ -264,16 +263,15 @@ class _PracticeExamPlayScreenState
                 top: false,
                 child: Row(
                   children: [
-                    if (_currentQuestionIndex == 0)
-                      const Spacer()
-                    else
-                      Expanded(
-                        child: OutlinedButton.icon(
-                          onPressed: _goToPreviousQuestion,
-                          icon: const Icon(Icons.arrow_back),
-                          label: Text(AppLocalizations.of(context).previous),
-                        ),
+                    Expanded(
+                      child: OutlinedButton.icon(
+                        onPressed: _currentQuestionIndex == 0
+                            ? null
+                            : _goToPreviousQuestion,
+                        icon: const Icon(Icons.arrow_back),
+                        label: Text(AppLocalizations.of(context).previous),
                       ),
+                    ),
                     const SizedBox(width: 12),
                     Expanded(
                       child: FilledButton.icon(
@@ -336,6 +334,7 @@ class _QuestionCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final appBarTheme = Theme.of(context).appBarTheme;
     final colorScheme = Theme.of(context).colorScheme;
+    final textColor = appBarTheme.foregroundColor ?? colorScheme.onPrimary;
 
     return Card(
       color: appBarTheme.backgroundColor ?? colorScheme.primary,
@@ -348,8 +347,13 @@ class _QuestionCard extends StatelessWidget {
               fontSize: 20,
               fontWeight: FontWeight.w500,
               height: 1.35,
-              color: appBarTheme.foregroundColor ?? colorScheme.onPrimary,
+              color: textColor,
             ),
+            code: TextStyle(
+              color: textColor,
+              backgroundColor: Colors.transparent,
+            ),
+            listBullet: TextStyle(color: textColor),
           ),
         ),
       ),

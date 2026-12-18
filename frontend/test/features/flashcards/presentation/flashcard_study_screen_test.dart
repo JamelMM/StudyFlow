@@ -39,8 +39,11 @@ void main() {
 
     final card = find.byType(Card);
     final front = tester.getRect(card);
-    expect(front.width, 760);
+    expect(front.width / front.height, closeTo(1.35, 0.01));
+    expect(front.height, lessThan(500));
     expect(front.center.dx, 720);
+    final bodyCenter = (tester.getBottomLeft(find.byType(AppBar)).dy + 900) / 2;
+    expect(front.center.dy, closeTo(bodyCenter, 12));
     expect(find.text('Again'), findsNothing);
 
     await tester.tap(find.text('Show answer'));
@@ -77,6 +80,14 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Show answer'), findsOneWidget);
     expect(find.text('Again'), findsNothing);
+
+    tester.view.physicalSize = const Size(1440, 480);
+    await tester.pumpAndSettle();
+    final resized = tester.getRect(card);
+    expect(resized.width, lessThan(front.width));
+    expect(resized.width / resized.height, closeTo(1.35, 0.01));
+    expect(resized.center.dx, front.center.dx);
+    expect(find.text('Show answer').hitTestable(), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 

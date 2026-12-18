@@ -50,6 +50,13 @@ class QuestionExplanationCard extends StatelessWidget {
                     fontSize: 16,
                     height: 1.4,
                   ),
+                  code: TextStyle(
+                    color: colorScheme.onSecondaryContainer,
+                    backgroundColor: Colors.transparent,
+                  ),
+                  listBullet: TextStyle(
+                    color: colorScheme.onSecondaryContainer,
+                  ),
                 ),
               ),
             ],

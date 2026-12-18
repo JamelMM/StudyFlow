@@ -49,13 +49,7 @@ void main() {
     await tester.pump();
   }
 
-  for (final size in [
-    const Size(640, 280),
-    const Size(800, 360),
-    const Size(1600, 900),
-    const Size(2560, 1440),
-    const Size(1200, 1400),
-  ]) {
+  for (final size in [const Size(640, 280), const Size(800, 360)]) {
     testWidgets('keeps quiz and actions compact side by side at $size', (
       tester,
     ) async {
@@ -78,6 +72,37 @@ void main() {
         expect(rect.height, lessThanOrEqualTo(56));
       }
       expect(card.height, lessThan(220));
+      expect(tester.takeException(), isNull);
+    });
+  }
+
+  for (final size in [
+    const Size(1600, 900),
+    const Size(1910, 880),
+    const Size(2560, 1440),
+    const Size(1200, 1400),
+  ]) {
+    testWidgets('centers a proportional quiz card above the actions at $size', (
+      tester,
+    ) async {
+      await pumpQuiz(tester, size);
+
+      final card = tester.getRect(find.byType(Card));
+      final start = tester.getRect(
+        find.widgetWithText(FilledButton, 'Start quiz'),
+      );
+      final manage = tester.getRect(
+        find.widgetWithText(FilledButton, 'Manage questions'),
+      );
+      expect(find.text('Quiz'), findsNothing);
+      expect(card.width, lessThanOrEqualTo(900));
+      expect(card.width / card.height, closeTo(size.aspectRatio, 0.01));
+      expect(card.center.dx, closeTo(size.width / 2, 1));
+      expect((card.top + manage.bottom) / 2, closeTo(size.height / 2, 8));
+      expect(start.top, greaterThan(card.bottom));
+      expect(manage.top, greaterThan(start.bottom));
+      expect(start.center.dx, closeTo(card.center.dx, 1));
+      expect(manage.center.dx, closeTo(card.center.dx, 1));
       expect(tester.takeException(), isNull);
     });
   }

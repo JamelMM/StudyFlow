@@ -147,6 +147,14 @@ class _QuizPlayScreenState extends ConsumerState<QuizPlayScreen> {
             final isWide = ResponsiveBreakpoints.isDesktopOrWider(
               constraints.maxWidth,
             );
+            final useCenteredLayout =
+                ResponsiveBreakpoints.isDesktopOrWider(
+                  MediaQuery.sizeOf(context).width,
+                ) &&
+                constraints.maxHeight >= 500;
+            const verticalPadding = 12.0;
+            final questionTextColor =
+                appBarTheme.foregroundColor ?? colorScheme.onPrimary;
             final questionCard = Card(
               color: isDark
                   ? colorScheme.surfaceContainerHigh
@@ -160,9 +168,13 @@ class _QuizPlayScreenState extends ConsumerState<QuizPlayScreen> {
                       fontSize: 20,
                       fontWeight: FontWeight.w500,
                       height: 1.35,
-                      color:
-                          appBarTheme.foregroundColor ?? colorScheme.onPrimary,
+                      color: questionTextColor,
                     ),
+                    code: TextStyle(
+                      color: questionTextColor,
+                      backgroundColor: Colors.transparent,
+                    ),
+                    listBullet: TextStyle(color: questionTextColor),
                   ),
                 ),
               ),
@@ -289,7 +301,8 @@ class _QuizPlayScreenState extends ConsumerState<QuizPlayScreen> {
               ),
             );
 
-            if (MediaQuery.orientationOf(context) == Orientation.portrait) {
+            if (!useCenteredLayout &&
+                MediaQuery.orientationOf(context) == Orientation.portrait) {
               return Padding(
                 padding: const EdgeInsets.symmetric(vertical: 12),
                 child: CustomScrollView(
@@ -331,41 +344,57 @@ class _QuizPlayScreenState extends ConsumerState<QuizPlayScreen> {
               );
             }
 
-            return Padding(
-              padding: const EdgeInsets.symmetric(vertical: 12),
-              child: SingleChildScrollView(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    Text(
-                      AppLocalizations.of(context).questionPosition(
-                        _currentQuestionIndex + 1,
-                        filteredQuizPlayData.questions.length,
-                      ),
-                      textAlign: TextAlign.center,
-                    ),
-                    const SizedBox(height: 16),
-                    if (isWide)
-                      Row(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Expanded(child: questionCard),
-                          const SizedBox(width: 16),
-                          Expanded(child: answers),
-                        ],
-                      )
-                    else ...[
-                      questionCard,
-                      const SizedBox(height: 16),
-                      answers,
-                    ],
-                    if (hasAnswered) ...[
-                      const SizedBox(height: 12),
-                      explanationSection,
-                    ],
-                    navigationButtons,
-                  ],
+            final content = Column(
+              mainAxisAlignment: useCenteredLayout
+                  ? MainAxisAlignment.center
+                  : MainAxisAlignment.start,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Text(
+                  AppLocalizations.of(context).questionPosition(
+                    _currentQuestionIndex + 1,
+                    filteredQuizPlayData.questions.length,
+                  ),
+                  textAlign: TextAlign.center,
                 ),
+                const SizedBox(height: 16),
+                if (isWide && !useCenteredLayout)
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Expanded(child: questionCard),
+                      const SizedBox(width: 16),
+                      Expanded(child: answers),
+                    ],
+                  )
+                else ...[
+                  questionCard,
+                  const SizedBox(height: 16),
+                  answers,
+                ],
+                if (hasAnswered) ...[
+                  const SizedBox(height: 12),
+                  explanationSection,
+                ],
+                navigationButtons,
+              ],
+            );
+            return Padding(
+              padding: const EdgeInsets.symmetric(vertical: verticalPadding),
+              child: SingleChildScrollView(
+                child: useCenteredLayout
+                    ? Align(
+                        alignment: Alignment.topCenter,
+                        child: ConstrainedBox(
+                          constraints: BoxConstraints(
+                            maxWidth: 840,
+                            minHeight:
+                                constraints.maxHeight - 2 * verticalPadding,
+                          ),
+                          child: content,
+                        ),
+                      )
+                    : content,
               ),
             );
           },

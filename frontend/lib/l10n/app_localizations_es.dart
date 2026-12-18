@@ -9,6 +9,20 @@ class AppLocalizationsEs extends AppLocalizations {
   AppLocalizationsEs([String locale = 'es']) : super(locale);
 
   @override
+  String get exportContent => 'Exportar contenido';
+
+  @override
+  String get exportContentReady => 'Archivo JSON listo.';
+
+  @override
+  String get couldNotExportContent => 'No se pudo exportar el contenido.';
+
+  @override
+  String couldNotExportContentDetails(String details) {
+    return 'No se pudo exportar el contenido: $details';
+  }
+
+  @override
   String get importQuizzesToGetStarted =>
       'Importa un archivo JSON con cuestionarios para empezar a practicar.';
 

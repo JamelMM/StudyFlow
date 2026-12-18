@@ -100,6 +100,30 @@ abstract class AppLocalizations {
     Locale('es'),
   ];
 
+  /// No description provided for @exportContent.
+  ///
+  /// In en, this message translates to:
+  /// **'Export content'**
+  String get exportContent;
+
+  /// No description provided for @exportContentReady.
+  ///
+  /// In en, this message translates to:
+  /// **'JSON file ready.'**
+  String get exportContentReady;
+
+  /// No description provided for @couldNotExportContent.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not export the content.'**
+  String get couldNotExportContent;
+
+  /// No description provided for @couldNotExportContentDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not export the content: {details}'**
+  String couldNotExportContentDetails(String details);
+
   /// No description provided for @importQuizzesToGetStarted.
   ///
   /// In en, this message translates to:
