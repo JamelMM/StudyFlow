@@ -1,4 +1,4 @@
-import 'package:flutter/Material.dart';
+import 'package:flutter/material.dart';
 import 'package:frontend/core/widgets/app_button_styles.dart';
 import 'package:frontend/l10n/app_localizations.dart';
 
