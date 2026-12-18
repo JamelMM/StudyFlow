@@ -5,6 +5,9 @@ learning material, running focused quizzes, and practising short exams. It uses
 ToStore for local persistence and is intentionally independent from the ASP.NET
 Core backend during V1 development.
 
+[Open StudyFlow](https://jamelmm.github.io/StudyFlow/) |
+[AP1 content review](docs/content/ap1-content-review.md)
+
 ## English
 
 ### Current Features
@@ -58,35 +61,22 @@ Core backend during V1 development.
 - Riverpod repository, stream, controller, and use-case providers
 - Repository contracts separating UI and persistence
 - JSON import from pasted text or a selected `.json` file
+- Reimportable JSON content export from **Settings > Export content**
+- Automatic initial import of the bundled library into an empty database
 - Swipe dashboard with direct Study, Quiz, Card, and Exam access
 - Stable daily Study Note, Quiz, and Flashcard suggestions
 - Subject filters for daily Quiz and Flashcard sessions
-- Responsive layouts for phone and tablet orientations
+- Responsive phone, tablet, and desktop layouts
 - Light and dark themes
 - Markdown rendering
-- Custom Android, iOS, and Windows launcher icon
+- Custom StudyFlow icons for Android, iOS, Windows, and the PWA
 - Shared buttons, empty states, SnackBars, and responsive layout widgets
 
-### Screenshots
+### Screenshot Archive
 
-| Study | Quizzes |
-| --- | --- |
-| ![Study dashboard](docs/screenshots/dashboard-study.png) | ![Quizzes dashboard](docs/screenshots/dashboard-quizzes.png) |
-
-| Flashcards | Exams |
-| --- | --- |
-| ![Flashcards dashboard](docs/screenshots/dashboard-cards.png) | ![Exams dashboard](docs/screenshots/dashboard-exams.png) |
-
-| Landscape dashboard | Flashcard study |
-| --- | --- |
-| ![Landscape dashboard](docs/screenshots/dashboard-study-landscape.png) | ![Landscape flashcard study](docs/screenshots/flashcard-study-landscape.png) |
-
-| Quiz play | Language settings |
-| --- | --- |
-| ![Landscape quiz](docs/screenshots/quiz-play-landscape.png) | ![Language settings](docs/screenshots/settings-spanish.png) |
-
-The complete visual QA set, including dark mode, Spanish localization, and
-landscape dialogs, is available in [`docs/screenshots`](docs/screenshots).
+[`docs/screenshots`](docs/screenshots) contains captures from earlier versions
+and does not reflect the current interface. Open the
+[live web app](https://jamelmm.github.io/StudyFlow/) for the latest deployed layout.
 
 ### App Flow
 
@@ -307,6 +297,7 @@ The suite covers:
 - Weakness calculation and recommendations
 - Flashcard scheduling and the global review queue
 - Batched seed parsing, validation, and compensating rollback
+- Content export and one-time loading of the bundled library
 - Subtopic selection behaviour
 - Stable daily Study Note, Quiz, and Flashcard selection
 
@@ -331,11 +322,47 @@ build/app/outputs/flutter-apk/app-release.apk
 
 The current application version is `1.0.0+1`.
 
+### PWA Build and Deployment
+
+Open [StudyFlow on GitHub Pages](https://jamelmm.github.io/StudyFlow/) in a browser.
+To install on iPhone, use Safari's **Share > Add to Home Screen** and enable
+**Open as Web App** when offered. Launch online first and let setup finish
+before testing offline. Installation, the first import, and offline behavior
+still need to be verified on a physical iPhone.
+
+On the first launch into an empty library, StudyFlow imports the
+[bundled content](assets/content/starter_seed.json): 654 notes, 56 quizzes,
+1,249 flashcards, and 12 AP1 simulations. The splash screen shows progress.
+StudyFlow skips this step if there are already subjects or exam sections, and
+does not recreate deliberately deleted content after setup. The bundled
+content is downloadable from the public site; edits, settings, and learning
+progress stay in the local browser or native app and are not synced.
+**Export content** transfers the library, not exam attempts, review progress,
+or settings. Do not clear browser data for a test; use a fresh profile instead.
+
+To build a local preview from `frontend/` (Flutter and Python 3 required):
+
+```powershell
+flutter pub get
+flutter build web --no-pub --no-web-resources-cdn --no-wasm-dry-run
+python tool/pwa/prepare.py build/web
+python -m http.server 8765 --bind 127.0.0.1 --directory build/web
+```
+
+Open [localhost:8765](http://127.0.0.1:8765/). The preparation script packages
+the compiled app and its assets for offline use. The
+[GitHub Actions workflow](../.github/workflows/pwa.yml) runs tests and compiles
+with the `/StudyFlow/` base path on GitHub Pages. Pull requests can build
+without deploying. To publish a new version, push the commit, then select
+**Actions > StudyFlow PWA > Run workflow** on `main`. Check the commit in the
+new run and wait for `deploy` to succeed. Re-running an older job uses its
+original commit.
+
 ### Next V1 Steps
 
-Estimated remaining effort: **4-7 focused development days**. The current goal
-is an Android V1 release candidate between **December 14 and 18, 2026**, with a
-buffer until **December 20, 2026** for device-only issues.
+- [x] Deploy the PWA to GitHub Pages through a manual GitHub Actions workflow
+- [ ] Verify first launch and offline use on iPhone Safari
+- [ ] Add the privacy notice and legal notice to the web app
 
 #### Main Navigation And Daily Use
 
@@ -354,7 +381,8 @@ buffer until **December 20, 2026** for device-only issues.
 
 - [x] Import Practice Exams and Flashcards from JSON
 - [x] Add import rollback, duplicate protection, and batched writes
-- [ ] Reset the emulator and import the complete seed followed by Flashcards
+- [x] Bundle and validate the initial library without overwriting existing content
+- [x] Export the content library as an importable JSON file
 - [ ] Verify that partial reimports preserve Notes, Quizzes, and existing data
 - [ ] Test one complete large StudyFlow seed on a physical Android device
 
@@ -370,7 +398,7 @@ buffer until **December 20, 2026** for device-only issues.
 #### After Android V1
 
 - [ ] Build and validate the first Windows desktop release
-- [ ] Prepare iOS signing and device testing when a Mac is available
+- [ ] Revisit native iOS distribution separately from the PWA
 
 ---
 
@@ -401,7 +429,7 @@ buffer until **December 20, 2026** for device-only issues.
 - Bestehensgrenze und optionale Dauer konfigurieren
 - Fragen, Erklaerungen und Antwortoptionen verwalten
 - Exam-Fragen optional einem Subtopic zuordnen
-- Mindestens vier Optionen und genau eine richtige Antwort validieren
+- Mindestens drei Optionen und genau eine richtige Antwort validieren
 - Practice Exams vollstaendig offline durchfuehren
 - Mit erhaltenen Antworten vor- und zuruecknavigieren
 - Direktes Feedback, Erklaerungen und Endergebnis anzeigen
@@ -427,10 +455,12 @@ buffer until **December 20, 2026** for device-only issues.
 - Riverpod-Provider, Streams, Controller und Use Cases
 - Repository-Vertraege zwischen UI und Persistenz
 - JSON-Import ueber Text oder Dateiauswahl
+- Wieder importierbarer JSON-Export ueber die Einstellungen
+- Automatischer Erstimport der mitgelieferten Bibliothek in eine leere Datenbank
 - Wischbares Dashboard mit direktem Zugriff auf alle vier Modi
 - Stabile taegliche Vorschlaege fuer Notes, Quizzes und Karteikarten
 - Subject-Filter fuer taegliche Quiz- und Kartensitzungen
-- Responsive Layouts fuer Smartphone und Tablet
+- Responsive Layouts fuer Smartphone, Tablet und Desktop
 - Light Mode und Dark Mode
 - Markdown-Darstellung
 - Eigenes App-Icon
@@ -492,11 +522,11 @@ Untersuchung und Abwaegungen stehen im
 
 ### Lokale Datenbank
 
-Das aktuelle Schema verwendet `studyflow_v2`. Die neue lokale Datenbank startet
-leer, weil erforderliche Subtopic-Fremdschluessel nicht sicher in bereits
-gefuellte Pre-V1-Tabellen eingefuegt werden konnten. Alte Datenbankdateien werden
-nicht geloescht; ihre Inhalte muessen ueber einen konvertierten Seed erneut
-importiert werden.
+Das aktuelle Schema verwendet `studyflow_v2`. Alte Pre-V1-Datenbankdateien
+werden nicht geoeffnet, weil die erforderlichen Subtopic-Fremdschluessel nicht
+sicher migriert werden konnten. Die Dateien werden nicht geloescht; ihre
+Inhalte muessen ueber einen konvertierten Seed manuell importiert werden.
+Das Laden der Startbibliothek ist davon getrennt.
 
 ### Architekturentscheidung: Feature First
 
@@ -536,12 +566,34 @@ Die Tests decken Import, Practice Exams, Versuche, Schwachstellenanalyse,
 Karteikartenplanung, taegliche Inhaltsauswahl, Batch-Schreiben und Rollback ab.
 Die App-Version ist `1.0.0+1`.
 
+### PWA-Build und Veroeffentlichung
+
+Die [Web-App](https://jamelmm.github.io/StudyFlow/) kann im Browser genutzt
+oder zum Startbildschirm hinzugefuegt werden. Auf dem iPhone in Safari
+**Teilen > Zum Home-Bildschirm** waehlen und **Als Web-App oeffnen** aktivieren,
+wenn die Option angezeigt wird. Vor einem Offline-Test die App online starten
+und die Einrichtung abschliessen. Der Test auf einem echten iPhone steht noch aus.
+
+Beim ersten Start wird die [mitgelieferte Bibliothek](assets/content/starter_seed.json)
+mit 654 Notizen, 56 Quizzen, 1.249 Karteikarten und 12 AP1-Simulationen geladen,
+sofern keine Faecher oder Pruefungsbereiche vorhanden sind. Der Startbildschirm
+zeigt den Fortschritt. Bereits vorhandene Inhalte werden nicht ueberschrieben,
+und nach dem Erstimport werden geloeschte Eintraege nicht wiederhergestellt.
+Das mitgelieferte JSON ist oeffentlich abrufbar. Eigene Aenderungen, Einstellungen
+und Lernfortschritte bleiben lokal. Der Inhaltsexport enthaelt keine
+Pruefungsversuche, Lernfortschritte oder Einstellungen.
+
+Fuer einen lokalen Test siehe die [Build-Befehle](#pwa-build-and-deployment).
+Zum Veroeffentlichen den Commit pushen und in GitHub **Actions > StudyFlow PWA >
+Run workflow** auf `main` starten. Im neuen Lauf den Commit und den erfolgreichen
+`deploy`-Schritt pruefen. Ein erneuter Lauf eines alten Jobs verwendet dessen
+urspruenglichen Commit.
+
 ### Naechste V1-Schritte
 
-Geschaetzter Restaufwand: **4-7 konzentrierte Entwicklungstage**. Das aktuelle
-Ziel ist ein Android-V1-Release-Candidate zwischen dem **14. und 18. Dezember
-2026**, mit Puffer bis zum **20. Dezember 2026** fuer Probleme, die nur auf
-echten Geraeten auftreten.
+- [x] PWA ueber den manuellen GitHub-Actions-Workflow auf GitHub Pages bereitstellen
+- [ ] Erststart und Offline-Nutzung in Safari auf einem iPhone pruefen
+- [ ] Datenschutzerklaerung und Impressum fuer die Web-App ergaenzen
 
 #### Hauptnavigation und taegliche Nutzung
 
@@ -560,7 +612,8 @@ echten Geraeten auftreten.
 
 - [x] Practice Exams und Karteikarten per JSON importieren
 - [x] Import-Rollback, Duplikatschutz und Batch-Import implementieren
-- [ ] Emulator zuruecksetzen und kompletten Seed, danach Flashcards importieren
+- [x] Startbibliothek ohne Ueberschreiben vorhandener Inhalte mitliefern und validieren
+- [x] Inhaltsbibliothek als wieder importierbares JSON exportieren
 - [ ] Sicherstellen, dass Teilimporte Notes, Quizzes und vorhandene Daten erhalten
 - [ ] Einen vollstaendigen grossen Seed auf einem Android-Geraet testen
 
@@ -576,4 +629,4 @@ echten Geraeten auftreten.
 #### Nach Android V1
 
 - [ ] Erste Windows-Desktop-Version erstellen und pruefen
-- [ ] iOS-Signierung und Geraetetests vorbereiten, sobald ein Mac verfuegbar ist
+- [ ] Native iOS-Veroeffentlichung getrennt von der PWA bewerten

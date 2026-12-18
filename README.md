@@ -1,7 +1,7 @@
 # StudyFlow
 
 StudyFlow is an offline-first learning application built with Flutter. It
-organizes learning material, supports focused quizzes, and provides short
+organizes learning material, supports focused quizzes, and provides AP1
 practice exams with immediate explanations. An ASP.NET Core backend exists in
 the same repository and will be connected after the V1 local data model is
 stable.
@@ -15,6 +15,11 @@ StudyFlow/
 
 The current usable application is the Flutter frontend. It works without a
 backend and stores its data locally.
+
+[Open StudyFlow in your browser](https://jamelmm.github.io/StudyFlow/) |
+[Frontend documentation](frontend/README.md) |
+[Screenshot archive](frontend/README.md#screenshot-archive) |
+[AP1 content review / Inhaltspruefung](frontend/docs/content/ap1-content-review.md)
 
 ---
 
@@ -62,7 +67,7 @@ Study Mode content.
 - No fixed maximum number of quiz questions
 - Exam Sections and Markdown Exam Tips
 - Practice Exam CRUD for exams, questions, and answer options
-- Practice Exam validation with at least four options and exactly one correct answer
+- Practice Exam validation with at least three options and exactly one correct answer
 - Complete Practice Exam simulation with previous/next navigation
 - Preserved answers, immediate feedback, explanations, and final results
 - Persisted Practice Exam attempts, selected answers, history, and weakness analysis
@@ -72,10 +77,12 @@ Study Mode content.
 - Global Quiz and Flashcard libraries grouped by Subject and Topic
 - Stable daily Study Note, Quiz, and Flashcard suggestions with Subject filters
 - JSON import from pasted text or a selected file
+- JSON content export from Settings, reusable with the importer
+- First-launch library with 654 notes, 56 quizzes, 1,249 flashcards, and 12 AP1 simulations
 - New nested Subtopic seed format and legacy seed compatibility
 - Batched JSON import for Practice Exams and Flashcards with duplicate protection
 - Compensating rollback when a multi-level import fails
-- Responsive phone and tablet layouts in portrait and landscape
+- Responsive phone, tablet, and desktop layouts
 - Light and dark themes
 - Custom StudyFlow launcher icon
 - Riverpod providers, streams, and controllers
@@ -113,10 +120,10 @@ remain user-generated data and are not part of a seed.
 ### Local Database
 
 The current Subtopic schema uses the versioned local database
-`studyflow_v2`. It intentionally starts with a clean local store because the
-pre-V1 schema could not safely add required Subtopic foreign keys to existing
-records. Old database files are not deleted, but their data must be converted
-and imported into the new format.
+`studyflow_v2`. The app does not open old pre-V1 database files because their
+records could not be migrated safely to the required Subtopic foreign keys.
+The files are not deleted, but their data must be converted and imported
+manually. This is separate from loading the bundled library.
 
 ### Frontend Architecture
 
@@ -176,6 +183,13 @@ selection, batching, rollback, and Subtopic selection.
 
 ### Run the Frontend
 
+The [web app](https://jamelmm.github.io/StudyFlow/) works in the browser and can
+also be added to the home screen. Open it online first to prepare offline use.
+On the first launch, an empty library is populated automatically; an existing
+library is left untouched. Browser data are local and do not sync with the APK.
+See [PWA build and deployment](frontend/README.md#pwa-build-and-deployment) for the
+local build and the manual GitHub Pages workflow.
+
 ```powershell
 cd frontend
 flutter pub get
@@ -196,11 +210,9 @@ frontend/build/app/outputs/flutter-apk/app-release.apk
 
 ### Remaining V1 Work
 
-- Run the complete test suite without the local Flutter runner lock
-- Verify large imports and 800+ Flashcards on a physical Android device
-- Verify portrait, landscape, dark mode, small-phone, and tablet layouts
-- Complete the Android smoke test without losing existing data
-- Build, install, and validate the final V1 release APK
+- Verify installation, the first import, and offline use in Safari on a physical iPhone
+- Verify the first import and preserve existing data when updating the Android APK
+- Prepare the privacy notice and legal notice for the public web app
 
 ---
 
@@ -249,7 +261,7 @@ Study-Mode-Inhalten fuehren.
 - Keine feste maximale Anzahl von Quizfragen
 - Exam Sections und Markdown Exam Tips
 - CRUD fuer Practice Exams, Fragen und Antwortoptionen
-- Validierung mit mindestens vier Optionen und genau einer richtigen Antwort
+- Validierung mit mindestens drei Optionen und genau einer richtigen Antwort
 - Vollstaendige Practice-Exam-Simulation mit Zurueck/Weiter-Navigation
 - Gespeicherte Antworten, direktes Feedback, Erklaerungen und Ergebnis
 - Persistierte Versuche, ausgewaehlte Antworten, Verlauf und Schwachstellenanalyse
@@ -259,10 +271,12 @@ Study-Mode-Inhalten fuehren.
 - Globale Quiz- und Kartenbibliotheken nach Subject und Topic
 - Stabile taegliche Vorschlaege mit Subject-Filtern
 - JSON-Import ueber Text oder Dateiauswahl
+- Wieder importierbarer JSON-Export ueber die Einstellungen
+- Startbibliothek mit 654 Notizen, 56 Quizzen, 1.249 Karteikarten und 12 AP1-Simulationen
 - Neues verschachteltes Subtopic-Format und Kompatibilitaet mit alten Seeds
 - Batch-Import fuer Practice Exams und Karteikarten mit Duplikatschutz
 - Kompensierender Rollback bei fehlgeschlagenen mehrstufigen Importen
-- Responsive Layouts fuer Smartphone und Tablet
+- Responsive Layouts fuer Smartphone, Tablet und Desktop
 - Light Mode, Dark Mode und eigenes App-Icon
 - Riverpod-Provider, Streams und Controller
 - Repository-Vertraege mit ToStore-Implementierungen
@@ -291,10 +305,10 @@ Versuche und Karteikartenfortschritt bleiben nutzergenerierte Daten.
 ### Lokale Datenbank
 
 Das aktuelle Subtopic-Schema verwendet die versionierte lokale Datenbank
-`studyflow_v2`. Sie startet bewusst leer, weil die erforderlichen
-Subtopic-Fremdschluessel nicht sicher in bereits gefuellte Pre-V1-Tabellen
-eingefuegt werden konnten. Alte Datenbankdateien werden nicht geloescht; ihre
-Inhalte muessen in das neue JSON-Format konvertiert und erneut importiert werden.
+`studyflow_v2`. Alte Pre-V1-Datenbankdateien werden nicht geoeffnet, weil die
+erforderlichen Subtopic-Fremdschluessel nicht sicher migriert werden konnten.
+Die Dateien werden nicht geloescht; ihre Inhalte muessen konvertiert und
+manuell importiert werden. Das Laden der Startbibliothek ist davon getrennt.
 
 ### Architektur
 
@@ -340,6 +354,13 @@ V1-Modelle, der Practice-Exam-Verlauf und die JSON-Vertraege stabil sind.
 
 ### Pruefung und Ausfuehrung
 
+Die [Web-App](https://jamelmm.github.io/StudyFlow/) laeuft im Browser und kann
+zum Startbildschirm hinzugefuegt werden. Fuer die Offline-Nutzung zuerst online
+oeffnen. Beim ersten Start wird nur eine leere Bibliothek automatisch befuellt.
+Browser-Daten bleiben lokal und werden nicht mit der APK synchronisiert.
+Der [PWA-Build und die Veroeffentlichung](frontend/README.md#pwa-build-und-veroeffentlichung)
+sind im Frontend-README dokumentiert.
+
 ```powershell
 cd frontend
 flutter pub get
@@ -356,8 +377,6 @@ flutter build apk --release
 
 ### Noch offen fuer V1
 
-- Komplette Testsuite ohne lokalen Flutter-Runner-Lock ausfuehren
-- Grosse Imports und mehr als 800 Karteikarten auf Android-Hardware pruefen
-- Hochformat, Querformat, Dark Mode, kleines Smartphone und Tablet pruefen
-- Android-Smoke-Test ohne Datenverlust abschliessen
-- Finale V1-APK bauen, installieren und pruefen
+- Installation, Erstimport und Offline-Nutzung in Safari auf einem iPhone pruefen
+- Erstimport und Datenerhalt beim Update der Android-APK pruefen
+- Datenschutzerklaerung und Impressum fuer die oeffentliche Web-App vorbereiten
