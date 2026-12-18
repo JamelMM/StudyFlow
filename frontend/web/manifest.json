@@ -1,11 +1,13 @@
 {
     "name": "StudyFlow",
     "short_name": "StudyFlow",
-    "start_url": ".",
+    "id": "./",
+    "start_url": "./",
+    "scope": "./",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "background_color": "#FFFFFF",
+    "theme_color": "#304C89",
+    "description": "Study notes, quizzes, flashcards, and practice exams.",
     "prefer_related_applications": false,
     "icons": [
         {
