@@ -1,28 +1,41 @@
-import 'package:flutter/material.dart';
-
-import 'package:frontend/features/app_shell/presentation/screens/mode_selection_screen.dart';
-import 'package:google_fonts/google_fonts.dart';
-import 'package:frontend/l10n/app_localizations.dart';
 import 'dart:async';
 
-class StartScreen extends StatefulWidget {
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:frontend/features/app_shell/presentation/screens/mode_selection_screen.dart';
+import 'package:frontend/features/seed_import/application/seed_import_progress.dart';
+import 'package:frontend/features/seed_import/application/starter_content_provider.dart';
+import 'package:google_fonts/google_fonts.dart';
+import 'package:frontend/l10n/app_localizations.dart';
+
+class StartScreen extends ConsumerStatefulWidget {
   const StartScreen({super.key});
 
   @override
-  State<StartScreen> createState() => _StartScreenState();
+  ConsumerState<StartScreen> createState() => _StartScreenState();
 }
 
-class _StartScreenState extends State<StartScreen> {
+class _StartScreenState extends ConsumerState<StartScreen> {
   @override
   void initState() {
     super.initState();
 
-    Timer(const Duration(seconds: 3), () {
-      Navigator.pushReplacement(
-        context,
-        MaterialPageRoute(builder: (context) => const ModeSelectionScreen()),
-      );
-    });
+    unawaited(_openHome());
+  }
+
+  Future<void> _openHome() async {
+    final splashDelay = Future<void>.delayed(const Duration(seconds: 3));
+    try {
+      await ref.read(starterContentProvider.future);
+    } catch (error) {
+      debugPrint('Could not load StudyFlow starter content: $error');
+    }
+    await splashDelay;
+    if (!mounted) return;
+    Navigator.pushReplacement(
+      context,
+      MaterialPageRoute(builder: (context) => const ModeSelectionScreen()),
+    );
   }
 
   @override
@@ -91,6 +104,39 @@ class _StartScreenState extends State<StartScreen> {
                         fontSize: 16,
                         color: isDarkMode ? logoColor : colorScheme.onSurface,
                       ),
+                    ),
+                    ValueListenableBuilder<SeedImportProgress?>(
+                      valueListenable: ref.watch(
+                        starterContentProgressProvider,
+                      ),
+                      builder: (context, progress, child) {
+                        if (progress == null) return const SizedBox.shrink();
+                        final isPreparing = progress.totalItems == 0;
+                        return Padding(
+                          padding: const EdgeInsets.only(top: 24),
+                          child: ConstrainedBox(
+                            constraints: const BoxConstraints(maxWidth: 280),
+                            child: Column(
+                              children: [
+                                LinearProgressIndicator(
+                                  value: isPreparing ? null : progress.fraction,
+                                ),
+                                const SizedBox(height: 8),
+                                Text(
+                                  isPreparing
+                                      ? l10n.preparingImport
+                                      : l10n.importProgress(
+                                          l10n.importSeed,
+                                          progress.processedItems,
+                                          progress.totalItems,
+                                        ),
+                                  textAlign: TextAlign.center,
+                                ),
+                              ],
+                            ),
+                          ),
+                        );
+                      },
                     ),
                   ],
                 ),
