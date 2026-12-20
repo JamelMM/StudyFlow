@@ -42,6 +42,15 @@
     For more details:
     * https://docs.flutter.dev/platform-integration/web/initialization
   -->
+  <div id="studyflow-startup" role="status">
+    <strong>StudyFlow</strong>
+    <p>Loading StudyFlow…</p>
+  </div>
+  <script>
+    window.addEventListener("flutter-first-frame", () => {
+      document.getElementById("studyflow-startup")?.remove();
+    }, { once: true });
+  </script>
   <script src="flutter_bootstrap.js" async></script>
   <!-- STUDYFLOW_PWA -->
 </body>
