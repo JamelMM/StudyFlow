@@ -5,7 +5,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:frontend/features/app_shell/presentation/screens/mode_selection_screen.dart';
 import 'package:frontend/features/seed_import/application/seed_import_progress.dart';
 import 'package:frontend/features/seed_import/application/starter_content_provider.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:frontend/l10n/app_localizations.dart';
 
 class StartScreen extends ConsumerStatefulWidget {
@@ -76,8 +75,9 @@ class _StartScreenState extends ConsumerState<StartScreen> {
                   children: [
                     Text(
                       l10n.appName,
-                      style: GoogleFonts.inter(
+                      style: TextStyle(
                         fontSize: isCompact ? 34 : 48,
+                        fontFamily: 'Inter',
                         fontWeight: FontWeight.bold,
                         color: isDarkMode ? logoColor : colorScheme.onSurface,
                       ),
@@ -100,8 +100,9 @@ class _StartScreenState extends ConsumerState<StartScreen> {
                     Text(
                       l10n.tagline,
                       textAlign: TextAlign.center,
-                      style: GoogleFonts.inter(
+                      style: TextStyle(
                         fontSize: 16,
+                        fontFamily: 'Inter',
                         color: isDarkMode ? logoColor : colorScheme.onSurface,
                       ),
                     ),
