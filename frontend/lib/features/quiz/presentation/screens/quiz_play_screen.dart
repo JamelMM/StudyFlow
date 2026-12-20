@@ -8,6 +8,7 @@ import 'package:frontend/features/quiz/domain/models/quiz.dart';
 import 'package:frontend/features/quiz/application/providers/load_quiz_play_data_provider.dart';
 import 'package:frontend/features/quiz/presentation/screens/quiz_result_screen.dart';
 import 'package:flutter_markdown/flutter_markdown.dart';
+import 'package:frontend/core/widgets/markdown_tables.dart';
 import 'package:frontend/core/widgets/responsive_layout.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:frontend/core/widgets/question_explanation_card.dart';
@@ -164,6 +165,8 @@ class _QuizPlayScreenState extends ConsumerState<QuizPlayScreen> {
                 child: MarkdownBody(
                   data: currentQuestion.markdownText,
                   styleSheet: MarkdownStyleSheet(
+                    tableColumnWidth: readableTableColumnWidth,
+                    tableScrollbarThumbVisibility: true,
                     p: GoogleFonts.sourceSans3(
                       fontSize: 20,
                       fontWeight: FontWeight.w500,

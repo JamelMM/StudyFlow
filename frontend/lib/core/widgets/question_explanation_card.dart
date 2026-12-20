@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_markdown/flutter_markdown.dart';
+import 'package:frontend/core/widgets/markdown_tables.dart';
 import 'package:frontend/l10n/app_localizations.dart';
 
 class QuestionExplanationCard extends StatelessWidget {
@@ -45,6 +46,8 @@ class QuestionExplanationCard extends StatelessWidget {
               MarkdownBody(
                 data: explanationMarkdown,
                 styleSheet: MarkdownStyleSheet(
+                  tableColumnWidth: readableTableColumnWidth,
+                  tableScrollbarThumbVisibility: true,
                   p: TextStyle(
                     color: colorScheme.onSecondaryContainer,
                     fontSize: 16,

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_markdown/flutter_markdown.dart';
+import 'package:frontend/core/widgets/markdown_tables.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:frontend/features/exam/application/controllers/practice_exam_questions_controller.dart';
 import 'package:frontend/features/exam/domain/models/practice_exam.dart';
@@ -274,7 +275,10 @@ class _PracticeExamQuestionsScreenState
                               style: Theme.of(context).textTheme.labelMedium,
                             ),
                             const SizedBox(height: 8),
-                            MarkdownBody(data: question.markdownText),
+                            MarkdownBody(
+                              data: question.markdownText,
+                              styleSheet: readableTablesStyleSheet,
+                            ),
                             if (subtopicLabel != null) ...[
                               const SizedBox(height: 8),
                               Row(

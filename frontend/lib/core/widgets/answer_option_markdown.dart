@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_markdown/flutter_markdown.dart';
+import 'package:frontend/core/widgets/markdown_tables.dart';
 
 class AnswerOptionMarkdown extends StatelessWidget {
   const AnswerOptionMarkdown({
@@ -18,6 +19,8 @@ class AnswerOptionMarkdown extends StatelessWidget {
     return MarkdownBody(
       data: text,
       styleSheet: MarkdownStyleSheet(
+        tableColumnWidth: readableTableColumnWidth,
+        tableScrollbarThumbVisibility: true,
         p: TextStyle(
           color: textColor,
           fontSize: 16,

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_markdown/flutter_markdown.dart';
+import 'package:frontend/core/widgets/markdown_tables.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:frontend/core/widgets/empty_state_message.dart';
 import 'package:frontend/core/widgets/responsive_layout.dart';
@@ -143,6 +144,7 @@ class FlashcardReviewScreen extends ConsumerWidget {
                                     child: MarkdownBody(
                                       data: flashcard.frontMarkdown,
                                       shrinkWrap: true,
+                                      styleSheet: readableTablesStyleSheet,
                                     ),
                                   ),
                                   const SizedBox(width: 8),

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_markdown/flutter_markdown.dart';
+import 'package:frontend/core/widgets/markdown_tables.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:frontend/features/exam/application/controllers/exam_tips_controller.dart';
 import 'package:frontend/features/exam/domain/models/exam_tip.dart';
@@ -118,7 +119,10 @@ class _ExamTipScreenState extends ConsumerState<ExamTipScreen> {
                 child: Card(
                   child: Padding(
                     padding: const EdgeInsets.all(16),
-                    child: MarkdownBody(data: _examTip.markdownText),
+                    child: MarkdownBody(
+                      data: _examTip.markdownText,
+                      styleSheet: readableTablesStyleSheet,
+                    ),
                   ),
                 ),
               ),

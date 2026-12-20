@@ -2,6 +2,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_markdown/flutter_markdown.dart';
+import 'package:frontend/core/widgets/markdown_tables.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:frontend/core/widgets/responsive_layout.dart';
 import 'package:frontend/features/flashcards/application/providers/flashcard_progress_controller_provider.dart';
@@ -502,6 +503,7 @@ class _FlipCard extends StatelessWidget {
                               ? flashcard.backMarkdown
                               : flashcard.frontMarkdown,
                           selectable: true,
+                          styleSheet: readableTablesStyleSheet,
                         ),
                       ),
                     ),

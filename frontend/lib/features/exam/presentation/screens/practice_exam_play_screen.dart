@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_markdown/flutter_markdown.dart';
+import 'package:frontend/core/widgets/markdown_tables.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:frontend/features/exam/application/providers/complete_practice_exam_attempt_provider.dart';
 import 'package:frontend/features/exam/application/providers/exam_section_attempts_provider.dart';
@@ -343,6 +344,8 @@ class _QuestionCard extends StatelessWidget {
         child: MarkdownBody(
           data: markdownText,
           styleSheet: MarkdownStyleSheet(
+            tableColumnWidth: readableTableColumnWidth,
+            tableScrollbarThumbVisibility: true,
             p: GoogleFonts.sourceSans3(
               fontSize: 20,
               fontWeight: FontWeight.w500,

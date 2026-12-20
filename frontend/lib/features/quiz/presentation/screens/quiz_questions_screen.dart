@@ -11,6 +11,7 @@ import 'package:frontend/core/widgets/empty_state_message.dart';
 import 'package:frontend/core/widgets/app_snack_bar.dart';
 import 'package:frontend/features/quiz/presentation/screens/edit_question.dart';
 import 'package:flutter_markdown/flutter_markdown.dart';
+import 'package:frontend/core/widgets/markdown_tables.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:frontend/l10n/app_localizations.dart';
 
@@ -237,7 +238,10 @@ class _QuizQuestionsScreenState extends ConsumerState<QuizQuestionsScreen> {
                         Row(
                           children: [
                             Expanded(
-                              child: MarkdownBody(data: question.markdownText),
+                              child: MarkdownBody(
+                                data: question.markdownText,
+                                styleSheet: readableTablesStyleSheet,
+                              ),
                             ),
                             PopupMenuButton<String>(
                               onSelected: (value) async {

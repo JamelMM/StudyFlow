@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_markdown/flutter_markdown.dart';
+import 'package:frontend/core/widgets/markdown_tables.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:frontend/core/widgets/app_snack_bar.dart';
 import 'package:frontend/core/widgets/responsive_layout.dart';
@@ -140,6 +141,8 @@ class _NoteScreenState extends ConsumerState<NoteScreen> {
                   data: _readingMarkdown,
                   selectable: true,
                   styleSheet: MarkdownStyleSheet(
+                    tableColumnWidth: readableTableColumnWidth,
+                    tableScrollbarThumbVisibility: true,
                     p: bodyStyle,
                     h1: sectionStyle,
                     h2: sectionStyle,

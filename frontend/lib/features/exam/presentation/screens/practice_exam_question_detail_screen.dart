@@ -1,6 +1,7 @@
 import 'package:frontend/core/widgets/assessment_issue_message.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_markdown/flutter_markdown.dart';
+import 'package:frontend/core/widgets/markdown_tables.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:frontend/features/exam/application/controllers/practice_exam_answer_options_controller.dart';
 import 'package:frontend/features/exam/domain/models/practice_exam_answer_option.dart';
@@ -221,7 +222,10 @@ class _PracticeExamQuestionDetailScreenState
                     ),
                     const SizedBox(width: 12),
                     Expanded(
-                      child: MarkdownBody(data: answerOption.markdownText),
+                      child: MarkdownBody(
+                        data: answerOption.markdownText,
+                        styleSheet: readableTablesStyleSheet,
+                      ),
                     ),
                     PopupMenuButton<String>(
                       onSelected: (value) {
@@ -277,6 +281,8 @@ class _PracticeExamQuestionDetailScreenState
                 child: MarkdownBody(
                   data: widget.question.markdownText,
                   styleSheet: MarkdownStyleSheet(
+                    tableColumnWidth: readableTableColumnWidth,
+                    tableScrollbarThumbVisibility: true,
                     p: GoogleFonts.sourceSans3(
                       fontSize: 18,
                       fontWeight: FontWeight.w500,

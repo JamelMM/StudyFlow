@@ -9,6 +9,7 @@ import 'package:frontend/core/widgets/app_snack_bar.dart';
 import 'package:frontend/core/widgets/empty_state_message.dart';
 import 'package:frontend/features/quiz/application/controllers/answer_options_controller.dart';
 import 'package:flutter_markdown/flutter_markdown.dart';
+import 'package:frontend/core/widgets/markdown_tables.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:frontend/features/quiz/application/providers/answer_options_stream_provider.dart';
 import 'package:frontend/core/widgets/question_explanation_card.dart';
@@ -221,7 +222,10 @@ class _QuestionDetailScreenState extends ConsumerState<QuestionDetailScreen> {
                     ),
                     const SizedBox(width: 12),
                     Expanded(
-                      child: MarkdownBody(data: answerOption.markdownText),
+                      child: MarkdownBody(
+                        data: answerOption.markdownText,
+                        styleSheet: readableTablesStyleSheet,
+                      ),
                     ),
                     PopupMenuButton<String>(
                       onSelected: (value) async {
@@ -289,6 +293,8 @@ class _QuestionDetailScreenState extends ConsumerState<QuestionDetailScreen> {
                 child: MarkdownBody(
                   data: widget.question.markdownText,
                   styleSheet: MarkdownStyleSheet(
+                    tableColumnWidth: readableTableColumnWidth,
+                    tableScrollbarThumbVisibility: true,
                     p: GoogleFonts.sourceSans3(
                       fontSize: 18,
                       fontWeight: FontWeight.w500,
