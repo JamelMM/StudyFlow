@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:frontend/features/exam/presentation/widgets/practice_exam_title.dart';
 import 'package:flutter_markdown/flutter_markdown.dart';
 import 'package:frontend/core/widgets/markdown_tables.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -156,7 +157,7 @@ class _PracticeExamPlayScreenState
     );
 
     return Scaffold(
-      appBar: AppBar(title: Text(widget.practiceExam.name)),
+      appBar: AppBar(title: PracticeExamTitle(widget.practiceExam.name)),
       body: playDataAsync.when(
         loading: () => const Center(child: CircularProgressIndicator()),
         error: (error, stackTrace) => Center(

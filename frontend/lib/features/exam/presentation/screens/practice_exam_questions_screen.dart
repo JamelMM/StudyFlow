@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:frontend/features/exam/presentation/widgets/practice_exam_title.dart';
 import 'package:flutter_markdown/flutter_markdown.dart';
 import 'package:frontend/core/widgets/markdown_tables.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -354,7 +355,7 @@ class _PracticeExamQuestionsScreenState
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(widget.practiceExam.name),
+        title: PracticeExamTitle(widget.practiceExam.name),
         actions: [
           IconButton(
             tooltip: AppLocalizations.of(context).addQuestion,

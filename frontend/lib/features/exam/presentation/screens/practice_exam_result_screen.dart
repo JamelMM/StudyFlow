@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:frontend/features/exam/presentation/widgets/practice_exam_title.dart';
 import 'package:frontend/features/exam/domain/models/practice_exam.dart';
 import 'package:frontend/features/exam/presentation/screens/practice_exam_play_screen.dart';
 import 'package:frontend/features/study_content/presentation/widgets/recommended_study_notes.dart';
@@ -30,7 +31,7 @@ class PracticeExamResultScreen extends StatelessWidget {
     final hasPassed = percentage >= practiceExam.passingPercentage;
 
     return Scaffold(
-      appBar: AppBar(title: Text(practiceExam.name)),
+      appBar: AppBar(title: PracticeExamTitle(practiceExam.name)),
       body: LayoutBuilder(
         builder: (context, constraints) {
           final isCompact = constraints.maxHeight < 600;

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:frontend/features/exam/presentation/widgets/practice_exam_title.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:frontend/features/exam/application/controllers/exam_tips_controller.dart';
 import 'package:frontend/features/exam/domain/models/exam_section.dart';
@@ -129,7 +130,7 @@ class _ExamSectionDetailScreenState
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(widget.examSection.name),
+        title: Text(PracticeExamTitle.sectionLabel(widget.examSection.name)),
         actions: [
           if (_selectedPageIndex == 0)
             IconButton(

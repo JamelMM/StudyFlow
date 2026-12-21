@@ -1,5 +1,6 @@
 import 'package:frontend/core/widgets/assessment_issue_message.dart';
 import 'package:flutter/material.dart';
+import 'package:frontend/features/exam/presentation/widgets/practice_exam_title.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:frontend/features/app_shell/presentation/widgets/subject_selection_dialog.dart';
 import 'package:frontend/features/exam/application/providers/exam_sections_stream_provider.dart';
@@ -634,7 +635,9 @@ class _ModeSelectionScreenState extends ConsumerState<ModeSelectionScreen> {
                         : [
                             _WorkspaceTile(
                               icon: Icons.assignment_outlined,
-                              title: dailyPracticeExam.name,
+                              title: PracticeExamTitle.labelFor(
+                                dailyPracticeExam.name,
+                              ),
                               subtitle:
                                   dailyPracticeExam.durationMinutes == null
                                   ? l10n.passPercentage(

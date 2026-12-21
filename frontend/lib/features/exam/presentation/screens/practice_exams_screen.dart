@@ -9,6 +9,7 @@ import 'package:frontend/features/exam/application/providers/validate_practice_e
 import 'package:frontend/features/exam/presentation/screens/practice_exam_form.dart';
 import 'package:frontend/features/exam/presentation/screens/practice_exam_play_screen.dart';
 import 'package:frontend/features/exam/presentation/screens/practice_exam_questions_screen.dart';
+import 'package:frontend/features/exam/presentation/widgets/practice_exam_title.dart';
 import 'package:frontend/core/widgets/app_snack_bar.dart';
 import 'package:frontend/core/widgets/empty_state_message.dart';
 import 'package:frontend/core/widgets/responsive_layout.dart';
@@ -209,13 +210,14 @@ class _PracticeExamsScreenState extends ConsumerState<PracticeExamsScreen> {
             final columns = ResponsiveBreakpoints.gridColumns(
               constraints.maxWidth,
             );
+            final compact = constraints.maxWidth / columns < 340;
 
             return GridView.builder(
               padding: EdgeInsets.zero,
               itemCount: practiceExams.length,
               gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                 crossAxisCount: columns,
-                mainAxisExtent: 104,
+                mainAxisExtent: 120,
                 mainAxisSpacing: 8,
                 crossAxisSpacing: 8,
               ),
@@ -241,21 +243,19 @@ class _PracticeExamsScreenState extends ConsumerState<PracticeExamsScreen> {
                       );
                     },
                     child: Padding(
-                      padding: const EdgeInsets.all(16),
+                      padding: EdgeInsets.all(compact ? 8 : 16),
                       child: Row(
                         children: [
-                          const Icon(Icons.assignment_outlined),
-                          const SizedBox(width: 12),
+                          if (!compact) ...[
+                            const Icon(Icons.assignment_outlined),
+                            const SizedBox(width: 12),
+                          ],
                           Expanded(
                             child: Column(
                               mainAxisAlignment: MainAxisAlignment.center,
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                Text(
-                                  practiceExam.name,
-                                  maxLines: 1,
-                                  overflow: TextOverflow.ellipsis,
-                                ),
+                                PracticeExamTitle(practiceExam.name),
                                 const SizedBox(height: 6),
                                 Text(
                                   AppLocalizations.of(
@@ -265,6 +265,8 @@ class _PracticeExamsScreenState extends ConsumerState<PracticeExamsScreen> {
                                     durationText,
                                   ),
                                   style: Theme.of(context).textTheme.bodySmall,
+                                  maxLines: 2,
+                                  overflow: TextOverflow.ellipsis,
                                 ),
                               ],
                             ),

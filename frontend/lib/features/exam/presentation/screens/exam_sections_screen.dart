@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:frontend/features/exam/presentation/widgets/practice_exam_title.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:frontend/features/exam/application/controllers/exam_sections_controller.dart';
 import 'package:frontend/features/exam/domain/models/exam_section.dart';
@@ -222,7 +223,11 @@ class _ExamSectionsScreenState extends ConsumerState<ExamSectionsScreen> {
                         children: [
                           const Icon(Icons.fact_check_outlined),
                           const SizedBox(width: 12),
-                          Expanded(child: Text(examSection.name)),
+                          Expanded(
+                            child: Text(
+                              PracticeExamTitle.sectionLabel(examSection.name),
+                            ),
+                          ),
                           PopupMenuButton<String>(
                             onSelected: (value) async {
                               if (value == 'edit') {
