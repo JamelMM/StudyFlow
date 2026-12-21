@@ -218,20 +218,6 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                 ),
                 const Divider(height: 1),
                 ListTile(
-                  leading: _deleting
-                      ? const SizedBox.square(
-                          dimension: 24,
-                          child: CircularProgressIndicator(strokeWidth: 2),
-                        )
-                      : Icon(
-                          Icons.delete_outline,
-                          color: Theme.of(context).colorScheme.error,
-                        ),
-                  title: Text(l10n.deleteAllContent),
-                  onTap: _deleting || _exporting ? null : _deleteContent,
-                ),
-                const Divider(height: 1),
-                ListTile(
                   leading: const Icon(Icons.gavel_outlined),
                   title: Text(l10n.legalNotice),
                   trailing: const Icon(Icons.chevron_right),
@@ -247,6 +233,20 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                   onTap: _deleting
                       ? null
                       : () => _openLegal(l10n.privacyNotice, 'privacy'),
+                ),
+                const Divider(height: 1),
+                ListTile(
+                  leading: _deleting
+                      ? const SizedBox.square(
+                          dimension: 24,
+                          child: CircularProgressIndicator(strokeWidth: 2),
+                        )
+                      : Icon(
+                          Icons.delete_outline,
+                          color: Theme.of(context).colorScheme.error,
+                        ),
+                  title: Text(l10n.deleteAllContent),
+                  onTap: _deleting || _exporting ? null : _deleteContent,
                 ),
               ],
             ),
