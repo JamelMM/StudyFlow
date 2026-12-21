@@ -12,7 +12,6 @@ import 'package:frontend/core/widgets/app_snack_bar.dart';
 import 'package:frontend/features/quiz/presentation/screens/edit_question.dart';
 import 'package:flutter_markdown/flutter_markdown.dart';
 import 'package:frontend/core/widgets/markdown_tables.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:frontend/l10n/app_localizations.dart';
 
 class QuizQuestionsScreen extends ConsumerStatefulWidget {
@@ -310,7 +309,8 @@ class _QuizQuestionsScreenState extends ConsumerState<QuizQuestionsScreen> {
           children: [
             Text(
               AppLocalizations.of(context).questions,
-              style: GoogleFonts.inter(
+              style: TextStyle(
+                fontFamily: 'Inter',
                 fontSize: 20,
                 fontWeight: FontWeight.bold,
                 color: Theme.of(context).colorScheme.onPrimaryContainer,

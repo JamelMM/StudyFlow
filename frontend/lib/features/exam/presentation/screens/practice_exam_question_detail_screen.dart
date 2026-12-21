@@ -12,7 +12,6 @@ import 'package:frontend/core/widgets/app_snack_bar.dart';
 import 'package:frontend/core/widgets/empty_state_message.dart';
 import 'package:frontend/core/widgets/question_explanation_card.dart';
 import 'package:frontend/core/widgets/responsive_layout.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:frontend/l10n/app_localizations.dart';
 
 class PracticeExamQuestionDetailScreen extends ConsumerStatefulWidget {
@@ -283,7 +282,8 @@ class _PracticeExamQuestionDetailScreenState
                   styleSheet: MarkdownStyleSheet(
                     tableColumnWidth: readableTableColumnWidth,
                     tableScrollbarThumbVisibility: true,
-                    p: GoogleFonts.sourceSans3(
+                  p: TextStyle(
+                    fontFamily: 'Source Sans 3',
                       fontSize: 18,
                       fontWeight: FontWeight.w500,
                       height: 1.35,
@@ -302,7 +302,8 @@ class _PracticeExamQuestionDetailScreenState
             Center(
               child: Text(
                 AppLocalizations.of(context).answers,
-                style: GoogleFonts.inter(
+                style: TextStyle(
+                  fontFamily: 'Inter',
                   fontSize: 20,
                   fontWeight: FontWeight.bold,
                   color: colorScheme.onPrimaryContainer,

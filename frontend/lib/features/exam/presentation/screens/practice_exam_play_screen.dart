@@ -15,7 +15,6 @@ import 'package:frontend/features/study_content/application/providers/pending_st
 import 'package:frontend/core/widgets/question_explanation_card.dart';
 import 'package:frontend/core/widgets/answer_option_markdown.dart';
 import 'package:frontend/core/widgets/responsive_layout.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:frontend/l10n/app_localizations.dart';
 
 class PracticeExamPlayScreen extends ConsumerStatefulWidget {
@@ -346,7 +345,8 @@ class _QuestionCard extends StatelessWidget {
           styleSheet: MarkdownStyleSheet(
             tableColumnWidth: readableTableColumnWidth,
             tableScrollbarThumbVisibility: true,
-            p: GoogleFonts.sourceSans3(
+            p: TextStyle(
+              fontFamily: 'Source Sans 3',
               fontSize: 20,
               fontWeight: FontWeight.w500,
               height: 1.35,

@@ -9,7 +9,6 @@ import 'package:frontend/features/study_content/presentation/screens/subtopic_de
 import 'package:frontend/core/widgets/app_snack_bar.dart';
 import 'package:frontend/core/widgets/empty_state_message.dart';
 import 'package:frontend/core/widgets/responsive_layout.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:frontend/l10n/app_localizations.dart';
 
 class SubtopicsScreen extends ConsumerStatefulWidget {
@@ -206,7 +205,8 @@ class _SubtopicsScreenState extends ConsumerState<SubtopicsScreen> {
         children: [
           Text(
             AppLocalizations.of(context).subtopics,
-            style: GoogleFonts.inter(
+            style: TextStyle(
+              fontFamily: 'Inter',
               fontSize: 20,
               fontWeight: FontWeight.bold,
               color: Theme.of(context).colorScheme.onPrimaryContainer,

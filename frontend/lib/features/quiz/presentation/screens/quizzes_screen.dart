@@ -16,7 +16,6 @@ import 'package:frontend/features/quiz/presentation/screens/quiz_subtopic_select
 import 'package:frontend/core/widgets/app_snack_bar.dart';
 import 'package:frontend/core/widgets/empty_state_message.dart';
 import 'package:frontend/core/widgets/responsive_layout.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:frontend/l10n/app_localizations.dart';
 
 class QuizzesScreen extends ConsumerStatefulWidget {
@@ -195,7 +194,8 @@ class _QuizzesScreenState extends ConsumerState<QuizzesScreen> {
                         textAlign: TextAlign.center,
                         maxLines: isCompactHeight ? 3 : 4,
                         overflow: TextOverflow.ellipsis,
-                        style: GoogleFonts.inter(
+                        style: TextStyle(
+                          fontFamily: 'Inter',
                           fontSize: isCompactHeight ? 18 : 20,
                           fontWeight: FontWeight.bold,
                           color: quizContentColor,
@@ -335,7 +335,8 @@ class _QuizzesScreenState extends ConsumerState<QuizzesScreen> {
                 Center(
                   child: Text(
                     AppLocalizations.of(context).quiz,
-                    style: GoogleFonts.inter(
+                    style: TextStyle(
+                      fontFamily: 'Inter',
                       fontSize: 20,
                       fontWeight: FontWeight.bold,
                       color: Theme.of(context).colorScheme.onPrimaryContainer,

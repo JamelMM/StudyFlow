@@ -6,7 +6,6 @@ import 'package:frontend/features/study_content/presentation/screens/edit_topic.
 import 'package:frontend/features/study_content/presentation/screens/new_topic.dart';
 import 'package:frontend/features/study_content/presentation/screens/topic_detail_screen.dart';
 import 'package:frontend/core/widgets/app_snack_bar.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:frontend/core/widgets/empty_state_message.dart';
 import 'package:frontend/features/study_content/application/controllers/topics_controller.dart';
 import 'package:frontend/features/study_content/application/providers/topics_stream_provider.dart';
@@ -247,7 +246,8 @@ class _TopicsScreenState extends ConsumerState<TopicsScreen> {
             Center(
               child: Text(
                 AppLocalizations.of(context).topics,
-                style: GoogleFonts.inter(
+                style: TextStyle(
+                  fontFamily: 'Inter',
                   fontSize: 20,
                   fontWeight: FontWeight.bold,
                   color: Theme.of(context).colorScheme.onPrimaryContainer,

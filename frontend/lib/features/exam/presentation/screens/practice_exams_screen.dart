@@ -12,7 +12,6 @@ import 'package:frontend/features/exam/presentation/screens/practice_exam_questi
 import 'package:frontend/core/widgets/app_snack_bar.dart';
 import 'package:frontend/core/widgets/empty_state_message.dart';
 import 'package:frontend/core/widgets/responsive_layout.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:frontend/l10n/app_localizations.dart';
 
 class PracticeExamsScreen extends ConsumerStatefulWidget {
@@ -320,7 +319,8 @@ class _PracticeExamsScreenState extends ConsumerState<PracticeExamsScreen> {
           Center(
             child: Text(
               AppLocalizations.of(context).practiceExams,
-              style: GoogleFonts.inter(
+              style: TextStyle(
+                fontFamily: 'Inter',
                 fontSize: 20,
                 fontWeight: FontWeight.bold,
                 color: Theme.of(context).colorScheme.onPrimaryContainer,

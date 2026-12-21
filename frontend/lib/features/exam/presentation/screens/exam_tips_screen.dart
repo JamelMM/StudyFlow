@@ -9,7 +9,6 @@ import 'package:frontend/features/exam/presentation/screens/exam_tip_screen.dart
 import 'package:frontend/core/widgets/app_snack_bar.dart';
 import 'package:frontend/core/widgets/empty_state_message.dart';
 import 'package:frontend/core/widgets/responsive_layout.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:frontend/l10n/app_localizations.dart';
 
 class ExamTipsScreen extends ConsumerStatefulWidget {
@@ -228,7 +227,8 @@ class _ExamTipsScreenState extends ConsumerState<ExamTipsScreen> {
           Center(
             child: Text(
               AppLocalizations.of(context).tipsRecommendations,
-              style: GoogleFonts.inter(
+              style: TextStyle(
+                fontFamily: 'Inter',
                 fontSize: 20,
                 fontWeight: FontWeight.bold,
                 color: Theme.of(context).colorScheme.onPrimaryContainer,

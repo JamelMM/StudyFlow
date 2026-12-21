@@ -25,83 +25,102 @@ const darkColorScheme = ColorScheme.dark(
   error: Color(0xFFD8A0A2),
 );
 
-final lightTheme = ThemeData().copyWith(
-  colorScheme: lightColorScheme,
-  scaffoldBackgroundColor: Colors.white,
-  appBarTheme: AppBarTheme(
-    backgroundColor: lightColorScheme.onPrimaryContainer,
-    foregroundColor: lightColorScheme.primaryContainer,
-  ),
-  iconTheme: IconThemeData(
-    color: lightColorScheme.onPrimaryContainer,
-    size: 30.0,
-  ),
-  cardTheme: CardThemeData(
-    color: lightColorScheme.primaryContainer,
-    margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-    elevation: 4,
-  ),
-  textTheme: ThemeData().textTheme.copyWith(
-    titleLarge: TextStyle(
-      fontWeight: FontWeight.bold,
-      color: lightColorScheme.onSecondaryContainer,
-      fontSize: 24,
+final lightTheme = _withSymbolFallback(
+  ThemeData().copyWith(
+    colorScheme: lightColorScheme,
+    scaffoldBackgroundColor: Colors.white,
+    appBarTheme: AppBarTheme(
+      backgroundColor: lightColorScheme.onPrimaryContainer,
+      foregroundColor: lightColorScheme.primaryContainer,
     ),
-    titleMedium: TextStyle(
-      fontWeight: FontWeight.bold,
-      color: lightColorScheme.onSecondaryContainer,
-      fontSize: 22,
+    iconTheme: IconThemeData(
+      color: lightColorScheme.onPrimaryContainer,
+      size: 30.0,
     ),
-  ),
-  bottomNavigationBarTheme: BottomNavigationBarThemeData(
-    backgroundColor: lightColorScheme.onPrimaryContainer,
-    selectedItemColor: lightColorScheme.primaryContainer,
-    unselectedItemColor: lightColorScheme.primaryContainer.withValues(
-      alpha: 0.6,
-    ),
-    selectedIconTheme: IconThemeData(
+    cardTheme: CardThemeData(
       color: lightColorScheme.primaryContainer,
-      size: 28,
+      margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+      elevation: 4,
     ),
-    unselectedIconTheme: IconThemeData(
-      color: lightColorScheme.primaryContainer.withValues(alpha: 0.6),
-      size: 24,
+    textTheme: ThemeData().textTheme.copyWith(
+      titleLarge: TextStyle(
+        fontWeight: FontWeight.bold,
+        color: lightColorScheme.onSecondaryContainer,
+        fontSize: 24,
+      ),
+      titleMedium: TextStyle(
+        fontWeight: FontWeight.bold,
+        color: lightColorScheme.onSecondaryContainer,
+        fontSize: 22,
+      ),
     ),
-    selectedLabelStyle: const TextStyle(fontWeight: FontWeight.w600),
+    bottomNavigationBarTheme: BottomNavigationBarThemeData(
+      backgroundColor: lightColorScheme.onPrimaryContainer,
+      selectedItemColor: lightColorScheme.primaryContainer,
+      unselectedItemColor: lightColorScheme.primaryContainer.withValues(
+        alpha: 0.6,
+      ),
+      selectedIconTheme: IconThemeData(
+        color: lightColorScheme.primaryContainer,
+        size: 28,
+      ),
+      unselectedIconTheme: IconThemeData(
+        color: lightColorScheme.primaryContainer.withValues(alpha: 0.6),
+        size: 24,
+      ),
+      selectedLabelStyle: const TextStyle(fontWeight: FontWeight.w600),
+    ),
   ),
 );
 
-final darkTheme = ThemeData.dark().copyWith(
-  colorScheme: darkColorScheme,
-  scaffoldBackgroundColor: const Color(0xFF17181A),
-  appBarTheme: const AppBarTheme(
-    backgroundColor: Color(0xFF212326),
-    foregroundColor: Color(0xFFE8E9EB),
-  ),
-  iconTheme: const IconThemeData(color: Color(0xFF9DB4DC), size: 30),
-  cardTheme: const CardThemeData(
-    color: Color(0xFF212326),
-    margin: EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-    elevation: 4,
-  ),
-  textTheme: ThemeData.dark().textTheme.copyWith(
-    titleLarge: TextStyle(
-      fontWeight: FontWeight.bold,
-      color: darkColorScheme.onSurface,
-      fontSize: 24,
+final darkTheme = _withSymbolFallback(
+  ThemeData.dark().copyWith(
+    colorScheme: darkColorScheme,
+    scaffoldBackgroundColor: const Color(0xFF17181A),
+    appBarTheme: const AppBarTheme(
+      backgroundColor: Color(0xFF212326),
+      foregroundColor: Color(0xFFE8E9EB),
     ),
-    titleMedium: const TextStyle(
-      fontWeight: FontWeight.bold,
-      color: Color(0xFFE5E7EB),
-      fontSize: 22,
+    iconTheme: const IconThemeData(color: Color(0xFF9DB4DC), size: 30),
+    cardTheme: const CardThemeData(
+      color: Color(0xFF212326),
+      margin: EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+      elevation: 4,
     ),
-  ),
-  bottomNavigationBarTheme: const BottomNavigationBarThemeData(
-    backgroundColor: Color(0xFF212326),
-    selectedItemColor: Color(0xFF9DB4DC),
-    unselectedItemColor: Color(0xFFA6ABB4),
-    selectedIconTheme: IconThemeData(color: Color(0xFF9DB4DC), size: 28),
-    unselectedIconTheme: IconThemeData(color: Color(0xFFA6ABB4), size: 24),
-    selectedLabelStyle: TextStyle(fontWeight: FontWeight.w600),
+    textTheme: ThemeData.dark().textTheme.copyWith(
+      titleLarge: TextStyle(
+        fontWeight: FontWeight.bold,
+        color: darkColorScheme.onSurface,
+        fontSize: 24,
+      ),
+      titleMedium: const TextStyle(
+        fontWeight: FontWeight.bold,
+        color: Color(0xFFE5E7EB),
+        fontSize: 22,
+      ),
+    ),
+    bottomNavigationBarTheme: const BottomNavigationBarThemeData(
+      backgroundColor: Color(0xFF212326),
+      selectedItemColor: Color(0xFF9DB4DC),
+      unselectedItemColor: Color(0xFFA6ABB4),
+      selectedIconTheme: IconThemeData(color: Color(0xFF9DB4DC), size: 28),
+      unselectedIconTheme: IconThemeData(color: Color(0xFFA6ABB4), size: 24),
+      selectedLabelStyle: TextStyle(fontWeight: FontWeight.w600),
+    ),
   ),
 );
+
+/// Bundled font for symbols that Roboto, Inter and Source Sans 3 lack, such as
+/// box drawing, logic operators and check marks. Without it, Flutter web
+/// downloads Noto fallback fonts from Google's servers.
+const symbolFallbackFontFamily = 'DejaVu Sans';
+
+ThemeData _withSymbolFallback(ThemeData theme) {
+  const fallback = [symbolFallbackFontFamily];
+  return theme.copyWith(
+    textTheme: theme.textTheme.apply(fontFamilyFallback: fallback),
+    primaryTextTheme: theme.primaryTextTheme.apply(
+      fontFamilyFallback: fallback,
+    ),
+  );
+}

@@ -36,7 +36,6 @@ dependencies:
   # The following adds the Cupertino Icons font to your application.
   # Use with the CupertinoIcons class for iOS style icons.
   cupertino_icons: ^1.0.8
-  google_fonts: ^8.1.0
   easy_loading_button: ^0.4.0
   tostore: ^3.1.2
   path_provider: ^2.1.6
@@ -84,6 +83,8 @@ flutter:
   assets:
     - assets/content/starter_seed.json
     - assets/fonts/LICENSE.txt
+    - assets/fonts/LICENSE.md
+    - assets/fonts/LICENSE-DejaVu.txt
   fonts:
     - family: Inter
       fonts:
@@ -91,6 +92,13 @@ flutter:
           weight: 400
         - asset: assets/fonts/Inter-Bold.ttf
           weight: 700
+    - family: Source Sans 3
+      fonts:
+        - asset: assets/fonts/SourceSans3-Medium.ttf
+          weight: 500
+    - family: DejaVu Sans
+      fonts:
+        - asset: assets/fonts/DejaVuSans.ttf
   # The following line ensures that the Material Icons font is
   # included with your application, so that you can use the icons in
   # the material Icons class.

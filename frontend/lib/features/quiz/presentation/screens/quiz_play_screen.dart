@@ -10,7 +10,6 @@ import 'package:frontend/features/quiz/presentation/screens/quiz_result_screen.d
 import 'package:flutter_markdown/flutter_markdown.dart';
 import 'package:frontend/core/widgets/markdown_tables.dart';
 import 'package:frontend/core/widgets/responsive_layout.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:frontend/core/widgets/question_explanation_card.dart';
 import 'package:frontend/core/widgets/answer_option_markdown.dart';
 import 'package:frontend/features/study_content/presentation/widgets/recommended_study_notes.dart';
@@ -167,7 +166,8 @@ class _QuizPlayScreenState extends ConsumerState<QuizPlayScreen> {
                   styleSheet: MarkdownStyleSheet(
                     tableColumnWidth: readableTableColumnWidth,
                     tableScrollbarThumbVisibility: true,
-                    p: GoogleFonts.sourceSans3(
+                  p: TextStyle(
+                    fontFamily: 'Source Sans 3',
                       fontSize: 20,
                       fontWeight: FontWeight.w500,
                       height: 1.35,

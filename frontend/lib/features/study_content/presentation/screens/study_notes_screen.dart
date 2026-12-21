@@ -10,7 +10,6 @@ import 'package:frontend/core/widgets/app_snack_bar.dart';
 import 'package:frontend/core/widgets/empty_state_message.dart';
 import 'package:frontend/core/widgets/responsive_layout.dart';
 import 'package:frontend/features/study_content/presentation/widgets/study_note_list_item.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:frontend/l10n/app_localizations.dart';
 
 class StudyNotesScreen extends ConsumerStatefulWidget {
@@ -194,7 +193,8 @@ class _StudyNotesScreenState extends ConsumerState<StudyNotesScreen> {
           Center(
             child: Text(
               AppLocalizations.of(context).notes,
-              style: GoogleFonts.inter(
+              style: TextStyle(
+                fontFamily: 'Inter',
                 fontSize: 20,
                 fontWeight: FontWeight.bold,
                 color: Theme.of(context).colorScheme.onPrimaryContainer,

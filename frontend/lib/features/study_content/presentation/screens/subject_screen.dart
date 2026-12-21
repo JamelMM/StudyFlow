@@ -6,7 +6,6 @@ import 'package:frontend/core/widgets/app_snack_bar.dart';
 import 'package:frontend/features/study_content/presentation/screens/topics_screen.dart';
 import 'package:frontend/features/study_content/domain/models/subject.dart';
 import 'package:frontend/features/study_content/presentation/screens/new_subject.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:frontend/features/study_content/application/controllers/subjects_controller.dart';
 import 'package:frontend/core/widgets/responsive_layout.dart';
@@ -245,7 +244,8 @@ class _SubjectScreenState extends ConsumerState<SubjectScreen> {
             Center(
               child: Text(
                 AppLocalizations.of(context).subjects,
-                style: GoogleFonts.inter(
+                style: TextStyle(
+                  fontFamily: 'Inter',
                   fontSize: 20,
                   fontWeight: FontWeight.bold,
                   color: Theme.of(context).colorScheme.onPrimaryContainer,

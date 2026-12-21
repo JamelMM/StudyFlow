@@ -10,7 +10,6 @@ import 'package:frontend/core/widgets/empty_state_message.dart';
 import 'package:frontend/features/quiz/application/controllers/answer_options_controller.dart';
 import 'package:flutter_markdown/flutter_markdown.dart';
 import 'package:frontend/core/widgets/markdown_tables.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:frontend/features/quiz/application/providers/answer_options_stream_provider.dart';
 import 'package:frontend/core/widgets/question_explanation_card.dart';
 import 'package:frontend/l10n/app_localizations.dart';
@@ -267,7 +266,8 @@ class _QuestionDetailScreenState extends ConsumerState<QuestionDetailScreen> {
       appBar: AppBar(
         title: Text(
           AppLocalizations.of(context).question,
-          style: GoogleFonts.inter(
+          style: TextStyle(
+            fontFamily: 'Inter',
             fontSize: 20,
             fontWeight: FontWeight.bold,
             color: colorScheme.onPrimaryContainer,
@@ -295,7 +295,8 @@ class _QuestionDetailScreenState extends ConsumerState<QuestionDetailScreen> {
                   styleSheet: MarkdownStyleSheet(
                     tableColumnWidth: readableTableColumnWidth,
                     tableScrollbarThumbVisibility: true,
-                    p: GoogleFonts.sourceSans3(
+                  p: TextStyle(
+                    fontFamily: 'Source Sans 3',
                       fontSize: 18,
                       fontWeight: FontWeight.w500,
                       height: 1.35,

@@ -9,7 +9,6 @@ import 'package:frontend/features/exam/presentation/screens/new_exam_section.dar
 import 'package:frontend/core/widgets/app_snack_bar.dart';
 import 'package:frontend/core/widgets/empty_state_message.dart';
 import 'package:frontend/core/widgets/responsive_layout.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:frontend/l10n/app_localizations.dart';
 
 class ExamSectionsScreen extends ConsumerStatefulWidget {
@@ -285,7 +284,8 @@ class _ExamSectionsScreenState extends ConsumerState<ExamSectionsScreen> {
             Center(
               child: Text(
                 AppLocalizations.of(context).examSectionsMessage,
-                style: GoogleFonts.inter(
+                style: TextStyle(
+                  fontFamily: 'Inter',
                   fontSize: 20,
                   fontWeight: FontWeight.bold,
                   color: Theme.of(context).colorScheme.onPrimaryContainer,
