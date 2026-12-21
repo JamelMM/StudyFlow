@@ -116,7 +116,9 @@ final darkTheme = _withSymbolFallback(
 const symbolFallbackFontFamily = 'DejaVu Sans';
 
 ThemeData _withSymbolFallback(ThemeData theme) {
-  const fallback = [symbolFallbackFontFamily];
+  // On Windows and Apple devices, Flutter's default family is a system font that
+  // the web engine lacks. Roboto must come first or DejaVu Sans styles all text.
+  const fallback = ['Roboto', symbolFallbackFontFamily];
   return theme.copyWith(
     textTheme: theme.textTheme.apply(fontFamilyFallback: fallback),
     primaryTextTheme: theme.primaryTextTheme.apply(
