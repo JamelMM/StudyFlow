@@ -31,6 +31,19 @@
       margin: 8px 0 0;
     }
 
+    #studyflow-startup nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px 16px;
+      margin-top: 16px;
+      font-size: 14px;
+    }
+
+    #studyflow-startup nav a {
+      color: inherit;
+    }
+
     @media (prefers-color-scheme: dark) {
       #studyflow-startup {
         background: #18191b;
@@ -66,8 +79,9 @@
     For more details:
     * https://docs.flutter.dev/platform-integration/web/initialization
   -->
-  <div id="studyflow-startup" role="status">
-    <p>Loading StudyFlow…</p>
+  <div id="studyflow-startup">
+    <p role="status">Loading StudyFlow…</p>
+    <!-- STUDYFLOW_LEGAL_LINKS -->
   </div>
   <script>
     window.addEventListener("flutter-first-frame", () => {

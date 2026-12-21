@@ -29,6 +29,15 @@ class PendingStudyReview extends Notifier<Set<String>> {
     await _save(next);
   }
 
+  Future<void> clear() async {
+    final preferences = ref.read(sharedPreferencesProvider);
+    await _writes;
+    if (!await preferences.remove(_key)) {
+      throw StateError('Could not clear pending study reviews');
+    }
+    state = const <String>{};
+  }
+
   Future<void> _save(Set<String> next) {
     final preferences = ref.read(sharedPreferencesProvider);
     state = Set.unmodifiable(next);
