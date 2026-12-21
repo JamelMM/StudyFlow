@@ -10,6 +10,8 @@ self.addEventListener("install", (event) => {
   event.waitUntil((async () => {
     const cache = await caches.open(cacheName);
     await cache.addAll([...assets].map((url) => new Request(url, { cache: "reload" })));
+    // Replace an older worker at once instead of waiting until every tab closes.
+    await self.skipWaiting();
   })());
 });
 
@@ -33,8 +35,21 @@ self.addEventListener("fetch", (event) => {
     ? entry : url.href;
   if (!assets.has(assetUrl)) return;
 
+  // Network first, so an online visit always gets the latest release. The
+  // cache only answers when the network fails, which keeps StudyFlow offline.
   event.respondWith((async () => {
     const cache = await caches.open(cacheName);
-    return (await cache.match(assetUrl)) || fetch(request);
+    try {
+      const response = await fetch(new Request(assetUrl, { cache: "no-cache" }));
+      if (response.ok) {
+        await cache.put(assetUrl, response.clone());
+        return response;
+      }
+      return (await cache.match(assetUrl)) || response;
+    } catch (error) {
+      const cached = await cache.match(assetUrl);
+      if (cached) return cached;
+      throw error;
+    }
   })());
 });
