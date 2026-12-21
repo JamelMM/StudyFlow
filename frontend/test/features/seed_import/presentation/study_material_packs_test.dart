@@ -41,7 +41,7 @@ void main() {
     expect(ap1Topics.where((topic) => topic.quiz != null), hasLength(59));
     expect(
       ap1Subtopics.expand((subtopic) => subtopic.flashcards),
-      hasLength(1509),
+      hasLength(1449),
     );
 
     final topics = {

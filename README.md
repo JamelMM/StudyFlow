@@ -79,7 +79,7 @@ Study Mode content.
 - JSON import from pasted text or a selected file
 - JSON content export from Settings, reusable with the importer
 - Bundled study packs to import from the import screen: AP1 library (670 notes, 59 quizzes,
-  1,509 flashcards, 12 simulations), 15 WiSo and 24 AP2 FIAE simulations
+  1,449 flashcards, 12 simulations), 15 WiSo and 24 AP2 FIAE simulations
 - New nested Subtopic seed format and legacy seed compatibility
 - Batched JSON import for Practice Exams and Flashcards with duplicate protection
 - Compensating rollback when a multi-level import fails
@@ -274,7 +274,7 @@ Study-Mode-Inhalten fuehren.
 - JSON-Import ueber Text oder Dateiauswahl
 - Wieder importierbarer JSON-Export ueber die Einstellungen
 - Mitgelieferte Lernpakete zum Import ueber den Importbildschirm: AP1-Bibliothek (670 Notizen,
-  59 Quizze, 1.509 Karteikarten, 12 Simulationen), 15 WiSo- und 24 AP2-FIAE-Simulationen
+  59 Quizze, 1.449 Karteikarten, 12 Simulationen), 15 WiSo- und 24 AP2-FIAE-Simulationen
 - Neues verschachteltes Subtopic-Format und Kompatibilitaet mit alten Seeds
 - Batch-Import fuer Practice Exams und Karteikarten mit Duplikatschutz
 - Kompensierender Rollback bei fehlgeschlagenen mehrstufigen Importen

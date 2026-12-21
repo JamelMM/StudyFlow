@@ -333,7 +333,7 @@ still need to be verified on a physical iPhone.
 
 StudyFlow starts with an empty library. The import screen offers the bundled
 packs: [AP1](assets/content/starter_seed.json) with 670 notes, 59 quizzes,
-1,509 flashcards, and 12 simulations, plus 15 [WiSo](assets/content/wiso_seed.json)
+1,449 flashcards, and 12 simulations, plus 15 [WiSo](assets/content/wiso_seed.json)
 and 24 [AP2](assets/content/ap2_seed.json) FIAE simulations. WiSo and AP2 reuse
 the AP1 topics, so import AP1 first. The packs are not cached for offline use;
 importing one needs a connection. The bundled
@@ -579,7 +579,7 @@ und die Einrichtung abschliessen. Der Test auf einem echten iPhone steht noch au
 
 StudyFlow startet mit einer leeren Bibliothek. Der Importbildschirm bietet die
 mitgelieferten Pakete an: [AP1](assets/content/starter_seed.json) mit 670 Notizen,
-59 Quizzen, 1.509 Karteikarten und 12 Simulationen sowie 15
+59 Quizzen, 1.449 Karteikarten und 12 Simulationen sowie 15
 [WiSo](assets/content/wiso_seed.json)- und 24 [AP2](assets/content/ap2_seed.json)-FIAE-Simulationen.
 WiSo und AP2 nutzen die AP1-Themen, daher zuerst AP1 importieren. Die Pakete
 werden nicht offline zwischengespeichert; der Import braucht eine Verbindung.
