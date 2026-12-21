@@ -1652,6 +1652,46 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get importStarterContent => 'Importar AP1';
+
+  @override
+  String get importStudyMaterial => 'Importar material de estudio';
+
+  @override
+  String get legalNotice => 'Aviso legal (Impressum)';
+
+  @override
+  String get privacyNotice => 'Política de privacidad';
+
+  @override
+  String get couldNotLoadLegalDocument => 'No se pudo cargar el documento.';
+
+  @override
+  String get deleteAllContent => 'Borrar todo el contenido';
+
+  @override
+  String get deleteAllContentConfirm =>
+      'Se borrarán todos los apuntes, cuestionarios, tarjetas, simulacros y el progreso de este dispositivo. Se conservarán el idioma, la apariencia y los archivos exportados. No se puede deshacer.';
+
+  @override
+  String get allContentDeleted =>
+      'Se borraron el contenido y el progreso de estudio.';
+
+  @override
+  String get couldNotDeleteAllContent =>
+      'No se completó el borrado. Puede que se haya borrado parte del contenido.';
+
+  @override
+  String get importAp2Exams => 'Importar AP2 FIAE';
+
+  @override
+  String get importWisoExams => 'Importar WiSo FIAE';
+
+  @override
+  String get importFiaeRequired =>
+      'Importa primero el paquete AP1, que contiene los temas necesarios.';
+
+  @override
   String seedConflictingQuizAnswer(String name) {
     return 'La respuesta «$name» ya existe con un valor de corrección distinto.';
   }

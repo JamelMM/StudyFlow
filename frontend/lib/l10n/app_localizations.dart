@@ -79,8 +79,7 @@ abstract class AppLocalizations {
   /// delegates.
   ///
   /// Returns a list of localizations delegates containing this delegate along with
-  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
-  /// and GlobalWidgetsLocalizations.delegate.
+  /// GlobalMaterialLocalizations.delegates.
   ///
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
@@ -88,9 +87,7 @@ abstract class AppLocalizations {
   static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
       <LocalizationsDelegate<dynamic>>[
         delegate,
-        GlobalMaterialLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
+        ...GlobalMaterialLocalizations.delegates,
       ];
 
   /// A list of this localizations delegate's supported locales.
@@ -1369,7 +1366,7 @@ abstract class AppLocalizations {
   /// No description provided for @importJsonSeed.
   ///
   /// In en, this message translates to:
-  /// **'Import JSON Seed'**
+  /// **'Import JSON seed'**
   String get importJsonSeed;
 
   /// No description provided for @importSeed.
@@ -2837,6 +2834,78 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Topic \"{name}\" already has a different quiz.'**
   String seedDifferentQuizAlreadyExists(String name);
+
+  /// No description provided for @importStarterContent.
+  ///
+  /// In en, this message translates to:
+  /// **'Import AP1'**
+  String get importStarterContent;
+
+  /// No description provided for @importStudyMaterial.
+  ///
+  /// In en, this message translates to:
+  /// **'Import study material'**
+  String get importStudyMaterial;
+
+  /// No description provided for @legalNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'Legal notice (Impressum)'**
+  String get legalNotice;
+
+  /// No description provided for @privacyNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy notice'**
+  String get privacyNotice;
+
+  /// No description provided for @couldNotLoadLegalDocument.
+  ///
+  /// In en, this message translates to:
+  /// **'The document could not be loaded.'**
+  String get couldNotLoadLegalDocument;
+
+  /// No description provided for @deleteAllContent.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete all study content'**
+  String get deleteAllContent;
+
+  /// No description provided for @deleteAllContentConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'All notes, quizzes, flashcards, practice exams and progress on this device will be deleted. Your language, appearance and exported files will be kept. This cannot be undone.'**
+  String get deleteAllContentConfirm;
+
+  /// No description provided for @allContentDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Study content and progress were deleted.'**
+  String get allContentDeleted;
+
+  /// No description provided for @couldNotDeleteAllContent.
+  ///
+  /// In en, this message translates to:
+  /// **'Deletion did not finish. Some content may already have been deleted.'**
+  String get couldNotDeleteAllContent;
+
+  /// No description provided for @importAp2Exams.
+  ///
+  /// In en, this message translates to:
+  /// **'Import AP2 FIAE'**
+  String get importAp2Exams;
+
+  /// No description provided for @importWisoExams.
+  ///
+  /// In en, this message translates to:
+  /// **'Import WiSo FIAE'**
+  String get importWisoExams;
+
+  /// No description provided for @importFiaeRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Import the AP1 pack first. It contains the required study topics.'**
+  String get importFiaeRequired;
 
   /// No description provided for @seedConflictingQuizAnswer.
   ///

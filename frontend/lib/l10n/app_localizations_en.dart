@@ -699,7 +699,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get history => 'History';
 
   @override
-  String get importJsonSeed => 'Import JSON Seed';
+  String get importJsonSeed => 'Import JSON seed';
 
   @override
   String get importSeed => 'Import seed';
@@ -1628,6 +1628,45 @@ class AppLocalizationsEn extends AppLocalizations {
   String seedDifferentQuizAlreadyExists(String name) {
     return 'Topic \"$name\" already has a different quiz.';
   }
+
+  @override
+  String get importStarterContent => 'Import AP1';
+
+  @override
+  String get importStudyMaterial => 'Import study material';
+
+  @override
+  String get legalNotice => 'Legal notice (Impressum)';
+
+  @override
+  String get privacyNotice => 'Privacy notice';
+
+  @override
+  String get couldNotLoadLegalDocument => 'The document could not be loaded.';
+
+  @override
+  String get deleteAllContent => 'Delete all study content';
+
+  @override
+  String get deleteAllContentConfirm =>
+      'All notes, quizzes, flashcards, practice exams and progress on this device will be deleted. Your language, appearance and exported files will be kept. This cannot be undone.';
+
+  @override
+  String get allContentDeleted => 'Study content and progress were deleted.';
+
+  @override
+  String get couldNotDeleteAllContent =>
+      'Deletion did not finish. Some content may already have been deleted.';
+
+  @override
+  String get importAp2Exams => 'Import AP2 FIAE';
+
+  @override
+  String get importWisoExams => 'Import WiSo FIAE';
+
+  @override
+  String get importFiaeRequired =>
+      'Import the AP1 pack first. It contains the required study topics.';
 
   @override
   String seedConflictingQuizAnswer(String name) {

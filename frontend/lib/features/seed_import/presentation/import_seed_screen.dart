@@ -9,6 +9,7 @@ import 'package:frontend/core/widgets/app_snack_bar.dart';
 import 'dart:convert';
 import 'package:file_selector/file_selector.dart';
 import 'package:frontend/l10n/app_localizations.dart';
+import 'package:flutter/services.dart';
 
 class ImportSeedScreen extends ConsumerStatefulWidget {
   const ImportSeedScreen({super.key});
@@ -48,7 +49,33 @@ class _ImportSeedScreenState extends ConsumerState<ImportSeedScreen> {
     await _importJsonText(jsonText);
   }
 
-  Future<void> _importJsonText(String jsonText) async {
+  Future<void> _importPack(String assetPath, {bool needsFiae = false}) async {
+    if (_isImporting) return;
+    setState(() => _isImporting = true);
+
+    try {
+      final jsonText = await rootBundle.loadString(assetPath);
+      if (!mounted) return;
+      await _importJsonText(jsonText, needsFiae: needsFiae, clearEditor: false);
+    } catch (error) {
+      if (!mounted) return;
+      setState(() => _isImporting = false);
+      final l10n = AppLocalizations.of(context);
+      ScaffoldMessenger.of(context)
+        ..clearSnackBars()
+        ..showSnackBar(
+          appErrorSnackBar(
+            l10n.couldNotImportSeedDetails(_errorMessage(error)),
+          ),
+        );
+    }
+  }
+
+  Future<void> _importJsonText(
+    String jsonText, {
+    bool needsFiae = false,
+    bool clearEditor = true,
+  }) async {
     setState(() {
       _isImporting = true;
       _progress = SeedImportProgress(
@@ -76,7 +103,7 @@ class _ImportSeedScreenState extends ConsumerState<ImportSeedScreen> {
         return;
       }
 
-      _jsonController.clear();
+      if (clearEditor) _jsonController.clear();
 
       ScaffoldMessenger.of(context).clearSnackBars();
       ScaffoldMessenger.of(context).showSnackBar(
@@ -89,9 +116,21 @@ class _ImportSeedScreenState extends ConsumerState<ImportSeedScreen> {
     } on SeedInputIssue catch (issue) {
       if (!mounted) return;
       final l10n = AppLocalizations.of(context);
+      final missingStudyTopic = switch (issue.problem) {
+        SeedInputProblem.unknownExamSubject ||
+        SeedInputProblem.unknownExamTopic ||
+        SeedInputProblem.unknownExamSubtopic => true,
+        _ => false,
+      };
       ScaffoldMessenger.of(context)
         ..clearSnackBars()
-        ..showSnackBar(appErrorSnackBar(seedInputIssueMessage(l10n, issue)));
+        ..showSnackBar(
+          appErrorSnackBar(
+            needsFiae && missingStudyTopic
+                ? l10n.importFiaeRequired
+                : seedInputIssueMessage(l10n, issue),
+          ),
+        );
     } on FormatException {
       if (!mounted) return;
       ScaffoldMessenger.of(context)
@@ -222,91 +261,128 @@ class _ImportSeedScreenState extends ConsumerState<ImportSeedScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     return Scaffold(
-      appBar: AppBar(title: Text(AppLocalizations.of(context).importJsonSeed)),
+      appBar: AppBar(title: Text(l10n.importStudyMaterial)),
       body: SafeArea(
         child: LayoutBuilder(
           builder: (context, constraints) {
             final isWide = ResponsiveBreakpoints.isTabletOrWider(
               constraints.maxWidth,
             );
-            final jsonField = TextField(
-              controller: _jsonController,
-              expands: true,
-              maxLines: null,
-              minLines: null,
-              textAlignVertical: TextAlignVertical.top,
-              decoration: InputDecoration(
-                border: OutlineInputBorder(),
-                labelText: AppLocalizations.of(context).jsonSeed,
-                alignLabelWithHint: true,
-              ),
-            );
-            final actions = Column(
-              mainAxisSize: MainAxisSize.min,
+            final packs = Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                if (_isImporting) ...[
-                  LinearProgressIndicator(
-                    value: _progress == null || _progress!.totalItems == 0
-                        ? null
-                        : _progress!.fraction,
-                  ),
-                  const SizedBox(height: 8),
-                  Text(
-                    _progress == null
-                        ? AppLocalizations.of(context).preparingImport
-                        : _progressMessage(context, _progress!),
-                    textAlign: TextAlign.center,
-                  ),
-                  const SizedBox(height: 16),
-                ],
-                FilledButton(
-                  onPressed: _isImporting ? null : _importSeed,
-                  child: _isImporting
-                      ? const SizedBox(
-                          width: 18,
-                          height: 18,
-                          child: CircularProgressIndicator(strokeWidth: 2),
-                        )
-                      : Text(AppLocalizations.of(context).importSeed),
+                FilledButton.icon(
+                  onPressed: _isImporting
+                      ? null
+                      : () => _importPack('assets/content/starter_seed.json'),
+                  icon: const Icon(Icons.library_books_outlined),
+                  label: Text(l10n.importStarterContent),
                 ),
-                const SizedBox(height: 16),
-                OutlinedButton.icon(
-                  onPressed: _isImporting ? null : _importSeedFromFile,
-                  icon: const Icon(Icons.file_open),
-                  label: Text(AppLocalizations.of(context).importJsonFile),
+                const SizedBox(height: 8),
+                FilledButton.icon(
+                  onPressed: _isImporting
+                      ? null
+                      : () => _importPack(
+                          'assets/content/wiso_seed.json',
+                          needsFiae: true,
+                        ),
+                  icon: const Icon(Icons.assignment_outlined),
+                  label: Text(l10n.importWisoExams),
+                ),
+                const SizedBox(height: 8),
+                FilledButton.icon(
+                  onPressed: _isImporting
+                      ? null
+                      : () => _importPack(
+                          'assets/content/ap2_seed.json',
+                          needsFiae: true,
+                        ),
+                  icon: const Icon(Icons.assignment_outlined),
+                  label: Text(l10n.importAp2Exams),
+                ),
+              ],
+            );
+            final manualImport = Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                SizedBox(
+                  height: isWide ? 380 : 230,
+                  child: TextField(
+                    controller: _jsonController,
+                    enabled: !_isImporting,
+                    expands: true,
+                    maxLines: null,
+                    minLines: null,
+                    textAlignVertical: TextAlignVertical.top,
+                    decoration: InputDecoration(
+                      border: const OutlineInputBorder(),
+                      labelText: l10n.jsonSeed,
+                      alignLabelWithHint: true,
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 12),
+                Wrap(
+                  spacing: 8,
+                  runSpacing: 8,
+                  children: [
+                    FilledButton(
+                      onPressed: _isImporting ? null : _importSeed,
+                      child: Text(l10n.importJsonSeed),
+                    ),
+                    OutlinedButton.icon(
+                      onPressed: _isImporting ? null : _importSeedFromFile,
+                      icon: const Icon(Icons.file_open),
+                      label: Text(l10n.importJsonFile),
+                    ),
+                  ],
                 ),
               ],
             );
 
-            return ResponsiveContent(
-              maxWidth: 1100,
-              padding: EdgeInsets.all(
-                ResponsiveBreakpoints.horizontalPadding(constraints.maxWidth),
+            return SingleChildScrollView(
+              child: ResponsiveContent(
+                maxWidth: 1100,
+                padding: EdgeInsets.all(
+                  ResponsiveBreakpoints.horizontalPadding(constraints.maxWidth),
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    if (_isImporting) ...[
+                      LinearProgressIndicator(
+                        value: _progress == null || _progress!.totalItems == 0
+                            ? null
+                            : _progress!.fraction,
+                      ),
+                      const SizedBox(height: 8),
+                      Text(
+                        _progress == null
+                            ? l10n.preparingImport
+                            : _progressMessage(context, _progress!),
+                        textAlign: TextAlign.center,
+                      ),
+                      const SizedBox(height: 16),
+                    ],
+                    if (isWide)
+                      Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Expanded(child: manualImport),
+                          const SizedBox(width: 24),
+                          SizedBox(width: 300, child: packs),
+                        ],
+                      )
+                    else ...[
+                      packs,
+                      const SizedBox(height: 24),
+                      manualImport,
+                    ],
+                  ],
+                ),
               ),
-              child: isWide
-                  ? Row(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        Expanded(child: jsonField),
-                        const SizedBox(width: 24),
-                        SizedBox(width: 280, child: Center(child: actions)),
-                      ],
-                    )
-                  : Column(
-                      children: [
-                        SizedBox(
-                          height: (constraints.maxHeight * 0.68).clamp(
-                            280.0,
-                            620.0,
-                          ),
-                          child: jsonField,
-                        ),
-                        const SizedBox(height: 24),
-                        actions,
-                      ],
-                    ),
             );
           },
         ),

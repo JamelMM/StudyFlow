@@ -3,8 +3,6 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:frontend/features/app_shell/presentation/screens/mode_selection_screen.dart';
-import 'package:frontend/features/seed_import/application/seed_import_progress.dart';
-import 'package:frontend/features/seed_import/application/starter_content_provider.dart';
 import 'package:frontend/l10n/app_localizations.dart';
 
 class StartScreen extends ConsumerStatefulWidget {
@@ -23,14 +21,9 @@ class _StartScreenState extends ConsumerState<StartScreen> {
   }
 
   Future<void> _openHome() async {
-    final splashDelay = Future<void>.delayed(const Duration(seconds: 3));
-    try {
-      await ref.read(starterContentProvider.future);
-    } catch (error) {
-      debugPrint('Could not load StudyFlow starter content: $error');
-    }
-    await splashDelay;
+    await Future<void>.delayed(const Duration(seconds: 3));
     if (!mounted) return;
+
     Navigator.pushReplacement(
       context,
       MaterialPageRoute(builder: (context) => const ModeSelectionScreen()),
@@ -105,39 +98,6 @@ class _StartScreenState extends ConsumerState<StartScreen> {
                         fontFamily: 'Inter',
                         color: isDarkMode ? logoColor : colorScheme.onSurface,
                       ),
-                    ),
-                    ValueListenableBuilder<SeedImportProgress?>(
-                      valueListenable: ref.watch(
-                        starterContentProgressProvider,
-                      ),
-                      builder: (context, progress, child) {
-                        if (progress == null) return const SizedBox.shrink();
-                        final isPreparing = progress.totalItems == 0;
-                        return Padding(
-                          padding: const EdgeInsets.only(top: 24),
-                          child: ConstrainedBox(
-                            constraints: const BoxConstraints(maxWidth: 280),
-                            child: Column(
-                              children: [
-                                LinearProgressIndicator(
-                                  value: isPreparing ? null : progress.fraction,
-                                ),
-                                const SizedBox(height: 8),
-                                Text(
-                                  isPreparing
-                                      ? l10n.preparingImport
-                                      : l10n.importProgress(
-                                          l10n.importSeed,
-                                          progress.processedItems,
-                                          progress.totalItems,
-                                        ),
-                                  textAlign: TextAlign.center,
-                                ),
-                              ],
-                            ),
-                          ),
-                        );
-                      },
                     ),
                   ],
                 ),

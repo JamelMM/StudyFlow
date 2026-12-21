@@ -730,7 +730,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get history => 'Verlauf';
 
   @override
-  String get importJsonSeed => 'JSON-Lerninhalte importieren';
+  String get importJsonSeed => 'Lerninhalte importieren';
 
   @override
   String get importSeed => 'Inhalte importieren';
@@ -1661,6 +1661,47 @@ class AppLocalizationsDe extends AppLocalizations {
   String seedDifferentQuizAlreadyExists(String name) {
     return 'Das Thema „$name“ hat bereits ein anderes Quiz.';
   }
+
+  @override
+  String get importStarterContent => 'AP1 importieren';
+
+  @override
+  String get importStudyMaterial => 'Lernmaterial importieren';
+
+  @override
+  String get legalNotice => 'Impressum';
+
+  @override
+  String get privacyNotice => 'Datenschutzerklärung';
+
+  @override
+  String get couldNotLoadLegalDocument =>
+      'Das Dokument konnte nicht geladen werden.';
+
+  @override
+  String get deleteAllContent => 'Alle Lerninhalte löschen';
+
+  @override
+  String get deleteAllContentConfirm =>
+      'Alle Lerninhalte und Lernfortschritte werden auf diesem Gerät gelöscht. Sprache, Darstellung und exportierte Dateien bleiben erhalten. Dies kann nicht rückgängig gemacht werden.';
+
+  @override
+  String get allContentDeleted =>
+      'Lerninhalte und Lernfortschritte wurden gelöscht.';
+
+  @override
+  String get couldNotDeleteAllContent =>
+      'Der Löschvorgang wurde nicht abgeschlossen. Ein Teil der Daten wurde möglicherweise bereits gelöscht.';
+
+  @override
+  String get importAp2Exams => 'AP2 FIAE importieren';
+
+  @override
+  String get importWisoExams => 'WiSo FIAE importieren';
+
+  @override
+  String get importFiaeRequired =>
+      'Importiere zuerst das AP1-Paket. Es enthält die benötigten Lernthemen.';
 
   @override
   String seedConflictingQuizAnswer(String name) {

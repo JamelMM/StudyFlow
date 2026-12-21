@@ -211,7 +211,7 @@
   "good": "Gut",
   "hard": "Schwer",
   "history": "Verlauf",
-  "importJsonSeed": "JSON-Lerninhalte importieren",
+  "importJsonSeed": "Lerninhalte importieren",
   "importSeed": "Inhalte importieren",
   "inThisSession": "In dieser Sitzung",
   "invalidInput": "Ungültige Eingabe",
@@ -460,5 +460,18 @@
   "seedConflictingExamAnswer": "Die Antwort „{name}“ der Probeprüfung ist bereits anders als richtig oder falsch markiert.",
   "seedUnknownExamSubject": "Eine Frage der Probeprüfung verweist auf das unbekannte Fach „{name}“.",
   "seedUnknownExamTopic": "Eine Frage der Probeprüfung verweist auf das unbekannte Thema „{name}“.",
-  "seedUnknownExamSubtopic": "Eine Frage der Probeprüfung verweist auf das unbekannte Unterthema „{name}“."
+  "seedUnknownExamSubtopic": "Eine Frage der Probeprüfung verweist auf das unbekannte Unterthema „{name}“.",
+  "importStarterContent": "AP1 importieren",
+  "importStudyMaterial": "Lernmaterial importieren",
+  "legalNotice": "Impressum",
+  "privacyNotice": "Datenschutzerklärung",
+  "couldNotLoadLegalDocument": "Das Dokument konnte nicht geladen werden.",
+  "deleteAllContent": "Alle Lerninhalte löschen",
+  "deleteAllContentConfirm": "Alle Lerninhalte und Lernfortschritte werden auf diesem Gerät gelöscht. Sprache, Darstellung und exportierte Dateien bleiben erhalten. Dies kann nicht rückgängig gemacht werden.",
+  "allContentDeleted": "Lerninhalte und Lernfortschritte wurden gelöscht.",
+  "couldNotDeleteAllContent": "Der Löschvorgang wurde nicht abgeschlossen. Ein Teil der Daten wurde möglicherweise bereits gelöscht.",
+  "importAp2Exams": "AP2 FIAE importieren",
+  "importWisoExams": "WiSo FIAE importieren",
+  "importFiaeRequired": "Importiere zuerst das AP1-Paket. Es enthält die benötigten Lernthemen."
+
 }

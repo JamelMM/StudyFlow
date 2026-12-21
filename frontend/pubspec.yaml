@@ -82,6 +82,8 @@ flutter:
   generate: true
   assets:
     - assets/content/starter_seed.json
+    - assets/content/ap2_seed.json
+    - assets/content/wiso_seed.json
     - assets/fonts/LICENSE.txt
     - assets/fonts/LICENSE.md
     - assets/fonts/LICENSE-DejaVu.txt

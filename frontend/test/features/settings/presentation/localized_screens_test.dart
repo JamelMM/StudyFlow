@@ -74,10 +74,10 @@ void main() {
         ),
       ),
     );
-    expect(find.text('JSON-Lerninhalte importieren'), findsOneWidget);
+    expect(find.text('Lernmaterial importieren'), findsOneWidget);
     expect(find.text('JSON-Datei importieren'), findsOneWidget);
 
-    await tester.tap(find.text('Inhalte importieren'));
+    await tester.tap(find.text('Lerninhalte importieren'));
     await tester.pumpAndSettle();
     expect(find.text('Füge vor dem Import JSON-Inhalte ein.'), findsOneWidget);
   });

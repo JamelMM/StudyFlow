@@ -330,9 +330,62 @@ class _ModeSelectionScreenState extends ConsumerState<ModeSelectionScreen> {
                       dailyNotesAsync.when(
                         data: (notes) {
                           if (notes.isEmpty) {
-                            return Padding(
-                              padding: const EdgeInsets.all(16),
-                              child: Text(l10n.noStudyNotesYet),
+                            final colors = Theme.of(context).colorScheme;
+                            final isDark = colors.brightness == Brightness.dark;
+                            final importForeground = isDark
+                                ? colors.onPrimary
+                                : colors.onSecondaryContainer;
+                            return Column(
+                              crossAxisAlignment: CrossAxisAlignment.stretch,
+                              children: [
+                                Card(
+                                  margin: EdgeInsets.zero,
+                                  elevation: 3,
+                                  shadowColor: Colors.black26,
+                                  shape: RoundedRectangleBorder(
+                                    borderRadius: BorderRadius.circular(8),
+                                  ),
+                                  child: ListTile(
+                                    leading: const Icon(
+                                      Icons.description_outlined,
+                                    ),
+                                    title: Text(l10n.noStudyNotesYet),
+                                  ),
+                                ),
+                                const SizedBox(height: 16),
+                                Card(
+                                  margin: EdgeInsets.zero,
+                                  elevation: 0,
+                                  clipBehavior: Clip.antiAlias,
+                                  color: isDark
+                                      ? colors.primary
+                                      : colors.secondaryContainer,
+                                  shape: RoundedRectangleBorder(
+                                    borderRadius: BorderRadius.circular(8),
+                                    side: isDark
+                                        ? BorderSide.none
+                                        : const BorderSide(color: Colors.black),
+                                  ),
+                                  child: ListTile(
+                                    onTap: () => _open(
+                                      context,
+                                      const ImportSeedScreen(),
+                                    ),
+                                    leading: const Icon(
+                                      Icons.library_books_outlined,
+                                    ),
+                                    title: Text(l10n.importStudyMaterial),
+                                    trailing: const Icon(Icons.arrow_forward),
+                                    textColor: importForeground,
+                                    iconColor: importForeground,
+                                    titleTextStyle: TextStyle(
+                                      color: importForeground,
+                                      fontSize: 16,
+                                      fontWeight: FontWeight.w600,
+                                    ),
+                                  ),
+                                ),
+                              ],
                             );
                           }
 

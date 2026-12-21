@@ -460,5 +460,17 @@
   "seedConflictingExamAnswer": "La respuesta del simulacro «{name}» ya existe con un valor de corrección distinto.",
   "seedUnknownExamSubject": "Una pregunta de simulacro hace referencia a la asignatura desconocida «{name}».",
   "seedUnknownExamTopic": "Una pregunta de simulacro hace referencia al tema desconocido «{name}».",
-  "seedUnknownExamSubtopic": "Una pregunta de simulacro hace referencia al subtema desconocido «{name}»."
+  "seedUnknownExamSubtopic": "Una pregunta de simulacro hace referencia al subtema desconocido «{name}».",
+  "importStarterContent": "Importar AP1",
+  "importStudyMaterial": "Importar material de estudio",
+  "legalNotice": "Aviso legal (Impressum)",
+  "privacyNotice": "Política de privacidad",
+  "couldNotLoadLegalDocument": "No se pudo cargar el documento.",
+  "deleteAllContent": "Borrar todo el contenido",
+  "deleteAllContentConfirm": "Se borrarán todos los apuntes, cuestionarios, tarjetas, simulacros y el progreso de este dispositivo. Se conservarán el idioma, la apariencia y los archivos exportados. No se puede deshacer.",
+  "allContentDeleted": "Se borraron el contenido y el progreso de estudio.",
+  "couldNotDeleteAllContent": "No se completó el borrado. Puede que se haya borrado parte del contenido.",
+  "importAp2Exams": "Importar AP2 FIAE",
+  "importWisoExams": "Importar WiSo FIAE",
+  "importFiaeRequired": "Importa primero el paquete AP1, que contiene los temas necesarios."
 }

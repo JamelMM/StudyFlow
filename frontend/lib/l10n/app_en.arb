@@ -260,7 +260,7 @@
   "good": "Good",
   "hard": "Hard",
   "history": "History",
-  "importJsonSeed": "Import JSON Seed",
+  "importJsonSeed": "Import JSON seed",
   "importSeed": "Import seed",
   "inThisSession": "In this session",
   "invalidInput": "Invalid input",
@@ -992,6 +992,18 @@
   "seedAnswersNotList": "answerOptions must be a list.",
   "seedAnswerNotObject": "Each answer option must be an object.",
   "seedDifferentQuizAlreadyExists": "Topic \"{name}\" already has a different quiz.",
+  "importStarterContent": "Import AP1",
+  "importStudyMaterial": "Import study material",
+  "legalNotice": "Legal notice (Impressum)",
+  "privacyNotice": "Privacy notice",
+  "couldNotLoadLegalDocument": "The document could not be loaded.",
+  "deleteAllContent": "Delete all study content",
+  "deleteAllContentConfirm": "All notes, quizzes, flashcards, practice exams and progress on this device will be deleted. Your language, appearance and exported files will be kept. This cannot be undone.",
+  "allContentDeleted": "Study content and progress were deleted.",
+  "couldNotDeleteAllContent": "Deletion did not finish. Some content may already have been deleted.",
+  "importAp2Exams": "Import AP2 FIAE",
+  "importWisoExams": "Import WiSo FIAE",
+  "importFiaeRequired": "Import the AP1 pack first. It contains the required study topics.",
   "@seedDifferentQuizAlreadyExists": {
     "placeholders": {
       "name": {
