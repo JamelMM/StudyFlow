@@ -62,7 +62,7 @@ Core backend during V1 development.
 - Repository contracts separating UI and persistence
 - JSON import from pasted text or a selected `.json` file
 - Reimportable JSON content export from **Settings > Export content**
-- One-tap import of the bundled AP1, WiSo, and AP2 FIAE packs
+- One-tap import of FIAE material (including AP1) and the separate WiSo and AP2 packs
 - **Settings > Delete all study content** removes the library and learning progress
 - Swipe dashboard with direct Study, Quiz, Card, and Exam access
 - Stable daily Study Note, Quiz, and Flashcard suggestions
@@ -322,6 +322,8 @@ build/app/outputs/flutter-apk/app-release.apk
 ```
 
 The current application version is `1.0.0+1`.
+The APK is built in release mode but uses the debug signing key. It is for testing,
+not for Google Play distribution.
 
 ### PWA Build and Deployment
 
@@ -330,12 +332,16 @@ To install on iPhone, use Safari's **Share > Add to Home Screen** and enable
 **Open as Web App** when offered. Launch online first and let setup finish
 before testing offline. Installation, the first import, and offline behavior
 still need to be verified on a physical iPhone.
+The [legal notice](https://jamelmm.github.io/StudyFlow/impressum.html) and
+[privacy notice](https://jamelmm.github.io/StudyFlow/datenschutz.html) are also available in Settings.
 
 StudyFlow starts with an empty library. The import screen offers the bundled
-packs: [AP1](assets/content/starter_seed.json) with 670 notes, 59 quizzes,
-1,449 flashcards, and 12 simulations, plus 15 [WiSo](assets/content/wiso_seed.json)
-and 24 [AP2](assets/content/ap2_seed.json) FIAE simulations. WiSo and AP2 reuse
-the AP1 topics, so import AP1 first. The packs are not cached for offline use;
+packs: [FIAE material (including AP1)](assets/content/starter_seed.json) with
+670 notes, 59 quizzes, 1,449 flashcards and 12 AP1 simulations, plus 15
+[WiSo](assets/content/wiso_seed.json) simulations and 12
+[AP2](assets/content/ap2_seed.json) simulations with two parts each (24 exam blocks).
+WiSo and AP2 reuse topics from the FIAE material, so import that pack first.
+The packs are not cached for offline use;
 importing one needs a connection. The bundled
 content is downloadable from the public site; edits, settings, and learning
 progress stay in the local browser or native app and are not synced.
@@ -364,7 +370,6 @@ original commit.
 
 - [x] Deploy the PWA to GitHub Pages through a manual GitHub Actions workflow
 - [ ] Verify first launch and offline use on iPhone Safari
-- [ ] Add the privacy notice and legal notice to the web app
 
 #### Main Navigation And Daily Use
 
@@ -458,7 +463,7 @@ original commit.
 - Repository-Vertraege zwischen UI und Persistenz
 - JSON-Import ueber Text oder Dateiauswahl
 - Wieder importierbarer JSON-Export ueber die Einstellungen
-- Import der mitgelieferten Pakete AP1, WiSo und AP2 FIAE per Knopfdruck
+- Import von FIAE-Lernmaterial (inkl. AP1) und den separaten WiSo- und AP2-Paketen per Knopfdruck
 - **Einstellungen > Alle Lerninhalte löschen** entfernt Bibliothek und Lernfortschritt
 - Wischbares Dashboard mit direktem Zugriff auf alle vier Modi
 - Stabile taegliche Vorschlaege fuer Notes, Quizzes und Karteikarten
@@ -565,6 +570,9 @@ Android-Release-APK erstellen:
 flutter build apk --release
 ```
 
+Die APK wird im Release-Modus gebaut, aber mit dem Debug-Schluessel signiert.
+Sie ist fuer Tests gedacht, nicht fuer die Verteilung ueber Google Play.
+
 Die Tests decken Import, Practice Exams, Versuche, Schwachstellenanalyse,
 Karteikartenplanung, taegliche Inhaltsauswahl, Batch-Schreiben und Rollback ab.
 Die App-Version ist `1.0.0+1`.
@@ -578,10 +586,11 @@ wenn die Option angezeigt wird. Vor einem Offline-Test die App online starten
 und die Einrichtung abschliessen. Der Test auf einem echten iPhone steht noch aus.
 
 StudyFlow startet mit einer leeren Bibliothek. Der Importbildschirm bietet die
-mitgelieferten Pakete an: [AP1](assets/content/starter_seed.json) mit 670 Notizen,
-59 Quizzen, 1.449 Karteikarten und 12 Simulationen sowie 15
-[WiSo](assets/content/wiso_seed.json)- und 24 [AP2](assets/content/ap2_seed.json)-FIAE-Simulationen.
-WiSo und AP2 nutzen die AP1-Themen, daher zuerst AP1 importieren. Die Pakete
+mitgelieferten Pakete an: [FIAE-Lernmaterial (inkl. AP1)](assets/content/starter_seed.json)
+mit 670 Notizen, 59 Quizzen, 1.449 Karteikarten und 12 AP1-Simulationen sowie 15
+[WiSo](assets/content/wiso_seed.json)-Simulationen und 12
+[AP2](assets/content/ap2_seed.json)-Simulationen mit je zwei Teilen (24 Pruefungsbloecke).
+WiSo und AP2 verwenden Themen aus dem FIAE-Lernmaterial; daher dieses Paket zuerst importieren. Die Pakete
 werden nicht offline zwischengespeichert; der Import braucht eine Verbindung.
 Das mitgelieferte JSON ist oeffentlich abrufbar. Eigene Aenderungen, Einstellungen
 und Lernfortschritte bleiben lokal. Der Inhaltsexport enthaelt keine
@@ -597,7 +606,9 @@ urspruenglichen Commit.
 
 - [x] PWA ueber den manuellen GitHub-Actions-Workflow auf GitHub Pages bereitstellen
 - [ ] Erststart und Offline-Nutzung in Safari auf einem iPhone pruefen
-- [ ] Datenschutzerklaerung und Impressum fuer die Web-App ergaenzen
+- [x] [Impressum](https://jamelmm.github.io/StudyFlow/impressum.html) und
+  [Datenschutzerklaerung](https://jamelmm.github.io/StudyFlow/datenschutz.html)
+  sind auf der Webseite und in den Einstellungen verfuegbar
 
 #### Hauptnavigation und taegliche Nutzung
 

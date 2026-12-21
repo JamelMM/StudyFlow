@@ -78,8 +78,9 @@ Study Mode content.
 - Stable daily Study Note, Quiz, and Flashcard suggestions with Subject filters
 - JSON import from pasted text or a selected file
 - JSON content export from Settings, reusable with the importer
-- Bundled study packs to import from the import screen: AP1 library (670 notes, 59 quizzes,
-  1,449 flashcards, 12 simulations), 15 WiSo and 24 AP2 FIAE simulations
+- Bundled FIAE material: 670 notes, 59 quizzes, 1,449 flashcards and 12 AP1
+  simulations. Separate packs include 15 WiSo simulations and 12 AP2 simulations
+  with two parts each (24 exam blocks).
 - New nested Subtopic seed format and legacy seed compatibility
 - Batched JSON import for Practice Exams and Flashcards with duplicate protection
 - Compensating rollback when a multi-level import fails
@@ -186,10 +187,12 @@ selection, batching, rollback, and Subtopic selection.
 
 The [web app](https://jamelmm.github.io/StudyFlow/) works in the browser and can
 also be added to the home screen. Open it online first to prepare offline use.
-The library starts empty: import the AP1, WiSo, or AP2 packs from the import
+The library starts empty: import FIAE material (including AP1), WiSo, or AP2 from the import
 screen (needs a connection). Browser data are local and do not sync with the APK.
 See [PWA build and deployment](frontend/README.md#pwa-build-and-deployment) for the
 local build and the manual GitHub Pages workflow.
+The [legal notice](https://jamelmm.github.io/StudyFlow/impressum.html) and
+[privacy notice](https://jamelmm.github.io/StudyFlow/datenschutz.html) are also available in Settings.
 
 ```powershell
 cd frontend
@@ -209,11 +212,13 @@ Output:
 frontend/build/app/outputs/flutter-apk/app-release.apk
 ```
 
+The APK is built in release mode but uses the debug signing key. It is for testing,
+not for Google Play distribution.
+
 ### Remaining V1 Work
 
 - Verify installation, the first import, and offline use in Safari on a physical iPhone
 - Verify the first import and preserve existing data when updating the Android APK
-- Prepare the privacy notice and legal notice for the public web app
 
 ---
 
@@ -273,8 +278,9 @@ Study-Mode-Inhalten fuehren.
 - Stabile taegliche Vorschlaege mit Subject-Filtern
 - JSON-Import ueber Text oder Dateiauswahl
 - Wieder importierbarer JSON-Export ueber die Einstellungen
-- Mitgelieferte Lernpakete zum Import ueber den Importbildschirm: AP1-Bibliothek (670 Notizen,
-  59 Quizze, 1.449 Karteikarten, 12 Simulationen), 15 WiSo- und 24 AP2-FIAE-Simulationen
+- Mitgeliefertes FIAE-Lernmaterial: 670 Notizen, 59 Quizze, 1.449 Karteikarten
+  und 12 AP1-Simulationen. Separate Pakete enthalten 15 WiSo-Simulationen und
+  12 AP2-Simulationen mit je zwei Teilen (24 Pruefungsbloecke).
 - Neues verschachteltes Subtopic-Format und Kompatibilitaet mit alten Seeds
 - Batch-Import fuer Practice Exams und Karteikarten mit Duplikatschutz
 - Kompensierender Rollback bei fehlgeschlagenen mehrstufigen Importen
@@ -358,9 +364,12 @@ V1-Modelle, der Practice-Exam-Verlauf und die JSON-Vertraege stabil sind.
 
 Die [Web-App](https://jamelmm.github.io/StudyFlow/) laeuft im Browser und kann
 zum Startbildschirm hinzugefuegt werden. Fuer die Offline-Nutzung zuerst online
-oeffnen. Die Bibliothek startet leer; die Pakete AP1, WiSo und AP2 werden ueber den
+oeffnen. Die Bibliothek startet leer; FIAE-Lernmaterial (inkl. AP1), WiSo und AP2 werden ueber den
 Importbildschirm geladen (Internetverbindung noetig).
 Browser-Daten bleiben lokal und werden nicht mit der APK synchronisiert.
+[Impressum](https://jamelmm.github.io/StudyFlow/impressum.html) und
+[Datenschutzerklaerung](https://jamelmm.github.io/StudyFlow/datenschutz.html)
+sind auch in den Einstellungen verfuegbar.
 Der [PWA-Build und die Veroeffentlichung](frontend/README.md#pwa-build-und-veroeffentlichung)
 sind im Frontend-README dokumentiert.
 
@@ -378,8 +387,10 @@ Release-APK erstellen:
 flutter build apk --release
 ```
 
+Die APK wird im Release-Modus gebaut, aber mit dem Debug-Schluessel signiert.
+Sie ist fuer Tests gedacht, nicht fuer die Verteilung ueber Google Play.
+
 ### Noch offen fuer V1
 
 - Installation, Erstimport und Offline-Nutzung in Safari auf einem iPhone pruefen
 - Erstimport und Datenerhalt beim Update der Android-APK pruefen
-- Datenschutzerklaerung und Impressum fuer die oeffentliche Web-App vorbereiten
