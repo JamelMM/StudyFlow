@@ -3553,23 +3553,23 @@
               }
             },
             {
-              "markdownText": "**Kritische Pfade.** Im selben Netz dauern `A-B-D-F` und `A-C-E-F` je 13 Arbeitstage. Vorgang E verzögert sich um zwei Tage. Was folgt?",
-              "explanationMarkdown": "Beide Pfade sind kritisch (Puffer 0). Jede Verzögerung auf **einem** kritischen Pfad verschiebt das Ende um denselben Wert: 13 + 2 = 15 Tage. Der zweite Pfad fängt nichts auf.",
+              "markdownText": "**Einen Tag früher fertig.** Im selben Netz dauern `A-B-D-F` und `A-C-E-F` je 13 Arbeitstage. Der Kunde möchte das System einen Tag früher. Welche Maßnahme reicht dafür allein aus?",
+              "explanationMarkdown": "Beide Pfade sind kritisch. Das Projekt wird nur kürzer, wenn **beide** Pfade kürzer werden. A liegt auf beiden: `2 + 5 + 4 + 1 = 12` und `2 + 2 + 7 + 1 = 12`. B und D verkürzen nur den ersten Pfad, E nur den zweiten. Der andere Pfad dauert dann weiter 13 Tage.",
               "answerOptions": [
                 {
-                  "markdownText": "Nur Vorgang D beginnt zwei Tage später",
+                  "markdownText": "Vorgang D um einen Tag verkürzen",
                   "isCorrect": false
                 },
                 {
-                  "markdownText": "Das Projektende verschiebt sich um einen Tag",
+                  "markdownText": "Vorgang E um zwei Tage verkürzen",
                   "isCorrect": false
                 },
                 {
-                  "markdownText": "Das Projektende verschiebt sich um zwei Tage",
+                  "markdownText": "Vorgang A um einen Tag verkürzen",
                   "isCorrect": true
                 },
                 {
-                  "markdownText": "Nichts, weil der andere Pfad nur 13 Tage dauert",
+                  "markdownText": "Vorgang B um zwei Tage verkürzen",
                   "isCorrect": false
                 }
               ],

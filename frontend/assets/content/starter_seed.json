@@ -49528,23 +49528,23 @@
               }
             },
             {
-              "markdownText": "Die Tablets der Lehrkräfte sollen E-Mails **verschlüsselt** abrufen, wobei Ordner und Lesestatus auf allen Geräten gleich bleiben. Gesendet wird über den vorgesehenen Einlieferungsport mit Anmeldung. Welche Kombination ist richtig?",
-              "explanationMarkdown": "**IMAP** belässt die Nachrichten auf dem Server und synchronisiert Ordner und Lesestatus zwischen allen Geräten; über TLS läuft es auf **Port 993**. Clients liefern Mails über **SMTP-Submission** auf **Port 587** mit Anmeldung ein (verschlüsselt per STARTTLS).\n\nPort 143 und 25 erfüllen die Verschlüsselungsvorgabe hier nicht. POP3 lädt Nachrichten auf ein Gerät und synchronisiert keine Ordner. POP3 dient nur dem Abruf, nicht dem Versand.",
+              "markdownText": "Auf einem neuen Lehrkräfte-Tablet meldet das Mailprogramm beim Abruf über TLS: „Das Zertifikat wurde für `mail.mossleymusic.example` ausgestellt, verbunden wird mit `post.mossleymusic.example`.“ Beide Namen führen laut IT zum **eigenen** Mailserver. Was ist die richtige Lösung?",
+              "explanationMarkdown": "Bei TLS prüft das Programm, ob der **Servername im Zertifikat** zum eingetragenen Namen passt. Stimmt der Name, ist die Verbindung verschlüsselt und der Server geprüft. Alternativ lässt man ein Zertifikat ausstellen, das beide Namen enthält.\n\n- Wer Warnungen dauerhaft bestätigt, bemerkt auch einen fremden Server nicht mehr.\n- Ohne TLS gehen Passwort und Mails im Klartext durchs Netz.\n- Das Passwort hat mit dem Zertifikat nichts zu tun.",
               "answerOptions": [
                 {
-                  "markdownText": "IMAP ohne Verschlüsselung auf Port 143, Versand per SMTP auf Port 25",
+                  "markdownText": "Die Warnung auf allen Tablets dauerhaft bestätigen, damit der Abruf sofort klappt",
                   "isCorrect": false
                 },
                 {
-                  "markdownText": "POP3 über TLS auf Port 995, Versand per SMTP-Submission auf Port 587",
+                  "markdownText": "TLS im Mailprogramm abschalten, weil es zu diesem Server nicht passt",
                   "isCorrect": false
                 },
                 {
-                  "markdownText": "IMAP über TLS auf Port 993, Versand per POP3 auf Port 110",
+                  "markdownText": "Das Passwort des Postfachs ändern und die Anmeldung wiederholen",
                   "isCorrect": false
                 },
                 {
-                  "markdownText": "IMAP über TLS auf Port 993, Versand per SMTP-Submission auf Port 587",
+                  "markdownText": "Als Servernamen `mail.mossleymusic.example` eintragen und erneut verbinden",
                   "isCorrect": true
                 }
               ],

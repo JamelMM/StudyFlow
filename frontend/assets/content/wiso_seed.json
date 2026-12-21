@@ -323,79 +323,79 @@
               ]
             },
             {
-              "markdownText": "**Probezeit.** Welche Vereinbarung über die Probezeit ist in einem Berufsausbildungsvertrag zulässig?",
-              "explanationMarkdown": "Die Probezeit dauert in der Ausbildung mindestens **einen** und höchstens **vier Monate** (§ 20 BBiG). Drei Monate liegen dazwischen. Zwei Wochen sind zu kurz, ganz weglassen darf man sie nicht. Sechs Monate kennt man aus Arbeitsverträgen. Die Grenze gilt auch bei drei Jahren Ausbildung, und die IHK kann sie nicht verlängern.",
+              "markdownText": "**Erst Praktikum, dann Ausbildung.** Eine Bewerberin hat vier Monate als Praktikantin bei der Northlight Sensors GmbH gearbeitet. Direkt danach beginnt sie dort ihre Ausbildung. Im Vertrag stehen drei Monate Probezeit. Wird das Praktikum darauf angerechnet?",
+              "explanationMarkdown": "Die Ausbildung **beginnt mit der Probezeit** (§ 20 BBiG). Was vorher war, zählt nicht mit, auch kein Praktikum im selben Betrieb. So hat es auch das Bundesarbeitsgericht entschieden. Hier laufen also drei volle Monate ab dem ersten Ausbildungstag. Länger als vereinbart wird die Probezeit durch das Praktikum nicht.",
               "answerOptions": [
                 {
-                  "markdownText": "Zwei Wochen",
+                  "markdownText": "Ja, die Probezeit ist damit schon abgelaufen",
                   "isCorrect": false
                 },
                 {
-                  "markdownText": "Drei Monate",
+                  "markdownText": "Nein, die Probezeit beginnt erst mit der Ausbildung",
                   "isCorrect": true
                 },
                 {
-                  "markdownText": "Keine Probezeit",
+                  "markdownText": "Ja, aber nur zur Hälfte",
                   "isCorrect": false
                 },
                 {
-                  "markdownText": "Sechs Monate, weil die Ausbildung drei Jahre dauert",
+                  "markdownText": "Nein, sie verlängert sich sogar um die vier Monate Praktikum",
                   "isCorrect": false
                 },
                 {
-                  "markdownText": "Fünf Monate mit Zustimmung der IHK",
+                  "markdownText": "Nur wenn die IHK das Praktikum anerkennt",
                   "isCorrect": false
                 }
               ]
             },
             {
-              "markdownText": "**Kündigung in der Probezeit.** Der Betrieb will ein Ausbildungsverhältnis im zweiten Monat der Probezeit beenden. Was gilt?",
-              "explanationMarkdown": "§ 22 Abs. 1 und 3 BBiG: in der Probezeit jederzeit ohne Frist, aber schriftlich.",
+              "markdownText": "**Kündigung im Januar.** Eine Ausbildung bei der Northlight Sensors GmbH begann am 01.09. mit vier Monaten Probezeit. Am 08.01. erhält der Auszubildende eine schriftliche Kündigung, in der kein Grund steht. Wie ist sie zu beurteilen?",
+              "explanationMarkdown": "Die Probezeit lief vom 01.09. bis **31.12.** Danach kann der Betrieb nur noch aus **wichtigem Grund** kündigen und muss ihn im Schreiben nennen (§ 22 Abs. 2 und 3 BBiG). Vier Wochen Frist kennt das Gesetz nur für Auszubildende, die den Beruf aufgeben oder wechseln. Die Kammer kündigt keine Ausbildungsverträge.",
               "answerOptions": [
                 {
-                  "markdownText": "Nur aus wichtigem Grund und mit einer schriftlichen Begründung der Kündigung möglich",
+                  "markdownText": "Wirksam, denn im ersten Ausbildungsjahr ist nie ein Grund nötig",
                   "isCorrect": false
                 },
                 {
-                  "markdownText": "Schriftlich mit vier Wochen Frist",
+                  "markdownText": "Wirksam, allerdings endet die Ausbildung erst nach vier Wochen",
                   "isCorrect": false
                 },
                 {
-                  "markdownText": "Nur aus wichtigem Grund möglich",
+                  "markdownText": "Unwirksam, denn kündigen darf nach der Probezeit nur die Kammer",
                   "isCorrect": false
                 },
                 {
-                  "markdownText": "Schriftlich, ohne Frist und ohne Angabe von Gründen möglich",
+                  "markdownText": "Unwirksam, denn die Probezeit ist vorbei und ein wichtiger Grund fehlt",
                   "isCorrect": true
                 },
                 {
-                  "markdownText": "Mündlich ohne Frist möglich",
+                  "markdownText": "Wirksam, denn die Schriftform allein genügt immer",
                   "isCorrect": false
                 }
               ]
             },
             {
-              "markdownText": "**Berufswechsel.** Ein Auszubildender will nach der Probezeit aufgeben und eine andere Ausbildung beginnen. Wie kann er kündigen?",
-              "explanationMarkdown": "Wer die Ausbildung aufgeben oder den Beruf wechseln will, kündigt **schriftlich mit vier Wochen Frist** und nennt den Grund (§ 22 Abs. 2 Nr. 2 und Abs. 3 BBiG). Ohne Frist und ohne Grund geht es nur in der Probezeit. Ein Aufhebungsvertrag ist möglich, aber nicht nötig, weil das Gesetz dieses Kündigungsrecht gibt.",
+              "markdownText": "**Vergütung bleibt aus.** Eine Auszubildende im zweiten Jahr hat seit drei Monaten keine Vergütung erhalten. Auf ihre schriftliche Abmahnung reagiert der Betrieb nicht. Welcher Schritt ist rechtlich möglich?",
+              "explanationMarkdown": "Bleibt die Vergütung über längere Zeit aus und hilft eine **Abmahnung** nicht, ist das ein **wichtiger Grund** für eine fristlose Kündigung (§ 22 Abs. 2 Nr. 1 BBiG). Sie muss **schriftlich** sein und den Grund nennen (§ 22 Abs. 3 BBiG). Die Berufsschule ist nicht Vertragspartei. Sinnvoll ist es, vorher die Ausbildungsberatung der Kammer einzuschalten.",
               "answerOptions": [
                 {
-                  "markdownText": "Mit drei Monaten Frist zum Ende des Ausbildungsjahres",
+                  "markdownText": "Sie kündigt mündlich, weil der Betrieb den Vertrag verletzt hat",
                   "isCorrect": false
                 },
                 {
-                  "markdownText": "Schriftlich mit vier Wochen Frist unter Angabe des Grundes",
+                  "markdownText": "Sie kündigt schriftlich und fristlos und nennt den Rückstand als Grund",
                   "isCorrect": true
                 },
                 {
-                  "markdownText": "Schriftlich ohne Frist und ohne Grund",
+                  "markdownText": "Sie muss bis zur Abschlussprüfung ohne Vergütung weiterarbeiten",
                   "isCorrect": false
                 },
                 {
-                  "markdownText": "Mit zwei Wochen Frist zum Monatsende",
+                  "markdownText": "Sie lässt den Vertrag durch die Berufsschule für beendet erklären",
                   "isCorrect": false
                 },
                 {
-                  "markdownText": "Gar nicht, er braucht einen Aufhebungsvertrag",
+                  "markdownText": "Sie darf erst zum Ende des Ausbildungsjahres kündigen",
                   "isCorrect": false
                 }
               ]
@@ -629,27 +629,27 @@
               }
             },
             {
-              "markdownText": "**Organisation.** Beschäftigte erhalten Weisungen von ihrer Fachabteilung und gleichzeitig von einer Projektleitung. Welche Organisationsform ist das?",
-              "explanationMarkdown": "In der **Matrixorganisation** gibt es zwei Weisungslinien zugleich, hier Fachabteilung und Projekt. Im Einliniensystem gibt es nur eine vorgesetzte Stelle. Im Stabliniensystem beraten Stäbe, sie geben keine Weisungen. Eine Spartenorganisation gliedert nach Produkten oder Märkten, jede Sparte hat ihre eigene Linie.",
+              "markdownText": "**Zwei Vorgesetzte, ein Tag.** Eine Prüftechnikerin der Northlight Sensors GmbH untersteht ihrer Fachabteilung und zugleich einer Projektleitung. Beide verplanen sie am Donnerstag für den ganzen Tag. Wie beugt die GmbH solchen Konflikten am besten vor?",
+              "explanationMarkdown": "Wer zwei Vorgesetzte hat, bekommt leicht **widersprüchliche Weisungen**. Das ist der typische Nachteil einer Matrixorganisation. Klare Regeln helfen: Zum Beispiel entscheidet die Projektleitung über die Aufgaben und die Fachabteilung über Urlaub und Einsatzzeiten. Ein Stab berät nur und ersetzt keine Leitung. Die erste Anfrage ist nicht unbedingt die wichtigste.",
               "answerOptions": [
                 {
-                  "markdownText": "Stabliniensystem",
+                  "markdownText": "Sie lässt beide Leitungen unabhängig voneinander planen",
                   "isCorrect": false
                 },
                 {
-                  "markdownText": "Einliniensystem",
+                  "markdownText": "Sie überlässt der Technikerin jedes Mal die Auswahl",
                   "isCorrect": false
                 },
                 {
-                  "markdownText": "Matrixorganisation",
+                  "markdownText": "Sie legt vorab fest, wer bei Überschneidungen entscheidet",
                   "isCorrect": true
                 },
                 {
-                  "markdownText": "Spartenorganisation",
+                  "markdownText": "Sie richtet einen Stab ein, der beide Leitungen ersetzt",
                   "isCorrect": false
                 },
                 {
-                  "markdownText": "Funktionale Linienorganisation mit einer Instanz",
+                  "markdownText": "Sie zieht grundsätzlich die zuerst eingegangene Anfrage vor",
                   "isCorrect": false
                 }
               ],
@@ -691,27 +691,27 @@
               }
             },
             {
-              "markdownText": "**Wirtschaftssektoren.** Welche Tätigkeit der Northlight Sensors GmbH gehört zum **sekundären** Sektor?",
-              "explanationMarkdown": "Herstellung und Verarbeitung gehören zum sekundären Sektor, Dienstleistungen und Handel zum tertiären.",
+              "markdownText": "**Beschäftigung in der Region.** Am Standort der Northlight Sensors GmbH haben sich die Anteile der Beschäftigten so entwickelt:\n\n| Sektor | 2000 (%) | 2025 (%) |\n|---|---:|---:|\n| Primär | 5 | 2 |\n| Sekundär | 43 | 29 |\n| Tertiär | 52 | 69 |\n\nWelche Aussage passt zu den Zahlen?",
+              "explanationMarkdown": "Der tertiäre Sektor wächst von 52 % auf 69 %, der sekundäre sinkt von 43 % auf 29 %. Eine solche langfristige Verschiebung heißt **Strukturwandel**, hier hin zu **Dienstleistungen** (Tertiarisierung). Konjunkturelle und saisonale Schwankungen dauern deutlich kürzer als 25 Jahre. Der primäre Anteil hat sich mehr als halbiert.",
               "answerOptions": [
                 {
-                  "markdownText": "Die Wartung der beim Kunden installierten Sensoren vor Ort",
+                  "markdownText": "Die Region erlebt einen kurzen Konjunkturabschwung",
                   "isCorrect": false
                 },
                 {
-                  "markdownText": "Die Fernwartung der Kundensysteme",
+                  "markdownText": "Die Industrie ist 2025 der Sektor mit den meisten Beschäftigten",
                   "isCorrect": false
                 },
                 {
-                  "markdownText": "Der Weiterverkauf zugekaufter Monitore",
+                  "markdownText": "Die Landwirtschaft hat ihren Anteil in 25 Jahren gehalten",
                   "isCorrect": false
                 },
                 {
-                  "markdownText": "Die Montage von Sensoren in der eigenen Werkstatt",
+                  "markdownText": "Die Region erlebt einen Strukturwandel hin zu Dienstleistungen",
                   "isCorrect": true
                 },
                 {
-                  "markdownText": "Die Schulung von Anwendern",
+                  "markdownText": "Die Schwankung ist saisonal und gleicht sich jedes Jahr aus",
                   "isCorrect": false
                 }
               ],
@@ -831,27 +831,27 @@
               ]
             },
             {
-              "markdownText": "**Umweltzeichen.** Was sagt der „Blaue Engel“ auf einem Drucker aus?",
-              "explanationMarkdown": "Freiwilliges Umweltzeichen des Bundes; CE und GS haben andere Bedeutungen.",
+              "markdownText": "**Werbung mit Umweltaussagen.** Ein Händler bietet der Northlight Sensors GmbH Monitore mit dem Aufdruck „besonders grün“ an. Welche Angabe hilft am meisten, diese Aussage zu prüfen?",
+              "explanationMarkdown": "„Besonders grün“ ist kein geschützter Begriff. Aussagekräftig ist ein Umweltsiegel erst, wenn die **Kriterien öffentlich** sind und eine **unabhängige Stelle** sie prüft. Symbole und Versprechen ohne Nachweis können **Greenwashing** sein. Das CE-Zeichen betrifft EU-Vorschriften, vor allem zur Sicherheit, und ist kein Umweltsiegel. Der Preis beweist nichts.",
               "answerOptions": [
                 {
-                  "markdownText": "Er erfüllt die gesetzlichen Sicherheitsanforderungen für den EU-Markt",
+                  "markdownText": "Ein grünes Blatt als Symbol auf der Verpackung",
                   "isCorrect": false
                 },
                 {
-                  "markdownText": "Er wurde klimaneutral ohne jeden Ressourcenverbrauch hergestellt",
+                  "markdownText": "Die Zusage des Vertriebs, die Herstellerfirma denke nachhaltig",
                   "isCorrect": false
                 },
                 {
-                  "markdownText": "Er darf über das Duale System entsorgt werden",
+                  "markdownText": "Das CE-Zeichen auf dem Typenschild des Geräts",
                   "isCorrect": false
                 },
                 {
-                  "markdownText": "Er erfüllt anspruchsvolle Umweltkriterien für seine Produktgruppe",
+                  "markdownText": "Ein Siegel mit offenen Kriterien und unabhängiger Prüfung",
                   "isCorrect": true
                 },
                 {
-                  "markdownText": "Er ist auf elektrische Sicherheit geprüft",
+                  "markdownText": "Ein höherer Preis als bei vergleichbaren Monitoren",
                   "isCorrect": false
                 }
               ]
@@ -1202,27 +1202,27 @@
               ]
             },
             {
-              "markdownText": "**Attest im Sommerurlaub.** Ein Entwickler hat von Montag, 02.08.2027, bis Freitag, 13.08.2027, zehn Arbeitstage Urlaub. Für den 4. und 5. August legt er ein ärztliches Attest vor. Wann muss er wieder arbeiten, und wie viele Urlaubstage sind verbraucht?",
-              "explanationMarkdown": "Zwei der zehn Tage zählen wegen des Attests nicht als Urlaub (§ 9 BUrlG): 10 − 2 = **8 Tage**. Das Urlaubsende verschiebt sich dadurch nicht. Er kommt am Montag, **16.08.**, zurück und beantragt die zwei Tage später neu. Wer einfach zwei Tage länger wegbleibt, fehlt unentschuldigt.",
+              "markdownText": "**Anruf am dritten Urlaubstag.** Die Riverbend Software KG hat einem Entwickler zwei Wochen Urlaub genehmigt. Am dritten Tag verlangt die Teamleitung, dass er am nächsten Morgen wieder arbeitet, weil ein Kundentermin vorgezogen wurde. Muss er zurückkommen?",
+              "explanationMarkdown": "Urlaub bedeutet, dass die Pflicht zur Arbeit entfällt. Hat der Arbeitgeber ihn gewährt, kann er ihn **nicht einseitig widerrufen**. Ein vorgezogener Termin ändert daran nichts, auch nicht gegen Kostenersatz oder spätere freie Tage. Beide Seiten können aber freiwillig etwas anderes vereinbaren. Der Betriebsrat kann den Rückruf nicht erlauben.",
               "answerOptions": [
                 {
-                  "markdownText": "Am 18.08.2027; acht Tage sind verbraucht",
+                  "markdownText": "Ja, das Weisungsrecht der Teamleitung gilt auch während des Urlaubs",
                   "isCorrect": false
                 },
                 {
-                  "markdownText": "Am 16.08.2027; acht Tage sind verbraucht",
+                  "markdownText": "Nein, an den gewährten Urlaub ist der Arbeitgeber gebunden",
                   "isCorrect": true
                 },
                 {
-                  "markdownText": "Am 16.08.2027; zehn Tage sind verbraucht",
+                  "markdownText": "Ja, wenn die KG ihm die Reisekosten ersetzt",
                   "isCorrect": false
                 },
                 {
-                  "markdownText": "Am 16.08.2027; neun Tage sind verbraucht",
+                  "markdownText": "Ja, wenn er die übrigen Tage später nehmen kann",
                   "isCorrect": false
                 },
                 {
-                  "markdownText": "Am 18.08.2027; zehn Tage sind verbraucht",
+                  "markdownText": "Nein, außer der Betriebsrat stimmt dem Rückruf zu",
                   "isCorrect": false
                 }
               ]
@@ -1332,27 +1332,27 @@
               ]
             },
             {
-              "markdownText": "**Größe des Betriebsrats.** Im Betrieb sind 70 Wahlberechtigte beschäftigt. Wie viele Mitglieder hat der Betriebsrat nach § 9 BetrVG (Stufen: 5–20: 1; 21–50: 3; 51–100: 5; 101–200: 7)?",
-              "explanationMarkdown": "70 Wahlberechtigte liegen in der Stufe **51 bis 100**, also fünf Mitglieder. Drei Mitglieder gelten nur bis 50, sieben erst ab 101. Die Zahl ist immer ungerade, damit es bei Abstimmungen seltener unentschieden steht.",
+              "markdownText": "**Zu wenige Kandidaten.** Nach der Zahl der Wahlberechtigten hätte der Betriebsrat der Riverbend Software KG fünf Mitglieder. Für die nächstkleinere Betriebsgröße sieht das Gesetz drei vor. Es kandidieren aber nur vier Personen. Was folgt?",
+              "explanationMarkdown": "Fehlen Kandidaten, geht man auf die **nächstkleinere Stufe** zurück, für die sie ausreichen. Das hat das Bundesarbeitsgericht 2024 entschieden. Vier Personen reichen nicht für fünf Sitze, aber für drei. Vier Sitze gibt es nicht, weil die Mitgliederzahl immer ungerade ist. Arbeitgeber und Gewerkschaft dürfen keine Mitglieder bestimmen.",
               "answerOptions": [
                 {
-                  "markdownText": "7",
+                  "markdownText": "Gewählt wird ein Betriebsrat mit vier Mitgliedern",
                   "isCorrect": false
                 },
                 {
-                  "markdownText": "1",
+                  "markdownText": "Die Wahl fällt bis zum nächsten Wahlzeitraum aus",
                   "isCorrect": false
                 },
                 {
-                  "markdownText": "3",
+                  "markdownText": "Der Arbeitgeber bestimmt das fünfte Mitglied",
                   "isCorrect": false
                 },
                 {
-                  "markdownText": "5",
+                  "markdownText": "Gewählt wird ein Betriebsrat mit drei Mitgliedern",
                   "isCorrect": true
                 },
                 {
-                  "markdownText": "9",
+                  "markdownText": "Eine Gewerkschaft entsendet das fünfte Mitglied",
                   "isCorrect": false
                 }
               ]
@@ -1524,53 +1524,53 @@
               }
             },
             {
-              "markdownText": "**Unterweisung.** Wann muss die erste Sicherheitsunterweisung einer neuen Mitarbeiterin spätestens erfolgen?",
-              "explanationMarkdown": "§ 12 Abs. 1 ArbSchG verlangt die Unterweisung bei der Einstellung **vor Aufnahme der Tätigkeit**. Danach wird sie regelmäßig wiederholt, mindestens einmal jährlich.",
+              "markdownText": "**Neues Gerät im Lager.** Alle Beschäftigten der Riverbend Software KG wurden im Januar im Arbeitsschutz unterwiesen. Im März kommt ein elektrischer Hubtisch ins Hardwarelager. Wann muss das Lagerteam dafür unterwiesen werden?",
+              "explanationMarkdown": "Neben der regelmäßigen Wiederholung verlangt § 12 Abs. 1 ArbSchG eine Unterweisung bei **neuen Arbeitsmitteln**, neuer Technik und geänderten Aufgaben, und zwar **bevor** damit gearbeitet wird. Die Unterweisung vom Januar konnte die Gefahren des Hubtischs noch nicht behandeln. Eine Anleitung im Karton ersetzt sie nicht.",
               "answerOptions": [
                 {
-                  "markdownText": "Beim nächsten Sammeltermin für alle Beschäftigten",
+                  "markdownText": "Im nächsten Januar, denn eine Unterweisung im Jahr genügt",
                   "isCorrect": false
                 },
                 {
-                  "markdownText": "Vor Aufnahme der Tätigkeit",
+                  "markdownText": "Bevor es zum ersten Mal mit dem Hubtisch arbeitet",
                   "isCorrect": true
                 },
                 {
-                  "markdownText": "Innerhalb der ersten vier Wochen",
+                  "markdownText": "Sobald sich ein Beinaheunfall ereignet hat",
                   "isCorrect": false
                 },
                 {
-                  "markdownText": "Nach Ablauf der Probezeit",
+                  "markdownText": "Nur dann, wenn der Betriebsrat es ausdrücklich verlangt",
                   "isCorrect": false
                 },
                 {
-                  "markdownText": "Innerhalb des ersten Beschäftigungsjahres",
+                  "markdownText": "Gar nicht, wenn eine Betriebsanleitung beiliegt",
                   "isCorrect": false
                 }
               ]
             },
             {
-              "markdownText": "**Rechtsformen.** Zwei Personen führen eine KG. Welche Aussage trifft auf den Kommanditisten zu?",
-              "explanationMarkdown": "In der KG haftet der **Komplementär** unbeschränkt, der **Kommanditist** nur bis zu der im Handelsregister eingetragenen Haftsumme (§§ 161, 171 HGB). Hat er seine Einlage vollständig gezahlt, haftet er den Gläubigern nicht mehr direkt. Die Geschäfte führt der Komplementär. Am Verlust nimmt auch der Kommanditist teil, begrenzt auf seinen Anteil.",
+              "markdownText": "**Forderung an den Kommanditisten.** Bei der Riverbend Software KG ist für einen Kommanditisten eine Haftsumme von 20.000 € im Handelsregister eingetragen. Er hat bisher 12.000 € eingezahlt. Ein Gläubiger hat eine offene Forderung von 50.000 € gegen die KG. Welchen Betrag kann er höchstens direkt vom Kommanditisten verlangen?",
+              "explanationMarkdown": "Der Kommanditist haftet direkt nur, soweit er seine Einlage noch **nicht geleistet** hat (§ 171 Abs. 1 HGB): `20.000 € − 12.000 € = 8.000 €`. 20.000 € übersieht die Einzahlung, 12.000 € ist der schon gezahlte Teil. Für die ganzen 50.000 € haften die KG und der **Komplementär** mit seinem Privatvermögen. 0 € wären es erst bei voller Einzahlung.",
               "answerOptions": [
                 {
-                  "markdownText": "Er haftet mit seinem gesamten Privatvermögen, jedoch erst nachrangig nach dem Komplementär",
+                  "markdownText": "0 €",
                   "isCorrect": false
                 },
                 {
-                  "markdownText": "Er ist am Verlust nie beteiligt",
+                  "markdownText": "12.000 €",
                   "isCorrect": false
                 },
                 {
-                  "markdownText": "Er führt zwingend die Geschäfte",
+                  "markdownText": "20.000 €",
                   "isCorrect": false
                 },
                 {
-                  "markdownText": "Er haftet unbeschränkt mit seinem Privatvermögen",
+                  "markdownText": "50.000 €",
                   "isCorrect": false
                 },
                 {
-                  "markdownText": "Er haftet Gläubigern grundsätzlich nur bis zur Höhe seiner Einlage",
+                  "markdownText": "8.000 €",
                   "isCorrect": true
                 }
               ],
@@ -1581,27 +1581,27 @@
               }
             },
             {
-              "markdownText": "**Kaufmann.** Ein Softwarehaus mit kaufmännisch eingerichtetem Geschäftsbetrieb ist noch nicht im Handelsregister eingetragen. Welche Einordnung stimmt?",
-              "explanationMarkdown": "Wer ein Gewerbe betreibt, das einen kaufmännisch eingerichteten Geschäftsbetrieb braucht, ist **Istkaufmann**, auch ohne Eintragung (§ 1 HGB). Die Eintragung ist Pflicht, bestätigt aber nur, was schon gilt (**deklaratorisch**). Beim Kannkaufmann macht erst die Eintragung zum Kaufmann (konstitutiv). Formkaufleute sind z. B. GmbH und AG.",
+              "markdownText": "**Kratzer auf den Monitoren.** Die Riverbend Software KG kauft bei einer Händler-GmbH 20 Monitore. Drei haben deutlich sichtbare Kratzer. Die KG packt die Ware sofort aus, meldet die Kratzer aber erst nach sechs Wochen. Was folgt daraus, dass beide Kaufleute sind?",
+              "explanationMarkdown": "Kaufen Kaufleute voneinander, muss der Käufer die Ware **unverzüglich untersuchen und Mängel rügen** (§ 377 HGB). Wer bei erkennbaren Mängeln sechs Wochen wartet, verliert dafür seine Rechte. Eine Verbraucherin hätte diese Pflicht nicht. Das Widerrufsrecht gibt es nur für Verbraucher. Bei versteckten Mängeln beginnt die Rügepflicht mit der Entdeckung.",
               "answerOptions": [
                 {
-                  "markdownText": "Formkaufmann kraft Rechtsform",
+                  "markdownText": "Die KG kann den Kauf 14 Tage lang ohne Grund widerrufen",
                   "isCorrect": false
                 },
                 {
-                  "markdownText": "Istkaufmann; die Eintragung wirkt nur deklaratorisch",
+                  "markdownText": "Die Ware gilt als genehmigt, die Rechte wegen der Kratzer entfallen",
                   "isCorrect": true
                 },
                 {
-                  "markdownText": "Kleingewerbe, unabhängig vom Umfang",
+                  "markdownText": "Die KG hat zwei Jahre Zeit, sichtbare Mängel zu melden",
                   "isCorrect": false
                 },
                 {
-                  "markdownText": "Freiberufler ohne Kaufmannseigenschaft",
+                  "markdownText": "Der Kaufvertrag wird wegen der Mängel von Anfang an nichtig",
                   "isCorrect": false
                 },
                 {
-                  "markdownText": "Kannkaufmann; erst die Eintragung macht ihn zum Kaufmann",
+                  "markdownText": "Die Händler-GmbH muss alle 20 Monitore kostenlos ersetzen",
                   "isCorrect": false
                 }
               ],
@@ -1612,27 +1612,27 @@
               }
             },
             {
-              "markdownText": "**Zusammenschluss.** Drei rechtlich selbstständige Firmen führen gemeinsam ein Rechenzentrumsprojekt durch und trennen sich danach. Was liegt vor?",
-              "explanationMarkdown": "Eine Arge ist ein befristeter Zusammenschluss für ein Vorhaben.",
+              "markdownText": "**Beteiligung am Lieferanten.** Die Riverbend Software KG kauft die Mehrheit an dem Unternehmen, das ihr bisher Rechenleistung für ihre Produkte geliefert hat. Um welche Art von Zusammenschluss handelt es sich?",
+              "explanationMarkdown": "Der Lieferant steht in der Wertschöpfung **vor** der KG. Verbinden sich aufeinanderfolgende Stufen, ist das ein **vertikaler** Zusammenschluss, hier mit der vorgelagerten Stufe. **Horizontal** wäre die Übernahme eines Konkurrenten auf derselben Stufe, **diagonal** die Beteiligung an einer fremden Branche. Nachgelagert wäre zum Beispiel ein Händler, der die Produkte der KG verkauft.",
               "answerOptions": [
                 {
-                  "markdownText": "Holding",
+                  "markdownText": "Horizontal, weil beide Firmen in der IT arbeiten",
                   "isCorrect": false
                 },
                 {
-                  "markdownText": "Arbeitsgemeinschaft",
+                  "markdownText": "Vertikal, weil eine vorgelagerte Stufe dazukommt",
                   "isCorrect": true
                 },
                 {
-                  "markdownText": "Konzern",
+                  "markdownText": "Horizontal, weil die KG einen Konkurrenten übernimmt",
                   "isCorrect": false
                 },
                 {
-                  "markdownText": "Fusion",
+                  "markdownText": "Diagonal, weil die Branchen nichts miteinander zu tun haben",
                   "isCorrect": false
                 },
                 {
-                  "markdownText": "Kartell",
+                  "markdownText": "Vertikal, weil eine nachgelagerte Handelsstufe dazukommt",
                   "isCorrect": false
                 }
               ],
@@ -1643,27 +1643,27 @@
               }
             },
             {
-              "markdownText": "**Marktform.** Für eine Spezialsoftware gibt es einen Anbieter und sehr viele Nachfrager. Wie heißt die Marktform?",
-              "explanationMarkdown": "Beim **Angebotsmonopol** steht ein Anbieter vielen Nachfragern gegenüber. Beim Nachfragemonopol ist es umgekehrt. Ein bilaterales Monopol hat je einen auf beiden Seiten, ein Oligopol wenige Anbieter, ein Polypol viele auf beiden Seiten.",
+              "markdownText": "**Preissenkung unter dreien.** Drei Rechenzentren teilen sich fast den ganzen Markt einer Region. Eines davon senkt seine Preise deutlich. Welche Folge ist für diese Marktform typisch?",
+              "explanationMarkdown": "Bei wenigen Anbietern, einem **Angebotsoligopol**, spürt jeder die Entscheidungen der anderen. Senkt einer den Preis, verlieren die übrigen Kundschaft und reagieren meist. Bei sehr vielen Anbietern fiele ein einzelner kaum auf. Eine Pflicht zu gleichen Preisen gibt es nicht, Preisabsprachen sind sogar verboten. Ein Nachfragemonopol hätte nur einen Nachfrager.",
               "answerOptions": [
                 {
-                  "markdownText": "Nachfragemonopol",
+                  "markdownText": "Die beiden anderen bemerken davon nichts",
                   "isCorrect": false
                 },
                 {
-                  "markdownText": "Angebotsmonopol",
+                  "markdownText": "Die beiden anderen reagieren, etwa mit niedrigeren Preisen",
                   "isCorrect": true
                 },
                 {
-                  "markdownText": "Polypol",
+                  "markdownText": "Alle drei müssen von Gesetzes wegen gleich teuer sein und bleiben",
                   "isCorrect": false
                 },
                 {
-                  "markdownText": "Bilaterales Monopol",
+                  "markdownText": "Die Kundschaft bleibt aus Gewohnheit, wo sie ist",
                   "isCorrect": false
                 },
                 {
-                  "markdownText": "Angebotsoligopol",
+                  "markdownText": "Aus dem Markt wird ein Nachfragemonopol",
                   "isCorrect": false
                 }
               ],
@@ -1873,53 +1873,53 @@
               ]
             },
             {
-              "markdownText": "**Fortsetzung der Beschäftigung.** Nach bestandener Prüfung arbeitet die Absolventin weiter, ohne dass etwas vereinbart wurde. Was entsteht?",
-              "explanationMarkdown": "Wer nach der Ausbildung **einfach weiterbeschäftigt** wird, steht in einem Arbeitsverhältnis auf unbestimmte Zeit (§ 24 BBiG). Eine Befristung müsste vorher schriftlich vereinbart sein. Ein Arbeitsvertrag braucht keine Schriftform, deshalb ist die Beschäftigung nicht vertragslos.",
+              "markdownText": "**Entgelt nach der Prüfung.** Ein Auszubildender der Elmwood Data Services GmbH besteht am 18.06. die Abschlussprüfung und erhält am selben Tag das Ergebnis. Ab dem 19.06. arbeitet er mit Wissen des Betriebs als Entwickler weiter. Der Betrieb überweist bis zum vertraglichen Ende am 31.08. nur die Ausbildungsvergütung. Was kann er verlangen?",
+              "explanationMarkdown": "Mit dem bekannt gegebenen Bestehen endet die Ausbildung vorzeitig (§ 21 Abs. 2 BBiG). Wer danach mit Wissen des Betriebs weiterarbeitet, ist **Arbeitnehmer** (§ 24 BBiG). Ist kein Entgelt vereinbart, gilt die **übliche Vergütung** für diese Tätigkeit (§ 612 BGB). Der 31.08. spielt keine Rolle mehr.",
               "answerOptions": [
                 {
-                  "markdownText": "Ein Praktikumsverhältnis",
+                  "markdownText": "Ab dem 01.09. das Entgelt eines Entwicklers, vorher nichts zusätzlich",
                   "isCorrect": false
                 },
                 {
-                  "markdownText": "Ein befristeter Vertrag über sechs Monate",
+                  "markdownText": "Nur die Ausbildungsvergütung, weil kein neuer Vertrag unterschrieben ist",
                   "isCorrect": false
                 },
                 {
-                  "markdownText": "Ein Arbeitsverhältnis auf unbestimmte Zeit",
+                  "markdownText": "Ab dem 19.06. das übliche Entgelt für seine Arbeit als Entwickler",
                   "isCorrect": true
                 },
                 {
-                  "markdownText": "Eine Verlängerung des Ausbildungsverhältnisses",
+                  "markdownText": "Eine einmalige Abfindung, weil die Ausbildung früher geendet hat",
                   "isCorrect": false
                 },
                 {
-                  "markdownText": "Kein Vertragsverhältnis bis zur schriftlichen Vereinbarung",
+                  "markdownText": "Für die Zeit nach der Prüfung gar keine Zahlung",
                   "isCorrect": false
                 }
               ]
             },
             {
-              "markdownText": "**Jugendliche Nachtruhe.** Eine 16-jährige Auszubildende in einem IT-Betrieb soll eine Umstellung begleiten. Bis wie viel Uhr darf sie höchstens beschäftigt werden?",
-              "explanationMarkdown": "§ 14 Abs. 1 JArbSchG: 6 bis 20 Uhr; die Ausnahmen für Ältere gelten für bestimmte Branchen, nicht hier.",
+              "markdownText": "**Endlich 18.** Ein Auszubildender der Elmwood Data Services GmbH feiert am Mittwoch seinen 18. Geburtstag. Am Freitag soll er bis 21:30 Uhr eine Serverumstellung begleiten. Verbietet das Jugendarbeitsschutzgesetz diesen Einsatz?",
+              "explanationMarkdown": "Das Jugendarbeitsschutzgesetz schützt nur Personen **unter 18 Jahren**. Ab dem Geburtstag gelten für ihn die Regeln für Erwachsene, vor allem das Arbeitszeitgesetz. Dass er noch in Ausbildung ist, ändert daran nichts. Der Betrieb muss trotzdem Pausen, Höchstarbeitszeit und elf Stunden Ruhezeit einhalten.",
               "answerOptions": [
                 {
-                  "markdownText": "23:00 Uhr",
+                  "markdownText": "Ja, es gilt bis zum Ende der Ausbildung",
                   "isCorrect": false
                 },
                 {
-                  "markdownText": "18:00 Uhr",
+                  "markdownText": "Ja, es gilt bis zum Ende des Kalenderjahres",
                   "isCorrect": false
                 },
                 {
-                  "markdownText": "20:00 Uhr",
+                  "markdownText": "Nein, für ihn gilt jetzt das Arbeitszeitgesetz",
                   "isCorrect": true
                 },
                 {
-                  "markdownText": "22:00 Uhr",
+                  "markdownText": "Nein, es gilt nur für Schülerinnen und Schüler",
                   "isCorrect": false
                 },
                 {
-                  "markdownText": "21:00 Uhr",
+                  "markdownText": "Ja, es sei denn, seine Eltern stimmen zu",
                   "isCorrect": false
                 }
               ]
@@ -2133,27 +2133,27 @@
               ]
             },
             {
-              "markdownText": "**JAV.** Ab welcher Belegschaft kann eine Jugend- und Auszubildendenvertretung gewählt werden? Vorausgesetzt ist ein Betriebsrat.",
-              "explanationMarkdown": "Nötig sind in der Regel mindestens **fünf** Beschäftigte, die unter 18 Jahre alt oder in Ausbildung sind (§ 60 Abs. 1 BetrVG). Eine Person reicht nicht. Auszubildende zählen unabhängig vom Alter, deshalb kommt es nicht auf zehn unter 18 an.",
+              "markdownText": "**Einspruch der JAV.** Der Betriebsrat der Elmwood Data Services GmbH beschließt neue Regeln für die Azubi-Notebooks. Die Mehrheit der Jugend- und Auszubildendenvertretung sieht wichtige Interessen der Auszubildenden erheblich beeinträchtigt. Was kann sie erreichen?",
+              "explanationMarkdown": "Die JAV kann verlangen, dass der Beschluss **eine Woche ruht** (§ 66 BetrVG). In dieser Zeit sollen sich beide verständigen, bei Bedarf mit Hilfe der Gewerkschaft. Danach stimmt der Betriebsrat neu ab. Bestätigt er den Beschluss, kann die JAV das nicht wiederholen. Ein endgültiges Veto hat sie nicht.",
               "answerOptions": [
                 {
-                  "markdownText": "Ab fünf Jugendlichen oder Auszubildenden",
+                  "markdownText": "Der Beschluss wird auf ihren Antrag eine Woche ausgesetzt",
                   "isCorrect": true
                 },
                 {
-                  "markdownText": "Ab einem Auszubildenden",
+                  "markdownText": "Der Beschluss wird durch ihr Veto endgültig unwirksam",
                   "isCorrect": false
                 },
                 {
-                  "markdownText": "Nur ab 200 Beschäftigten",
+                  "markdownText": "Die JAV fasst selbst einen neuen Beschluss für den Betriebsrat",
                   "isCorrect": false
                 },
                 {
-                  "markdownText": "Ab zehn Auszubildenden unter 18 Jahren",
+                  "markdownText": "Der Arbeitgeber entscheidet anstelle des Betriebsrats",
                   "isCorrect": false
                 },
                 {
-                  "markdownText": "Ab 20 Beschäftigten insgesamt",
+                  "markdownText": "Der Betriebsrat muss sofort neu gewählt werden",
                   "isCorrect": false
                 }
               ]
@@ -2237,27 +2237,27 @@
               ]
             },
             {
-              "markdownText": "**Arbeitslosenversicherung.** Wer finanziert ihre Beiträge bei einem normalen Angestelltenverhältnis?",
-              "explanationMarkdown": "Die Beiträge zur Arbeitslosenversicherung werden **paritätisch** getragen. Nur der Arbeitgeber zahlt die gesetzliche **Unfallversicherung**.",
+              "markdownText": "**Mehr als Arbeitslosengeld.** Einem Administrator droht die Arbeitslosigkeit, weil seine Kenntnisse veraltet sind. Welche Leistung kann ihm die Agentur für Arbeit aus der Arbeitslosenversicherung finanzieren?",
+              "explanationMarkdown": "Die Arbeitslosenversicherung soll Arbeitslosigkeit auch **verhindern**. Ist eine Weiterbildung notwendig, kann die Agentur für Arbeit die Kosten übernehmen, meist über einen **Bildungsgutschein** (§ 81 SGB III). Renten zahlt die Rentenversicherung, Krankengeld die Krankenkasse, Unfallbehandlungen die Berufsgenossenschaft. Eine Abfindung ist Sache des Arbeitgebers.",
               "answerOptions": [
                 {
-                  "markdownText": "Arbeitgeber und Arbeitnehmer je zur Hälfte",
+                  "markdownText": "Eine notwendige berufliche Weiterbildung",
                   "isCorrect": true
                 },
                 {
-                  "markdownText": "Nur der Arbeitnehmer",
+                  "markdownText": "Eine vorgezogene Altersrente mit 50 Jahren",
                   "isCorrect": false
                 },
                 {
-                  "markdownText": "Nur der Arbeitgeber",
+                  "markdownText": "Krankengeld während der Stellensuche",
                   "isCorrect": false
                 },
                 {
-                  "markdownText": "Arbeitgeber zu zwei Dritteln, Arbeitnehmer zu einem Drittel",
+                  "markdownText": "Die Behandlung nach einem Arbeitsunfall",
                   "isCorrect": false
                 },
                 {
-                  "markdownText": "Der Staat aus Steuermitteln",
+                  "markdownText": "Eine Abfindung anstelle seines Arbeitgebers",
                   "isCorrect": false
                 }
               ]
@@ -2664,27 +2664,27 @@
               ]
             },
             {
-              "markdownText": "**Zuständige Stelle.** Wer führt das Verzeichnis der Berufsausbildungsverhältnisse für IT-Berufe in einem Industriebetrieb?",
-              "explanationMarkdown": "Die **IHK** ist für IT-Berufe in Industrie und Handel die zuständige Stelle (§ 71 BBiG) und führt das Verzeichnis (§ 34 BBiG). Beim Gewerbeamt meldet man einen Betrieb an. Die Gewerbeaufsicht überwacht den Arbeitsschutz, das Kultusministerium die Schulen.",
+              "markdownText": "**Vertrag geändert.** Die Moorland Logistics AG und eine Auszubildende einigen sich darauf, die Ausbildung in Teilzeit fortzusetzen. Dadurch ändern sich Ausbildungszeit und Enddatum im Vertrag. Was muss die AG danach tun?",
+              "explanationMarkdown": "Wesentliche Änderungen am Ausbildungsvertrag muss der Ausbildende genauso **unverzüglich** zur Eintragung bringen wie den neuen Vertrag (§ 36 Abs. 1 BBiG). Das Verzeichnis führt die **Kammer**, nicht die Schule. Ausbildungszeit und Dauer gehören zum wesentlichen Inhalt. Eine Kündigung ist nicht nötig, weil sich beide Seiten einig sind.",
               "answerOptions": [
                 {
-                  "markdownText": "Das Gewerbeaufsichtsamt",
+                  "markdownText": "Den Vertrag kündigen und beim Arbeitsgericht neu schließen",
                   "isCorrect": false
                 },
                 {
-                  "markdownText": "Die Industrie- und Handelskammer",
+                  "markdownText": "Die Änderung unverzüglich der Kammer für das Verzeichnis melden",
                   "isCorrect": true
                 },
                 {
-                  "markdownText": "Das Gewerbeamt der Stadt am Sitz",
+                  "markdownText": "Die Änderung bis zur Anmeldung zur Abschlussprüfung zurückhalten",
                   "isCorrect": false
                 },
                 {
-                  "markdownText": "Das Kultusministerium",
+                  "markdownText": "Nur die Berufsschule informieren, sie führt das Verzeichnis",
                   "isCorrect": false
                 },
                 {
-                  "markdownText": "Die Agentur für Arbeit",
+                  "markdownText": "Nichts, denn Änderungen gelten nur zwischen den Vertragsparteien",
                   "isCorrect": false
                 }
               ]
@@ -3220,27 +3220,27 @@
               ]
             },
             {
-              "markdownText": "**Sicherheitsfachkräfte.** Nach welchem Gesetz bestellt der Arbeitgeber Betriebsärzte und Fachkräfte für Arbeitssicherheit?",
-              "explanationMarkdown": "Das **Arbeitssicherheitsgesetz** (ASiG) regelt Betriebsärzte und Fachkräfte für Arbeitssicherheit. Nicht verwechseln: Das Arbeitsschutzgesetz (ArbSchG) regelt allgemeine Pflichten wie die Gefährdungsbeurteilung. Das Arbeitszeitgesetz enthält Höchstarbeitszeit, Pausen und Ruhezeit.",
+              "markdownText": "**Rat ohne Folgen.** Die Fachkraft für Arbeitssicherheit empfiehlt der Moorland Logistics AG höhenverstellbare Packtische. Die Geschäftsleitung lehnt ab, später häufen sich Rückenleiden. Wie sind die Rollen verteilt?",
+              "explanationMarkdown": "Fachkräfte für Arbeitssicherheit **unterstützen und beraten** den Arbeitgeber (§ 6 ASiG). Entscheiden und die nötigen Maßnahmen treffen muss er selbst (§ 3 ArbSchG), und die Kosten darf er nicht auf die Beschäftigten abwälzen. Der Betriebsrat bestimmt beim Gesundheitsschutz mit, übernimmt aber nicht die Verantwortung des Arbeitgebers.",
               "answerOptions": [
                 {
-                  "markdownText": "Kündigungsschutzgesetz",
+                  "markdownText": "Die Fachkraft haftet, weil sie den Kauf nicht durchgesetzt hat",
                   "isCorrect": false
                 },
                 {
-                  "markdownText": "Arbeitszeitgesetz",
+                  "markdownText": "Die Beschäftigten müssen die Packtische selbst bezahlen",
                   "isCorrect": false
                 },
                 {
-                  "markdownText": "Produkthaftungsgesetz",
+                  "markdownText": "Die Fachkraft darf den Kauf ohne Zustimmung anordnen",
                   "isCorrect": false
                 },
                 {
-                  "markdownText": "Berufsbildungsgesetz",
+                  "markdownText": "Die Verantwortung geht auf den Betriebsrat über",
                   "isCorrect": false
                 },
                 {
-                  "markdownText": "Arbeitssicherheitsgesetz",
+                  "markdownText": "Die Fachkraft berät, die Verantwortung bleibt beim Arbeitgeber",
                   "isCorrect": true
                 }
               ],
@@ -3923,27 +3923,27 @@
               ]
             },
             {
-              "markdownText": "**Aussperrung.** Was ist eine Aussperrung?",
-              "explanationMarkdown": "Die **Aussperrung** ist die Antwort der Arbeitgeber auf einen Streik. Die Arbeitsverhältnisse **ruhen**: keine Arbeit, kein Entgelt, aber auch keine Kündigung. Das Gegenstück der Gewerkschaft ist der Streik, über den sie in der **Urabstimmung** entscheidet.",
+              "markdownText": "**Ohne Mitgliedsausweis.** Die Gewerkschaft ruft bei der Alpine View Media GmbH zu einem rechtmäßigen Streik auf. Eine Cutterin ist kein Gewerkschaftsmitglied, legt aber an diesem Tag ebenfalls die Arbeit nieder. Was gilt für sie?",
+              "explanationMarkdown": "An einem **rechtmäßigen** Streik dürfen auch Beschäftigte teilnehmen, die nicht in der Gewerkschaft sind. Während der Teilnahme ruht die Arbeitspflicht, deshalb gibt es **kein Entgelt**. **Streikgeld** zahlt die Gewerkschaft aus ihrer Kasse nur an Mitglieder. Der Betriebsrat ist im Arbeitskampf neutral und erteilt keine Erlaubnis.",
               "answerOptions": [
                 {
-                  "markdownText": "Ein Verbot für Gewerkschaften, den Betrieb zu betreten",
+                  "markdownText": "Sie darf mitstreiken und erhält ihr Entgelt vom Betrieb weiter",
                   "isCorrect": false
                 },
                 {
-                  "markdownText": "Die Streikabstimmung der Gewerkschaft",
+                  "markdownText": "Sie begeht eine Pflichtverletzung und kann abgemahnt werden",
                   "isCorrect": false
                 },
                 {
-                  "markdownText": "Ein Kampfmittel der Gewerkschaft, mit dem sie Arbeitswillige am Betreten des Betriebsgeländes hindert",
+                  "markdownText": "Sie darf mitstreiken und bekommt Streikgeld wie alle anderen",
                   "isCorrect": false
                 },
                 {
-                  "markdownText": "Die fristlose Kündigung streikender Personen",
+                  "markdownText": "Sie muss vorher die Erlaubnis des Betriebsrats einholen",
                   "isCorrect": false
                 },
                 {
-                  "markdownText": "Ein Arbeitskampfmittel der Arbeitgeberseite, das Beschäftigte ohne Entgelt von der Arbeit ausschließt",
+                  "markdownText": "Sie darf mitstreiken, bekommt aber weder Entgelt noch Streikgeld",
                   "isCorrect": true
                 }
               ]
@@ -4089,27 +4089,27 @@
               }
             },
             {
-              "markdownText": "**Nichtigkeit.** Welches Rechtsgeschäft ist von Anfang an nichtig?",
-              "explanationMarkdown": "Formmangel führt nach §§ 125, 311b BGB zur Nichtigkeit (Heilung erst durch Auflassung und Eintragung).",
+              "markdownText": "**Verschwiegener Wasserschaden.** Die Alpine View Media GmbH kauft eine gebrauchte Kamera. Auf die Frage nach Schäden sagt der Verkäufer bewusst falsch, es gebe keine. Nach vier Monaten entdeckt eine Werkstatt einen alten Wasserschaden. Bis wann kann die GmbH den Kauf wegen Täuschung anfechten?",
+              "explanationMarkdown": "Wer durch **arglistige Täuschung** zum Kauf gebracht wurde, kann seine Erklärung anfechten (§ 123 BGB). Die Frist beträgt **ein Jahr** und beginnt erst, wenn die Täuschung **entdeckt** wird (§ 124 BGB). Nach der Anfechtung gilt der Kauf als von Anfang an nichtig, Kamera und Geld gehen zurück. Bei einem Irrtum müsste man dagegen unverzüglich anfechten.",
               "answerOptions": [
                 {
-                  "markdownText": "Ein mündlicher Kauf eines Monitors",
+                  "markdownText": "Innerhalb eines Jahres nach dem Kauf",
                   "isCorrect": false
                 },
                 {
-                  "markdownText": "Ein Vertrag, bei dem sich eine Partei im Preis geirrt hat",
+                  "markdownText": "Nur innerhalb von 14 Tagen nach dem Kauf",
                   "isCorrect": false
                 },
                 {
-                  "markdownText": "Ein Vertrag mit 14 Tagen Widerrufsrecht",
+                  "markdownText": "Nur am Tag der Entdeckung selbst",
                   "isCorrect": false
                 },
                 {
-                  "markdownText": "Ein Kaufvertrag über ein Grundstück ohne notarielle Beurkundung",
+                  "markdownText": "Innerhalb eines Jahres nach der Entdeckung",
                   "isCorrect": true
                 },
                 {
-                  "markdownText": "Ein Kauf auf Probe",
+                  "markdownText": "Gar nicht, weil der Vertrag schon erfüllt ist",
                   "isCorrect": false
                 }
               ],
@@ -4947,27 +4947,27 @@
               }
             },
             {
-              "markdownText": "**Zielkonflikt.** Welches Zielpaar steht in Konkurrenz?",
-              "explanationMarkdown": "Konkurrierende Ziele: Die Förderung des einen beeinträchtigt das andere.",
+              "markdownText": "**Anspruchsgruppen.** Die Greenwood Cloud Services GmbH will ein Rechenzentrum bauen und spricht vorher mit ihren Stakeholdern. Welche Zuordnung von Gruppe und typischem Interesse passt?",
+              "explanationMarkdown": "**Stakeholder** sind alle Gruppen, die ein Unternehmen beeinflussen oder von ihm betroffen sind. Eine Bank will ihren Kredit mit Zinsen zurückbekommen. Ausschüttung und Rendite interessieren vor allem die **Gesellschafter**. Beschäftigte wünschen sich sichere Stellen und gutes Entgelt, Lieferanten gute Preise für ihre Ware, die Gemeinde Steuereinnahmen und Arbeitsplätze, die Kundschaft gute Leistung zu fairen Preisen.",
               "answerOptions": [
                 {
-                  "markdownText": "Schulungen ausbauen – Kompetenz erhöhen",
+                  "markdownText": "Beschäftigte – möglichst hohe Gewinnausschüttung",
                   "isCorrect": false
                 },
                 {
-                  "markdownText": "Stromverbrauch senken – Energiekosten senken",
+                  "markdownText": "Lieferanten – möglichst niedrige Einkaufspreise der GmbH",
                   "isCorrect": false
                 },
                 {
-                  "markdownText": "Lieferzeiten verkürzen – die Zahl der zufriedenen Kunden durch zuverlässige Termine weiter erhöhen",
+                  "markdownText": "Gemeinde – möglichst geringe Einnahmen aus Gewerbesteuer",
                   "isCorrect": false
                 },
                 {
-                  "markdownText": "Ausschuss senken – Kosten je Stück senken",
+                  "markdownText": "Kundschaft – möglichst hohe Rendite auf das Eigenkapital",
                   "isCorrect": false
                 },
                 {
-                  "markdownText": "Personalkosten senken – zusätzliche Fachkräfte für kürzere Antwortzeiten einstellen",
+                  "markdownText": "Hausbank – pünktliche Zahlung von Zins und Tilgung",
                   "isCorrect": true
                 }
               ],
@@ -5009,27 +5009,27 @@
               }
             },
             {
-              "markdownText": "**Verursacherprinzip.** Welche Regelung setzt das Verursacherprinzip um?",
-              "explanationMarkdown": "Umweltpolitik kennt mehrere Prinzipien:\n\n- **Verursacherprinzip:** Wer den Schaden verursacht, zahlt.\n- **Gemeinlastprinzip:** Alle zahlen über Steuern.\n- **Vorsorgeprinzip:** Schäden von vornherein vermeiden.\n- **Kooperationsprinzip:** gemeinsame Vereinbarungen.",
+              "markdownText": "**Lärm am Ortsrand.** Die Notstromdiesel eines Rechenzentrums sind laut. Anwohner bauen auf eigene Rechnung Schallschutzfenster ein. In den Preisen des Betreibers tauchen diese Ausgaben nicht auf. Wie nennt man solche Kosten?",
+              "explanationMarkdown": "**Externe Kosten** entstehen durch eine wirtschaftliche Tätigkeit, werden aber von **Dritten** oder der Allgemeinheit getragen. Deshalb wirkt das Angebot billiger, als es ist. Abgaben oder Auflagen können den Betreiber dazu bringen, sie selbst zu tragen. Fixe, variable und kalkulatorische Kosten rechnet der Betrieb bei sich ein. Opportunitätskosten sind der entgangene Nutzen einer nicht gewählten Möglichkeit.",
               "answerOptions": [
                 {
-                  "markdownText": "Der Staat fördert Filteranlagen aus allgemeinen Haushaltsmitteln",
+                  "markdownText": "Variable Kosten",
                   "isCorrect": false
                 },
                 {
-                  "markdownText": "Alle Steuerzahler finanzieren gemeinsam die Sanierung eines Flusses",
+                  "markdownText": "Fixe Kosten",
                   "isCorrect": false
                 },
                 {
-                  "markdownText": "Neue Anlagen werden nur genehmigt, wenn Schäden von vornherein vermieden werden",
+                  "markdownText": "Opportunitätskosten",
                   "isCorrect": false
                 },
                 {
-                  "markdownText": "Behörden und Unternehmen vereinbaren freiwillig gemeinsame Umweltziele",
+                  "markdownText": "Kalkulatorische Kosten",
                   "isCorrect": false
                 },
                 {
-                  "markdownText": "Wer ein Gewässer verunreinigt, trägt die Kosten der Sanierung",
+                  "markdownText": "Externe Kosten",
                   "isCorrect": true
                 }
               ]
@@ -5198,27 +5198,27 @@
               ]
             },
             {
-              "markdownText": "**Höchstarbeitszeit.** Ein Entwickler arbeitet 24 Wochen lang. In welchem Fall ist die Verlängerung auf 10 Stunden an manchen Tagen zulässig?",
-              "explanationMarkdown": "Bis zu 10 Stunden sind erlaubt, wenn innerhalb von 6 Monaten oder 24 Wochen **im Durchschnitt 8 Stunden** je Werktag nicht überschritten werden (§ 3 ArbZG). Bezahlung ersetzt den Ausgleich nicht, denn es geht um Gesundheit. Auf Pausen kann man nicht verzichten, und zwölf Stunden sind zu lang.",
+              "markdownText": "**Lange Tage im Projekt.** Eine Entwicklerin arbeitet sechs Monate lang montags bis freitags je 9,5 Stunden, samstags nie. Muss der Betrieb nach dem ArbZG für einen Ausgleich durch kürzere Tage sorgen?",
+              "explanationMarkdown": "Das ArbZG rechnet mit **sechs Werktagen**, auch der Samstag zählt. Im Schnitt sind 8 Stunden je Werktag erlaubt: `6 × 8 h = 48 h` je Woche. Hier sind es `5 × 9,5 h = 47,5 h`, also `47,5 h ÷ 6 ≈ 7,9 h` je Werktag. Kein Tag überschreitet 10 Stunden (§ 3 ArbZG). Die 40-Stunden-Woche steht in Verträgen, nicht im ArbZG.",
               "answerOptions": [
                 {
-                  "markdownText": "Wenn die Beschäftigten im selben Zeitraum mindestens zwei Wochen Urlaub am Stück genommen haben",
+                  "markdownText": "Ja, denn jede Stunde über acht muss am Folgetag ausgeglichen werden",
                   "isCorrect": false
                 },
                 {
-                  "markdownText": "Wenn im Durchschnitt dieses Zeitraums 8 Stunden werktäglich nicht überschritten werden",
+                  "markdownText": "Nein, 47,5 Stunden je Woche liegen unter dem Schnitt von 48 Stunden",
                   "isCorrect": true
                 },
                 {
-                  "markdownText": "Wenn er schriftlich auf Pausen verzichtet",
+                  "markdownText": "Ja, denn erlaubt sind im Schnitt höchstens 40 Stunden je Woche",
                   "isCorrect": false
                 },
                 {
-                  "markdownText": "Wenn höchstens zwölf Stunden je Tag anfallen",
+                  "markdownText": "Nein, denn die tägliche Arbeitszeit ist für Erwachsene unbegrenzt",
                   "isCorrect": false
                 },
                 {
-                  "markdownText": "Wenn die Überstunden bezahlt werden, unabhängig vom Durchschnitt",
+                  "markdownText": "Ja, denn mehr als neun Stunden an einem Tag sind immer verboten",
                   "isCorrect": false
                 }
               ]
@@ -5728,27 +5728,27 @@
               }
             },
             {
-              "markdownText": "**Zeichnung.** Mit welchem Zusatz zeichnet ein Prokurist üblicherweise?",
-              "explanationMarkdown": "**ppa.** (per procura) zeigt, dass die Person Prokura hat (§ 51 HGB). **i. V.** steht für Handlungsvollmacht, **i. A.** für einen einzelnen Auftrag. **e. K.** heißt eingetragene Kaufleute und **m. b. H.** mit beschränkter Haftung. Beides gehört zum Firmennamen.",
+              "markdownText": "**Interne Grenze überschritten.** Eine Prokuristin darf laut Anweisung der Geschäftsleitung nur bis 10.000 € einkaufen. Sie bestellt trotzdem einen Server für 18.000 €. Der Händler kennt die Anweisung nicht. Was gilt für den Kaufvertrag?",
+              "explanationMarkdown": "Der Umfang der Prokura ist gesetzlich festgelegt (§ 49 HGB). Beschränkungen wirken nur **im Innenverhältnis** und nicht gegenüber Dritten (§ 50 Abs. 1 HGB). Die Firma muss den Server also bezahlen. Intern hat die Prokuristin gegen die Anweisung verstoßen, das kann eine Abmahnung oder Schadensersatz auslösen.",
               "answerOptions": [
                 {
-                  "markdownText": "m. b. H.",
+                  "markdownText": "Er ist nur bis 10.000 € wirksam, den Rest zahlt die Prokuristin",
                   "isCorrect": false
                 },
                 {
-                  "markdownText": "e. K.",
+                  "markdownText": "Er ist nichtig, weil die Prokuristin ihre Befugnis überschritten hat",
                   "isCorrect": false
                 },
                 {
-                  "markdownText": "i. V. als einzig zulässiger Zusatz",
+                  "markdownText": "Er ist schwebend unwirksam, bis die Geschäftsleitung zustimmt",
                   "isCorrect": false
                 },
                 {
-                  "markdownText": "i. A.",
+                  "markdownText": "Er kommt mit der Prokuristin persönlich zustande",
                   "isCorrect": false
                 },
                 {
-                  "markdownText": "ppa.",
+                  "markdownText": "Er ist wirksam, die interne Grenze gilt nicht gegenüber dem Händler",
                   "isCorrect": true
                 }
               ],
@@ -6942,53 +6942,53 @@
               ]
             },
             {
-              "markdownText": "**Probezeit im Arbeitsvertrag.** Welche Aussage zur Probezeit in einem Arbeitsvertrag (keine Ausbildung) stimmt?",
-              "explanationMarkdown": "Die verkürzte Frist von zwei Wochen gilt nur in einer Probezeit von höchstens **sechs Monaten** (§ 622 Abs. 3 BGB). Eine Probezeit ist im Arbeitsvertrag freiwillig. Kündigen können beide Seiten. Urlaub und Entgeltfortzahlung gibt es auch in dieser Zeit, die Entgeltfortzahlung bei Krankheit nach vier Wochen.",
+              "markdownText": "**Absage vor dem ersten Tag.** Eine Testerin hat einen Arbeitsvertrag mit Beginn am 01.10. und drei Monaten Probezeit unterschrieben. Am 01.09. bekommt sie ein besseres Angebot und kündigt sofort schriftlich. Der Vertrag regelt diesen Fall nicht. Was gilt?",
+              "explanationMarkdown": "Ein Arbeitsvertrag kann schon **vor Arbeitsbeginn** ordentlich gekündigt werden, wenn der Vertrag das nicht ausschließt. Die Frist läuft dann in der Regel ab dem **Zugang**. In der vereinbarten Probezeit sind es zwei Wochen (§ 622 Abs. 3 BGB), also ist der Vertrag Mitte September beendet. Eine Kündigung ist einseitig, der Betrieb muss nicht zustimmen. Eine Vertragsstrafe gibt es nur, wenn sie wirksam vereinbart wurde.",
               "answerOptions": [
                 {
-                  "markdownText": "Sie ist gesetzlich zwingend",
+                  "markdownText": "Sie muss mindestens die drei Monate Probezeit dort arbeiten",
                   "isCorrect": false
                 },
                 {
-                  "markdownText": "Währenddessen ist keine Kündigung möglich",
+                  "markdownText": "Vor dem ersten Arbeitstag kann niemand wirksam kündigen",
                   "isCorrect": false
                 },
                 {
-                  "markdownText": "Mit verkürzter Zweiwochenfrist darf sie höchstens sechs Monate dauern",
+                  "markdownText": "Der Vertrag endet, bevor sie zum ersten Mal zur Arbeit müsste",
                   "isCorrect": true
                 },
                 {
-                  "markdownText": "Sie muss mindestens sechs Monate dauern",
+                  "markdownText": "Sie schuldet dem Betrieb kraft Gesetzes drei Monatsgehälter",
                   "isCorrect": false
                 },
                 {
-                  "markdownText": "Während der Probezeit entfallen Entgeltfortzahlung, Feiertagsentgelt und Urlaubsanspruch",
+                  "markdownText": "Die Kündigung gilt nur, wenn der Betrieb sie annimmt",
                   "isCorrect": false
                 }
               ]
             },
             {
-              "markdownText": "**Diskriminierungsschutz.** Welches Merkmal ist **nicht** ausdrücklich im AGG genannt?",
-              "explanationMarkdown": "§ 1 AGG nennt: ethnische Herkunft oder rassistische Gründe, Geschlecht, **Religion** oder Weltanschauung, **Behinderung**, **Alter** und **sexuelle Identität**. Vermögen steht nicht in der Liste. Andere Regeln, etwa die allgemeine Gleichbehandlung im Betrieb, können trotzdem gelten.",
+              "markdownText": "**Witze im Team.** Ein Entwickler wird von zwei Kollegen immer wieder wegen seiner Herkunft verspottet. Die Teamleitung meldet das der Geschäftsführung. Wozu ist der Arbeitgeber nach dem AGG verpflichtet?",
+              "explanationMarkdown": "Herabwürdigende Sprüche wegen der Herkunft sind eine **Belästigung** und damit eine verbotene Benachteiligung (§ 3 Abs. 3 AGG). Der Arbeitgeber muss sie mit geeigneten Mitteln **unterbinden**: Abmahnung, Umsetzung, Versetzung oder Kündigung der Handelnden (§ 12 Abs. 3 AGG). Die Maßnahme trifft die Verursacher, nicht den Betroffenen.",
               "answerOptions": [
                 {
-                  "markdownText": "Alter",
+                  "markdownText": "Er muss abwarten, bis der Betroffene vor Gericht geklagt hat",
                   "isCorrect": false
                 },
                 {
-                  "markdownText": "Vermögen",
+                  "markdownText": "Er muss einschreiten, zum Beispiel mit einer Abmahnung der Kollegen",
                   "isCorrect": true
                 },
                 {
-                  "markdownText": "Behinderung",
+                  "markdownText": "Er muss den Betroffenen zu dessen Schutz in ein anderes Team versetzen",
                   "isCorrect": false
                 },
                 {
-                  "markdownText": "Sexuelle Identität",
+                  "markdownText": "Er muss nichts tun, weil Streit unter Kollegen Privatsache ist",
                   "isCorrect": false
                 },
                 {
-                  "markdownText": "Religion",
+                  "markdownText": "Er muss allen dreien kündigen, um neutral zu bleiben",
                   "isCorrect": false
                 }
               ]
@@ -8190,27 +8190,27 @@
               }
             },
             {
-              "markdownText": "**Lage am Markt.** Das Angebot an Webhosting übersteigt die Nachfrage deutlich. Welche Lage beschreibt das?",
-              "explanationMarkdown": "Bei einem **Angebotsüberhang** konkurrieren die Anbieter um wenige Käufer: **Käufermarkt**. Preise sinken, Werbung und Service gewinnen an Bedeutung. Beim Verkäufermarkt ist die Nachfrage größer als das Angebot.",
+              "markdownText": "**Zwei Stellen frei.** Ein Hostinganbieter schreibt auf einem Jobportal zwei Stellen in der Administration aus. Auf welchem Markt und in welcher Rolle tritt er dabei auf?",
+              "explanationMarkdown": "Auf dem **Arbeitsmarkt** wird Arbeitsleistung gehandelt. Angeboten wird sie von den Menschen, die Arbeit suchen. Das Unternehmen **fragt sie nach**, auch wenn man im Alltag sagt, es „biete“ Stellen an. Anbieter ist es auf dem Gütermarkt, wenn es sein Hosting verkauft. Auf dem Kapitalmarkt geht es um langfristige Finanzierung.",
               "answerOptions": [
                 {
-                  "markdownText": "Verkäufermarkt mit stärkerer Position der Anbieter",
+                  "markdownText": "Auf dem Arbeitsmarkt als Anbieter",
                   "isCorrect": false
                 },
                 {
-                  "markdownText": "Gleichgewicht mit gleich starker Position beider Seiten",
+                  "markdownText": "Auf dem Gütermarkt als Anbieter",
                   "isCorrect": false
                 },
                 {
-                  "markdownText": "Angebotsmonopol mit einem beherrschenden Anbieter",
+                  "markdownText": "Auf dem Kapitalmarkt als Nachfrager",
                   "isCorrect": false
                 },
                 {
-                  "markdownText": "Käufermarkt mit stärkerer Position der Nachfrager",
+                  "markdownText": "Auf dem Arbeitsmarkt als Nachfrager",
                   "isCorrect": true
                 },
                 {
-                  "markdownText": "Nachfragemonopol mit einem einzigen Abnehmer",
+                  "markdownText": "Auf dem Immobilienmarkt als Nachfrager",
                   "isCorrect": false
                 }
               ],
@@ -9144,27 +9144,27 @@
               ]
             },
             {
-              "markdownText": "**Europass.** Welches Europass-Dokument bescheinigt einen Lernaufenthalt in einem anderen europäischen Land?",
-              "explanationMarkdown": "**Europass Mobilität** dokumentiert Lernaufenthalte und die dort erworbenen Fähigkeiten. Die Zeugniserläuterung beschreibt einen Berufsabschluss, der Diplomzusatz einen Hochschulabschluss. Lebenslauf und Sprachenpass füllt man selbst aus.",
+              "markdownText": "**Bewerbung in Dublin.** Eine Fachinformatikerin der Southfield IT GmbH bewirbt sich in Irland. Die Firma dort kennt den deutschen Berufsabschluss nicht. Welches Dokument beschreibt ihr auf Englisch, was man in diesem Beruf gelernt hat?",
+              "explanationMarkdown": "Die **Zeugniserläuterung** beschreibt für einen Ausbildungsberuf, welche Fähigkeiten man erworben hat und welche Tätigkeiten typisch sind. Es gibt sie auf Deutsch, Englisch und Französisch. Sie ergänzt das Prüfungszeugnis, ersetzt es aber nicht. Der Diplomzusatz gehört zu Hochschulabschlüssen. Vertrag, Verzeichnis und Meldebescheinigung erklären den Beruf nicht.",
               "answerOptions": [
                 {
-                  "markdownText": "Europass Mobilität",
+                  "markdownText": "Die Europass-Zeugniserläuterung zum Beruf",
                   "isCorrect": true
                 },
                 {
-                  "markdownText": "Europass Lebenslauf",
+                  "markdownText": "Der Ausbildungsvertrag mit dem Betrieb",
                   "isCorrect": false
                 },
                 {
-                  "markdownText": "Europass Sprachenpass",
+                  "markdownText": "Die Eintragung im Verzeichnis der Kammer",
                   "isCorrect": false
                 },
                 {
-                  "markdownText": "Europass Zeugniserläuterung",
+                  "markdownText": "Die Meldebescheinigung der Krankenkasse",
                   "isCorrect": false
                 },
                 {
-                  "markdownText": "Europass Diplomzusatz",
+                  "markdownText": "Der Diplomzusatz einer Hochschule",
                   "isCorrect": false
                 }
               ]
@@ -9935,27 +9935,27 @@
               ]
             },
             {
-              "markdownText": "**Kündigung durch Azubi in Probezeit.** Eine Auszubildende will in der Probezeit aufhören. Was muss sie tun?",
-              "explanationMarkdown": "In der Probezeit können beide Seiten **jederzeit ohne Frist und ohne Grund** kündigen, aber nur **schriftlich** (§ 22 Abs. 1 und 3 BBiG). Vier Wochen Frist und ein Grund sind erst danach nötig. Eine Erlaubnis der IHK braucht niemand.",
+              "markdownText": "**Kündigung ohne Wissen der Eltern.** Eine 17-jährige Auszubildende der Eastbay Campusware GmbH übergibt in der Probezeit eine selbst unterschriebene Kündigung. Ihre Eltern wissen davon nichts. Wie ist das zu beurteilen?",
+              "explanationMarkdown": "In der Probezeit braucht die Kündigung weder Frist noch Grund. Eine **Minderjährige** ist aber nur beschränkt geschäftsfähig. Eine Kündigung ist ein einseitiges Rechtsgeschäft und ohne vorherige **Einwilligung** der gesetzlichen Vertreter unwirksam (§ 111 BGB). Mit Einwilligung der Eltern kann sie kündigen.",
               "answerOptions": [
                 {
-                  "markdownText": "Schriftlich kündigen, ohne Frist und ohne Grundangabe",
+                  "markdownText": "Unwirksam, weil die Einwilligung der Eltern fehlt",
                   "isCorrect": true
                 },
                 {
-                  "markdownText": "Einen Aufhebungsvertrag verlangen, da Kündigen ausgeschlossen ist",
+                  "markdownText": "Wirksam, weil in der Probezeit jeder allein kündigen darf",
                   "isCorrect": false
                 },
                 {
-                  "markdownText": "Die IHK um Erlaubnis bitten",
+                  "markdownText": "Wirksam, sobald die Berufsschule informiert ist",
                   "isCorrect": false
                 },
                 {
-                  "markdownText": "Vier Wochen Frist einhalten",
+                  "markdownText": "Unwirksam, weil Auszubildende nie selbst kündigen können",
                   "isCorrect": false
                 },
                 {
-                  "markdownText": "Den Grund belegen",
+                  "markdownText": "Wirksam, wenn sie vier Wochen Frist einhält",
                   "isCorrect": false
                 }
               ]
@@ -10351,27 +10351,27 @@
               ]
             },
             {
-              "markdownText": "**Sozialversicherungsträger.** Welche Stelle zieht den Gesamtsozialversicherungsbeitrag beim Arbeitgeber ein?",
-              "explanationMarkdown": "Der Arbeitgeber überweist alle Beiträge zusammen an die **Krankenkasse** der beschäftigten Person (§ 28h SGB IV). Sie verteilt das Geld an Renten-, Arbeitslosen- und Pflegeversicherung. Die Unfallversicherung läuft getrennt über die Berufsgenossenschaft. An das Finanzamt geht die Lohnsteuer.",
+              "markdownText": "**Sozialwahl.** Eine Beschäftigte der Eastbay Campusware GmbH bekommt Unterlagen zur Sozialwahl ihrer Rentenversicherung. Wen bestimmt sie mit ihrer Stimme?",
+              "explanationMarkdown": "Die Träger der Sozialversicherung **verwalten sich selbst** (§ 29 SGB IV). In der **Sozialwahl** wählen die Versicherten ihre Vertretung für die Vertreterversammlung oder den Verwaltungsrat. Bei den meisten Trägern sitzen dort auch gewählte Vertreter der Arbeitgeber. Den Beitragssatz der Rentenversicherung legt der Staat fest. Den Betriebsrat wählt man im Betrieb.",
               "answerOptions": [
                 {
-                  "markdownText": "Die Berufsgenossenschaft",
+                  "markdownText": "Die Bundesministerin oder den Bundesminister für Arbeit",
                   "isCorrect": false
                 },
                 {
-                  "markdownText": "Die Agentur für Arbeit am Betriebssitz",
+                  "markdownText": "Den Betriebsrat ihres Arbeitgebers",
                   "isCorrect": false
                 },
                 {
-                  "markdownText": "Die Gemeinde",
+                  "markdownText": "Die Höhe ihres eigenen Beitragssatzes",
                   "isCorrect": false
                 },
                 {
-                  "markdownText": "Die Krankenkasse als Einzugsstelle",
+                  "markdownText": "Die Vertretung der Versicherten in der Selbstverwaltung",
                   "isCorrect": true
                 },
                 {
-                  "markdownText": "Das Finanzamt",
+                  "markdownText": "Die Richterinnen und Richter am Sozialgericht",
                   "isCorrect": false
                 }
               ]
