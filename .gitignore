@@ -12,6 +12,7 @@ obj/
 
 ## Build results
 [Dd]ebug/
+!/frontend/android/app/src/debug/
 [Dd]ebugPublic/
 [Rr]elease/
 [Rr]eleases/
