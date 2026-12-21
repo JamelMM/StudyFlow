@@ -50,16 +50,17 @@ void main() {
     expect(freshSubject.hasErrors, isFalse, reason: freshSubject.message);
   });
 
-  test('bundles both legal drafts for every supported language', () async {
+  test('bundles both legal texts for every supported language', () async {
     for (final locale in AppLocalizations.supportedLocales) {
       final folder = 'assets/legal/${locale.languageCode}';
-      for (final (name, placeholder) in [
+      for (final (name, expected) in [
         ('impressum', '18'),
         ('privacy', 'GitHub Pages'),
       ]) {
         final markdown = await rootBundle.loadString('$folder/$name.md');
-        expect(markdown, contains(placeholder));
-        expect(markdown, contains('['));
+        expect(markdown, contains(expected));
+        expect(markdown, contains('jamelmota@protonmail.com'));
+        if (name == 'privacy') expect(markdown, isNot(contains('[')));
       }
     }
   });

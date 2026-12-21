@@ -1,23 +1,18 @@
 # Impressum
 
-> Entwurf. Die Angaben in eckigen Klammern müssen vor Veröffentlichung ergänzt und geprüft werden.
-
 ## Anbieter
 
 StudyFlow ist ein privat betriebenes, kostenloses Lernangebot ohne Werbung, Spenden oder Zahlungen.
 
 Anbieterangaben gemäß § 18 Abs. 1 Medienstaatsvertrag (MStV):
 
-[Vollständiger Vor- und Nachname]\
-[Straße und Hausnummer]\
-[Postleitzahl und Ort]\
-[Bundesland], Deutschland
+Jamel Helder Mota Martins\
+Herzogstraße 13-19\
+60528 Frankfurt am Main\
+Hessen, Deutschland
 
-E-Mail: [Kontaktadresse]\
-[Weiterer unmittelbarer Kontaktweg, sofern erforderlich]
+E-Mail: jamelmota@protonmail.com
 
 ## Lernmaterial und Prüfungssimulationen
 
-Herkunft der Lernnotizen: [Quellen und verwendete Materialien ergänzen.]
-
-Die Simulationen für AP1, AP2 und WiSo dienen ausschließlich der Prüfungsvorbereitung. Sie sind keine offiziellen Prüfungen und keine Kopien von Originalprüfungen. StudyFlow ist kein offizielles Angebot der IHK.
+Die Lernmaterialien in StudyFlow dienen der Vorbereitung auf die Ausbildung und die Prüfungen. Bei ihrer Erstellung wurden auch KI-Werkzeuge eingesetzt. Die Simulationen für AP1, AP2 und WiSo sind keine offiziellen Prüfungen. StudyFlow ist kein offizielles Angebot der IHK. Hinweise auf Fehler können an die oben genannte E-Mail-Adresse gesendet werden.
