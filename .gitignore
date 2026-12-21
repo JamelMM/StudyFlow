@@ -59,6 +59,16 @@ Thumbs.db
 .env
 .env.*
 secrets.json
+appsettings.Production.json
+google-services.json
+GoogleService-Info.plist
+*.pfx
+*.p12
+*.pem
+
+## Android packages
+*.apk
+*.aab
 
 ## Local ASP.NET Core configuration files
 appsettings.Local.json
