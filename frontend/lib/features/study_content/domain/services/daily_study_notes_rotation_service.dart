@@ -8,7 +8,7 @@ class DailyStudyNotesRotationService {
   List<StudyNote> selectNotesForDate({
     required List<StudyNote> notes,
     required DateTime date,
-    int notesPerDay = 2,
+    int notesPerDay = 5,
   }) {
     if (notes.isEmpty || notesPerDay <= 0) {
       return [];

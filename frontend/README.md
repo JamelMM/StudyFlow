@@ -62,7 +62,8 @@ Core backend during V1 development.
 - Repository contracts separating UI and persistence
 - JSON import from pasted text or a selected `.json` file
 - Reimportable JSON content export from **Settings > Export content**
-- Automatic initial import of the bundled library into an empty database
+- One-tap import of the bundled AP1, WiSo, and AP2 FIAE packs
+- **Settings > Delete all study content** removes the library and learning progress
 - Swipe dashboard with direct Study, Quiz, Card, and Exam access
 - Stable daily Study Note, Quiz, and Flashcard suggestions
 - Subject filters for daily Quiz and Flashcard sessions
@@ -330,11 +331,12 @@ To install on iPhone, use Safari's **Share > Add to Home Screen** and enable
 before testing offline. Installation, the first import, and offline behavior
 still need to be verified on a physical iPhone.
 
-On the first launch into an empty library, StudyFlow imports the
-[bundled content](assets/content/starter_seed.json): 654 notes, 56 quizzes,
-1,249 flashcards, and 12 AP1 simulations. The splash screen shows progress.
-StudyFlow skips this step if there are already subjects or exam sections, and
-does not recreate deliberately deleted content after setup. The bundled
+StudyFlow starts with an empty library. The import screen offers the bundled
+packs: [AP1](assets/content/starter_seed.json) with 670 notes, 59 quizzes,
+1,509 flashcards, and 12 simulations, plus 15 [WiSo](assets/content/wiso_seed.json)
+and 24 [AP2](assets/content/ap2_seed.json) FIAE simulations. WiSo and AP2 reuse
+the AP1 topics, so import AP1 first. The packs are not cached for offline use;
+importing one needs a connection. The bundled
 content is downloadable from the public site; edits, settings, and learning
 progress stay in the local browser or native app and are not synced.
 **Export content** transfers the library, not exam attempts, review progress,
@@ -456,7 +458,8 @@ original commit.
 - Repository-Vertraege zwischen UI und Persistenz
 - JSON-Import ueber Text oder Dateiauswahl
 - Wieder importierbarer JSON-Export ueber die Einstellungen
-- Automatischer Erstimport der mitgelieferten Bibliothek in eine leere Datenbank
+- Import der mitgelieferten Pakete AP1, WiSo und AP2 FIAE per Knopfdruck
+- **Einstellungen > Alle Lerninhalte löschen** entfernt Bibliothek und Lernfortschritt
 - Wischbares Dashboard mit direktem Zugriff auf alle vier Modi
 - Stabile taegliche Vorschlaege fuer Notes, Quizzes und Karteikarten
 - Subject-Filter fuer taegliche Quiz- und Kartensitzungen
@@ -574,11 +577,12 @@ oder zum Startbildschirm hinzugefuegt werden. Auf dem iPhone in Safari
 wenn die Option angezeigt wird. Vor einem Offline-Test die App online starten
 und die Einrichtung abschliessen. Der Test auf einem echten iPhone steht noch aus.
 
-Beim ersten Start wird die [mitgelieferte Bibliothek](assets/content/starter_seed.json)
-mit 654 Notizen, 56 Quizzen, 1.249 Karteikarten und 12 AP1-Simulationen geladen,
-sofern keine Faecher oder Pruefungsbereiche vorhanden sind. Der Startbildschirm
-zeigt den Fortschritt. Bereits vorhandene Inhalte werden nicht ueberschrieben,
-und nach dem Erstimport werden geloeschte Eintraege nicht wiederhergestellt.
+StudyFlow startet mit einer leeren Bibliothek. Der Importbildschirm bietet die
+mitgelieferten Pakete an: [AP1](assets/content/starter_seed.json) mit 670 Notizen,
+59 Quizzen, 1.509 Karteikarten und 12 Simulationen sowie 15
+[WiSo](assets/content/wiso_seed.json)- und 24 [AP2](assets/content/ap2_seed.json)-FIAE-Simulationen.
+WiSo und AP2 nutzen die AP1-Themen, daher zuerst AP1 importieren. Die Pakete
+werden nicht offline zwischengespeichert; der Import braucht eine Verbindung.
 Das mitgelieferte JSON ist oeffentlich abrufbar. Eigene Aenderungen, Einstellungen
 und Lernfortschritte bleiben lokal. Der Inhaltsexport enthaelt keine
 Pruefungsversuche, Lernfortschritte oder Einstellungen.

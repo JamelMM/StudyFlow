@@ -78,7 +78,8 @@ Study Mode content.
 - Stable daily Study Note, Quiz, and Flashcard suggestions with Subject filters
 - JSON import from pasted text or a selected file
 - JSON content export from Settings, reusable with the importer
-- First-launch library with 654 notes, 56 quizzes, 1,249 flashcards, and 12 AP1 simulations
+- Bundled study packs to import from the import screen: AP1 library (670 notes, 59 quizzes,
+  1,509 flashcards, 12 simulations), 15 WiSo and 24 AP2 FIAE simulations
 - New nested Subtopic seed format and legacy seed compatibility
 - Batched JSON import for Practice Exams and Flashcards with duplicate protection
 - Compensating rollback when a multi-level import fails
@@ -185,8 +186,8 @@ selection, batching, rollback, and Subtopic selection.
 
 The [web app](https://jamelmm.github.io/StudyFlow/) works in the browser and can
 also be added to the home screen. Open it online first to prepare offline use.
-On the first launch, an empty library is populated automatically; an existing
-library is left untouched. Browser data are local and do not sync with the APK.
+The library starts empty: import the AP1, WiSo, or AP2 packs from the import
+screen (needs a connection). Browser data are local and do not sync with the APK.
 See [PWA build and deployment](frontend/README.md#pwa-build-and-deployment) for the
 local build and the manual GitHub Pages workflow.
 
@@ -272,7 +273,8 @@ Study-Mode-Inhalten fuehren.
 - Stabile taegliche Vorschlaege mit Subject-Filtern
 - JSON-Import ueber Text oder Dateiauswahl
 - Wieder importierbarer JSON-Export ueber die Einstellungen
-- Startbibliothek mit 654 Notizen, 56 Quizzen, 1.249 Karteikarten und 12 AP1-Simulationen
+- Mitgelieferte Lernpakete zum Import ueber den Importbildschirm: AP1-Bibliothek (670 Notizen,
+  59 Quizze, 1.509 Karteikarten, 12 Simulationen), 15 WiSo- und 24 AP2-FIAE-Simulationen
 - Neues verschachteltes Subtopic-Format und Kompatibilitaet mit alten Seeds
 - Batch-Import fuer Practice Exams und Karteikarten mit Duplikatschutz
 - Kompensierender Rollback bei fehlgeschlagenen mehrstufigen Importen
@@ -356,7 +358,8 @@ V1-Modelle, der Practice-Exam-Verlauf und die JSON-Vertraege stabil sind.
 
 Die [Web-App](https://jamelmm.github.io/StudyFlow/) laeuft im Browser und kann
 zum Startbildschirm hinzugefuegt werden. Fuer die Offline-Nutzung zuerst online
-oeffnen. Beim ersten Start wird nur eine leere Bibliothek automatisch befuellt.
+oeffnen. Die Bibliothek startet leer; die Pakete AP1, WiSo und AP2 werden ueber den
+Importbildschirm geladen (Internetverbindung noetig).
 Browser-Daten bleiben lokal und werden nicht mit der APK synchronisiert.
 Der [PWA-Build und die Veroeffentlichung](frontend/README.md#pwa-build-und-veroeffentlichung)
 sind im Frontend-README dokumentiert.
