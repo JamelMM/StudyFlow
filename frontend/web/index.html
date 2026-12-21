@@ -87,6 +87,18 @@
     window.addEventListener("flutter-first-frame", () => {
       document.getElementById("studyflow-startup")?.remove();
     }, { once: true });
+
+    // Library and progress exist only in this browser, so ask it not to evict
+    // them. The browser may refuse; StudyFlow works the same either way.
+    (async () => {
+      try {
+        if (!(await navigator.storage.persisted())) {
+          await navigator.storage.persist();
+        }
+      } catch (_) {
+        // Unsupported browser or insecure origin.
+      }
+    })();
   </script>
   <script src="flutter_bootstrap.js" async></script>
   <!-- STUDYFLOW_PWA -->
