@@ -363,9 +363,6 @@ class _ModeSelectionScreenState extends ConsumerState<ModeSelectionScreen> {
                                       : colors.secondaryContainer,
                                   shape: RoundedRectangleBorder(
                                     borderRadius: BorderRadius.circular(8),
-                                    side: isDark
-                                        ? BorderSide.none
-                                        : const BorderSide(color: Colors.black),
                                   ),
                                   child: ListTile(
                                     onTap: () => _open(
