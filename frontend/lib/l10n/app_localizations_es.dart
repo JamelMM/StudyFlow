@@ -1652,7 +1652,7 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get importStarterContent => 'Importar AP1';
+  String get importStarterContent => 'Importar material FIAE (incluye AP1)';
 
   @override
   String get importStudyMaterial => 'Importar material de estudio';

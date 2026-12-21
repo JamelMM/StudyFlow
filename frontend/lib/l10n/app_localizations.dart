@@ -2838,7 +2838,7 @@ abstract class AppLocalizations {
   /// No description provided for @importStarterContent.
   ///
   /// In en, this message translates to:
-  /// **'Import AP1'**
+  /// **'Import FIAE material (includes AP1)'**
   String get importStarterContent;
 
   /// No description provided for @importStudyMaterial.

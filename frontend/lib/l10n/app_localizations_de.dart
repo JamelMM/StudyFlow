@@ -1663,7 +1663,8 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get importStarterContent => 'AP1 importieren';
+  String get importStarterContent =>
+      'FIAE-Lernmaterial importieren (inkl. AP1)';
 
   @override
   String get importStudyMaterial => 'Lernmaterial importieren';

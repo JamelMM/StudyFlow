@@ -992,7 +992,7 @@
   "seedAnswersNotList": "answerOptions must be a list.",
   "seedAnswerNotObject": "Each answer option must be an object.",
   "seedDifferentQuizAlreadyExists": "Topic \"{name}\" already has a different quiz.",
-  "importStarterContent": "Import AP1",
+  "importStarterContent": "Import FIAE material (includes AP1)",
   "importStudyMaterial": "Import study material",
   "legalNotice": "Legal notice (Impressum)",
   "privacyNotice": "Privacy notice",

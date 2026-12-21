@@ -1630,7 +1630,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get importStarterContent => 'Import AP1';
+  String get importStarterContent => 'Import FIAE material (includes AP1)';
 
   @override
   String get importStudyMaterial => 'Import study material';

@@ -461,7 +461,7 @@
   "seedUnknownExamSubject": "Eine Frage der Probeprüfung verweist auf das unbekannte Fach „{name}“.",
   "seedUnknownExamTopic": "Eine Frage der Probeprüfung verweist auf das unbekannte Thema „{name}“.",
   "seedUnknownExamSubtopic": "Eine Frage der Probeprüfung verweist auf das unbekannte Unterthema „{name}“.",
-  "importStarterContent": "AP1 importieren",
+  "importStarterContent": "FIAE-Lernmaterial importieren (inkl. AP1)",
   "importStudyMaterial": "Lernmaterial importieren",
   "legalNotice": "Impressum",
   "privacyNotice": "Datenschutzerklärung",

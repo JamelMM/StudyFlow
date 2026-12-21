@@ -461,7 +461,7 @@
   "seedUnknownExamSubject": "Una pregunta de simulacro hace referencia a la asignatura desconocida «{name}».",
   "seedUnknownExamTopic": "Una pregunta de simulacro hace referencia al tema desconocido «{name}».",
   "seedUnknownExamSubtopic": "Una pregunta de simulacro hace referencia al subtema desconocido «{name}».",
-  "importStarterContent": "Importar AP1",
+  "importStarterContent": "Importar material FIAE (incluye AP1)",
   "importStudyMaterial": "Importar material de estudio",
   "legalNotice": "Aviso legal (Impressum)",
   "privacyNotice": "Política de privacidad",
