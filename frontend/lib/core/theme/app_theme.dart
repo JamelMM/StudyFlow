@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
 final lightColorScheme =
@@ -116,6 +117,10 @@ final darkTheme = _withSymbolFallback(
 const symbolFallbackFontFamily = 'DejaVu Sans';
 
 ThemeData _withSymbolFallback(ThemeData theme) {
+  // Native platforms have their own symbol fonts. On Android versions without a
+  // family named Roboto, this fallback would style all text with DejaVu Sans.
+  if (!kIsWeb) return theme;
+
   // On Windows and Apple devices, Flutter's default family is a system font that
   // the web engine lacks. Roboto must come first or DejaVu Sans styles all text.
   const fallback = ['Roboto', symbolFallbackFontFamily];
