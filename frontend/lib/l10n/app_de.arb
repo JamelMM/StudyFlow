@@ -461,7 +461,7 @@
   "seedUnknownExamSubject": "Eine Frage der Probeprüfung verweist auf das unbekannte Fach „{name}“.",
   "seedUnknownExamTopic": "Eine Frage der Probeprüfung verweist auf das unbekannte Thema „{name}“.",
   "seedUnknownExamSubtopic": "Eine Frage der Probeprüfung verweist auf das unbekannte Unterthema „{name}“.",
-  "importStarterContent": "FIAE-Lernmaterial importieren (inkl. AP1)",
+  "importStarterContent": "FIAE-Lernmaterial importieren (Notizen, Karteikarten, Quizze, AP1-Prüfungssimulationen)",
   "importStudyMaterial": "Lernmaterial importieren",
   "legalNotice": "Impressum",
   "privacyNotice": "Datenschutzerklärung",
@@ -470,8 +470,8 @@
   "deleteAllContentConfirm": "Alle Lerninhalte und Lernfortschritte werden auf diesem Gerät gelöscht. Sprache, Darstellung und exportierte Dateien bleiben erhalten. Dies kann nicht rückgängig gemacht werden.",
   "allContentDeleted": "Lerninhalte und Lernfortschritte wurden gelöscht.",
   "couldNotDeleteAllContent": "Der Löschvorgang wurde nicht abgeschlossen. Ein Teil der Daten wurde möglicherweise bereits gelöscht.",
-  "importAp2Exams": "AP2 FIAE importieren",
-  "importWisoExams": "WiSo FIAE importieren",
+  "importAp2Exams": "AP2-Prüfungssimulationen importieren",
+  "importWisoExams": "WiSo-Prüfungssimulationen importieren",
   "importFiaeRequired": "Importiere zuerst das AP1-Paket. Es enthält die benötigten Lernthemen."
 
 }

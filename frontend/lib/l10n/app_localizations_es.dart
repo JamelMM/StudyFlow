@@ -1652,7 +1652,8 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get importStarterContent => 'Importar material FIAE (incluye AP1)';
+  String get importStarterContent =>
+      'Importar material FIAE (notas, tarjetas, cuestionarios, simulacros AP1)';
 
   @override
   String get importStudyMaterial => 'Importar material de estudio';
@@ -1682,10 +1683,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'No se completó el borrado. Puede que se haya borrado parte del contenido.';
 
   @override
-  String get importAp2Exams => 'Importar AP2 FIAE';
+  String get importAp2Exams => 'Importar simulacros de AP2';
 
   @override
-  String get importWisoExams => 'Importar WiSo FIAE';
+  String get importWisoExams => 'Importar simulacros de WiSo';
 
   @override
   String get importFiaeRequired =>

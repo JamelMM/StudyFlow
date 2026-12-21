@@ -1664,7 +1664,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get importStarterContent =>
-      'FIAE-Lernmaterial importieren (inkl. AP1)';
+      'FIAE-Lernmaterial importieren (Notizen, Karteikarten, Quizze, AP1-Prüfungssimulationen)';
 
   @override
   String get importStudyMaterial => 'Lernmaterial importieren';
@@ -1695,10 +1695,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Der Löschvorgang wurde nicht abgeschlossen. Ein Teil der Daten wurde möglicherweise bereits gelöscht.';
 
   @override
-  String get importAp2Exams => 'AP2 FIAE importieren';
+  String get importAp2Exams => 'AP2-Prüfungssimulationen importieren';
 
   @override
-  String get importWisoExams => 'WiSo FIAE importieren';
+  String get importWisoExams => 'WiSo-Prüfungssimulationen importieren';
 
   @override
   String get importFiaeRequired =>

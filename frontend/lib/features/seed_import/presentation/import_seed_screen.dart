@@ -259,6 +259,12 @@ class _ImportSeedScreenState extends ConsumerState<ImportSeedScreen> {
     );
   }
 
+  /// Keeps wrapped labels away from the button edges on narrow screens.
+  Widget _packLabel(String text) => Padding(
+    padding: const EdgeInsets.symmetric(vertical: 8),
+    child: Text(text),
+  );
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
@@ -278,7 +284,7 @@ class _ImportSeedScreenState extends ConsumerState<ImportSeedScreen> {
                       ? null
                       : () => _importPack('assets/content/starter_seed.json'),
                   icon: const Icon(Icons.library_books_outlined),
-                  label: Text(l10n.importStarterContent),
+                  label: _packLabel(l10n.importStarterContent),
                 ),
                 const SizedBox(height: 8),
                 FilledButton.icon(
@@ -289,7 +295,7 @@ class _ImportSeedScreenState extends ConsumerState<ImportSeedScreen> {
                           needsFiae: true,
                         ),
                   icon: const Icon(Icons.assignment_outlined),
-                  label: Text(l10n.importWisoExams),
+                  label: _packLabel(l10n.importWisoExams),
                 ),
                 const SizedBox(height: 8),
                 FilledButton.icon(
@@ -300,7 +306,7 @@ class _ImportSeedScreenState extends ConsumerState<ImportSeedScreen> {
                           needsFiae: true,
                         ),
                   icon: const Icon(Icons.assignment_outlined),
-                  label: Text(l10n.importAp2Exams),
+                  label: _packLabel(l10n.importAp2Exams),
                 ),
               ],
             );

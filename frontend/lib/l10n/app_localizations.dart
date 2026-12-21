@@ -2838,7 +2838,7 @@ abstract class AppLocalizations {
   /// No description provided for @importStarterContent.
   ///
   /// In en, this message translates to:
-  /// **'Import FIAE material (includes AP1)'**
+  /// **'Import FIAE material (notes, flashcards, quizzes, AP1 exam simulations)'**
   String get importStarterContent;
 
   /// No description provided for @importStudyMaterial.
@@ -2892,13 +2892,13 @@ abstract class AppLocalizations {
   /// No description provided for @importAp2Exams.
   ///
   /// In en, this message translates to:
-  /// **'Import AP2 FIAE'**
+  /// **'Import AP2 exam simulations'**
   String get importAp2Exams;
 
   /// No description provided for @importWisoExams.
   ///
   /// In en, this message translates to:
-  /// **'Import WiSo FIAE'**
+  /// **'Import WiSo exam simulations'**
   String get importWisoExams;
 
   /// No description provided for @importFiaeRequired.
