@@ -8,17 +8,22 @@ import 'package:frontend/features/exam/domain/models/exam_section.dart';
 import 'package:frontend/l10n/app_localizations.dart';
 
 class ExamAttemptsScreen extends ConsumerWidget {
-  const ExamAttemptsScreen({super.key, required this.examSection});
+  const ExamAttemptsScreen({super.key, required ExamSection this.examSection});
 
-  final ExamSection examSection;
+  const ExamAttemptsScreen.all({super.key}) : examSection = null;
+
+  final ExamSection? examSection;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final section = examSection;
     final attemptsAsync = ref.watch(
-      examSectionAttemptsProvider(examSection.id),
+      section == null
+          ? allExamAttemptsProvider
+          : examSectionAttemptsProvider(section.id),
     );
 
-    return ResponsiveContent(
+    final content = ResponsiveContent(
       maxWidth: 1100,
       padding: const EdgeInsets.fromLTRB(16, 20, 16, 0),
       child: attemptsAsync.when(
@@ -41,6 +46,14 @@ class ExamAttemptsScreen extends ConsumerWidget {
         },
       ),
     );
+    return section == null
+        ? Scaffold(
+            appBar: AppBar(
+              title: Text(AppLocalizations.of(context).examHistory),
+            ),
+            body: content,
+          )
+        : content;
   }
 }
 

@@ -9,6 +9,7 @@ import 'package:frontend/features/exam/application/providers/validate_practice_e
 import 'package:frontend/features/exam/application/use_cases/select_daily_practice_exam.dart';
 import 'package:frontend/features/exam/domain/models/practice_exam.dart';
 import 'package:frontend/features/exam/presentation/screens/exam_sections_screen.dart';
+import 'package:frontend/features/exam/presentation/screens/exam_attempts_screen.dart';
 import 'package:frontend/features/exam/presentation/screens/practice_exam_play_screen.dart';
 import 'package:frontend/features/exam/presentation/screens/weak_topics_screen.dart';
 import 'package:frontend/features/flashcards/application/providers/all_flashcards_stream_provider.dart';
@@ -602,6 +603,8 @@ class _ModeSelectionScreenState extends ConsumerState<ModeSelectionScreen> {
                         icon: Icons.history,
                         title: l10n.examHistory,
                         subtitle: l10n.latestAttemptsHere,
+                        onTap: () =>
+                            _open(context, const ExamAttemptsScreen.all()),
                       ),
                       _WorkspaceTile(
                         icon: Icons.trending_up,
