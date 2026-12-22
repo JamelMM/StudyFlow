@@ -7,6 +7,11 @@ import 'studyflow_schemas.dart';
 
 class StudyFlowDatabase {
   static const _databaseName = 'studyflow_v2';
+
+  // ToStore silently caps queries without a limit at 1000 rows. The complete
+  // study packs exceed that, and repositories read whole tables.
+  static const _defaultQueryLimit = 100000;
+
   static ToStore? _db;
 
   static ToStore get db {
@@ -30,6 +35,7 @@ class StudyFlowDatabase {
       dbPath: dbPath,
       dbName: _databaseName,
       schemas: studyFlowSchemas,
+      config: DataStoreConfig(defaultQueryLimit: _defaultQueryLimit),
     );
   }
 }
