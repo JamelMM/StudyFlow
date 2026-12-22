@@ -75,9 +75,7 @@ Core backend during V1 development.
 
 ### Screenshot Archive
 
-[`docs/screenshots`](docs/screenshots) contains captures from earlier versions
-and does not reflect the current interface. Open the
-[live web app](https://jamelmm.github.io/StudyFlow/) for the latest deployed layout.
+[Screenshot archive](docs/screenshots-archive) contains captures from earlier versions.
 
 ### App Flow
 
@@ -147,7 +145,7 @@ to `null`.
 frontend/
 |-- docs/
 |   |-- architecture/
-|   |-- screenshots/
+|   |-- screenshots-archive/
 |   `-- study-seed-subtopics-example.json
 |-- lib/
 |   |-- core/
@@ -330,8 +328,7 @@ not for Google Play distribution.
 Open [StudyFlow on GitHub Pages](https://jamelmm.github.io/StudyFlow/) in a browser.
 To install on iPhone, use Safari's **Share > Add to Home Screen** and enable
 **Open as Web App** when offered. Launch online first and let setup finish
-before testing offline. Installation, the first import, and offline behavior
-still need to be verified on a physical iPhone.
+before testing offline.
 The [legal notice](https://jamelmm.github.io/StudyFlow/impressum.html) and
 [privacy notice](https://jamelmm.github.io/StudyFlow/datenschutz.html) are also available in Settings.
 
@@ -369,7 +366,9 @@ original commit.
 ### Next V1 Steps
 
 - [x] Deploy the PWA to GitHub Pages through a manual GitHub Actions workflow
-- [ ] Verify first launch and offline use on iPhone Safari
+- [x] Publish the [legal notice](https://jamelmm.github.io/StudyFlow/impressum.html)
+  and [privacy notice](https://jamelmm.github.io/StudyFlow/datenschutz.html) on the website
+  and make both available in Settings
 
 #### Main Navigation And Daily Use
 
@@ -391,7 +390,6 @@ original commit.
 - [x] Bundle and validate the initial library without overwriting existing content
 - [x] Export the content library as an importable JSON file
 - [ ] Verify that partial reimports preserve Notes, Quizzes, and existing data
-- [ ] Test one complete large StudyFlow seed on a physical Android device
 
 #### Release QA
 
@@ -399,7 +397,6 @@ original commit.
 - [ ] Verify portrait, landscape, dark mode, small phone, and tablet layouts
 - [ ] Verify large-import and 800+ Flashcard performance on a real device
 - [x] Remove preview-only navigation and obsolete mode-selection code
-- [ ] Finish the complete Android smoke test without losing data
 - [ ] Generate and distribute the final V1 release APK
 
 #### After Android V1
@@ -583,7 +580,7 @@ Die [Web-App](https://jamelmm.github.io/StudyFlow/) kann im Browser genutzt
 oder zum Startbildschirm hinzugefuegt werden. Auf dem iPhone in Safari
 **Teilen > Zum Home-Bildschirm** waehlen und **Als Web-App oeffnen** aktivieren,
 wenn die Option angezeigt wird. Vor einem Offline-Test die App online starten
-und die Einrichtung abschliessen. Der Test auf einem echten iPhone steht noch aus.
+und die Einrichtung abschliessen.
 
 StudyFlow startet mit einer leeren Bibliothek. Der Importbildschirm bietet die
 mitgelieferten Pakete an: [FIAE-Lernmaterial (inkl. AP1)](assets/content/starter_seed.json)
@@ -605,7 +602,6 @@ urspruenglichen Commit.
 ### Naechste V1-Schritte
 
 - [x] PWA ueber den manuellen GitHub-Actions-Workflow auf GitHub Pages bereitstellen
-- [ ] Erststart und Offline-Nutzung in Safari auf einem iPhone pruefen
 - [x] [Impressum](https://jamelmm.github.io/StudyFlow/impressum.html) und
   [Datenschutzerklaerung](https://jamelmm.github.io/StudyFlow/datenschutz.html)
   sind auf der Webseite und in den Einstellungen verfuegbar
@@ -630,7 +626,6 @@ urspruenglichen Commit.
 - [x] Startbibliothek ohne Ueberschreiben vorhandener Inhalte mitliefern und validieren
 - [x] Inhaltsbibliothek als wieder importierbares JSON exportieren
 - [ ] Sicherstellen, dass Teilimporte Notes, Quizzes und vorhandene Daten erhalten
-- [ ] Einen vollstaendigen grossen Seed auf einem Android-Geraet testen
 
 #### Release-QA
 
@@ -638,7 +633,6 @@ urspruenglichen Commit.
 - [ ] Hochformat, Querformat, Dark Mode, kleines Smartphone und Tablet pruefen
 - [ ] Grosse Imports und mehr als 800 Karteikarten auf echtem Geraet pruefen
 - [x] Reine Preview-Navigation und alte Modusauswahl entfernen
-- [ ] Vollstaendigen Android-Smoke-Test ohne Datenverlust abschliessen
 - [ ] Die finale V1-APK erstellen und verteilen
 
 #### Nach Android V1

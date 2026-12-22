@@ -215,11 +215,6 @@ frontend/build/app/outputs/flutter-apk/app-release.apk
 The APK is built in release mode but uses the debug signing key. It is for testing,
 not for Google Play distribution.
 
-### Remaining V1 Work
-
-- Verify installation, the first import, and offline use in Safari on a physical iPhone
-- Verify the first import and preserve existing data when updating the Android APK
-
 ---
 
 ## Deutsch
@@ -389,8 +384,3 @@ flutter build apk --release
 
 Die APK wird im Release-Modus gebaut, aber mit dem Debug-Schluessel signiert.
 Sie ist fuer Tests gedacht, nicht fuer die Verteilung ueber Google Play.
-
-### Noch offen fuer V1
-
-- Installation, Erstimport und Offline-Nutzung in Safari auf einem iPhone pruefen
-- Erstimport und Datenerhalt beim Update der Android-APK pruefen
